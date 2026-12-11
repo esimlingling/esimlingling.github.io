@@ -1,0 +1,31 @@
+{
+  "brand": "eSIM Lingling",
+  "brand_full": "eSIM Lingling – SIM Du Lịch Quốc Tế",
+  "slogan": "Hạ cánh là có mạng – Quét mã là vi vu.",
+  "site_url": "https://esimlingling.github.io",
+  "zalo_phone": "0866913918",
+  "zalo_display": "0866.913.918",
+  "zalo_url": "https://zalo.me/0866913918",
+  "support_hours": "8:00 – 22:00 hằng ngày",
+  "currency": "VND",
+  "markup_rate": 0.15,
+  "round_step": 1000,
+  "price_updated_display": "08/12/2026",
+  "price_updated_iso": "2026-12-08",
+  "generated_iso": "2026-12-12",
+  "default_days": 5,
+  "default_use": "vua",
+  "max_days": 30,
+  "featured_chips": [
+    "nhat-ban",
+    "han-quoc",
+    "thai-lan",
+    "trung-quoc",
+    "singapore",
+    "dai-loan"
+  ],
+  "hidden_destinations": [
+    "chau-au",
+    "dong-nam-a"
+  ]
+}

@@ -1,0 +1,14 @@
+# Khong bao gio dua file nguon, gia mua hay tai lieu noi bo len GitHub cong khai
+private/
+*.xlsx
+*.xls
+*.csv
+*.docx
+*.doc
+.~lock.*
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

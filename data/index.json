@@ -1,0 +1,98 @@
+﻿{
+    "destinations":  [
+                         {
+                             "slug":  "nhat-ban",
+                             "name":  "Nhật Bản",
+                             "regions":  [
+                                             "Nhật Bản"
+                                         ],
+                             "min_price":  32000
+                         },
+                         {
+                             "slug":  "han-quoc",
+                             "name":  "Hàn Quốc",
+                             "regions":  [
+                                             "Hàn Quốc"
+                                         ],
+                             "min_price":  23000
+                         },
+                         {
+                             "slug":  "thai-lan",
+                             "name":  "Thái Lan",
+                             "regions":  [
+                                             "Thái Lan"
+                                         ],
+                             "min_price":  46000
+                         },
+                         {
+                             "slug":  "trung-quoc",
+                             "name":  "Trung Quốc",
+                             "regions":  [
+                                             "Trung Quốc đại lục",
+                                             "Trung Quốc đại lục TikTok",
+                                             "Trung Quốc + Hồng Kông + Macao"
+                                         ],
+                             "min_price":  23000
+                         },
+                         {
+                             "slug":  "singapore",
+                             "name":  "Singapore",
+                             "regions":  [
+                                             "Singapore + Malaysia",
+                                             "Singapore + Malaysia + Thái Lan",
+                                             "Singapore + Malaysia + Indonesia",
+                                             "Singapore"
+                                         ],
+                             "min_price":  28000
+                         },
+                         {
+                             "slug":  "dai-loan",
+                             "name":  "Đài Loan",
+                             "regions":  [
+                                             "Đài Loan"
+                                         ],
+                             "min_price":  32000
+                         },
+                         {
+                             "slug":  "malaysia",
+                             "name":  "Malaysia",
+                             "regions":  [
+                                             "Singapore + Malaysia",
+                                             "Singapore + Malaysia + Thái Lan",
+                                             "Singapore + Malaysia + Indonesia",
+                                             "Malaysia"
+                                         ],
+                             "min_price":  28000
+                         },
+                         {
+                             "slug":  "my",
+                             "name":  "Mỹ",
+                             "regions":  [
+                                             "Mỹ",
+                                             "Mỹ + Canada",
+                                             "Mỹ + Canada + Mexico"
+                                         ],
+                             "min_price":  32000
+                         },
+                         {
+                             "slug":  "chau-au",
+                             "name":  "Châu Âu",
+                             "regions":  [
+                                             "Châu Âu (30 nước)",
+                                             "Châu Âu (33 nước)",
+                                             "Châu Âu (40 nước)",
+                                             "Châu Âu (41 nước)"
+                                         ],
+                             "min_price":  57000
+                         },
+                         {
+                             "slug":  "dong-nam-a",
+                             "name":  "Đông Nam Á",
+                             "regions":  [
+                                             "Đông Nam Á (4 nước)",
+                                             "Đông Nam Á (5 nước)"
+                                         ],
+                             "min_price":  32000
+                         }
+                     ]
+}
