@@ -282,7 +282,7 @@ function Render-OrderModal($rel) {
       <div class="form-group">
         <label class="checkbox-row">
           <input type="checkbox" id="order-physical-check">
-          <span><strong>Nhận SIM vật lý</strong> (giao tận nơi — bắt buộc điền SĐT và địa chỉ nhận)</span>
+          <span><strong>Nhận SIM vật lý</strong> (giao tận nơi — bắt buộc điền SĐT &amp; địa chỉ, shop báo phí ship qua Zalo)</span>
         </label>
       </div>
 
@@ -521,13 +521,14 @@ $homePreRecHtml = ""
 foreach ($c in $homeDefaultCards) {
     $item = $c.item
     $popCls = if ($c.tierKey -eq "pho-bien") { " rec-card--popular" } else { "" }
+    $ctaCls = if ($c.tierKey -eq "pho-bien" -or $homeDefaultCards.Count -eq 1) { "btn btn-primary btn-block" } else { "btn btn-cta-secondary btn-block" }
     $dayLabel = if ($item.effectiveDays -gt 5) { "$($item.plan.family) · Áp dụng mốc $($item.effectiveDays) ngày" } else { "$($item.plan.family) · $($item.effectiveDays) ngày" }
     $noteTxt = Format-PlanNote $item.plan
     $expTxt = if ($item.plan.family -eq "Unlimited") { "Thoải mái lướt web, bản đồ, mạng xã hội và gọi video cả chuyến không lo hết data." } else { "Đủ cho bản đồ, nhắn tin, lướt mạng xã hội và gọi video hằng ngày." }
     $homePreRecHtml += @"
 <article class="rec-card$popCls">
   <div>
-    <span class="rec-badge">$(Html-Escape $c.tier)</span>
+    <div class="rec-badge-row"><span class="rec-badge">$(Html-Escape $c.tier)</span></div>
     <h3 class="rec-title">$(Html-Escape $item.plan.label)</h3>
     <p class="rec-family">$(Html-Escape $dayLabel)</p>
   </div>
@@ -538,8 +539,8 @@ foreach ($c in $homeDefaultCards) {
   <p class="rec-explain">$(Html-Escape $expTxt)</p>
   <p class="rec-note">$(Html-Escape $noteTxt)</p>
   <div class="rec-footer">
-    <label class="physical-sim-opt"><input type="checkbox" data-card-physical="1"><span>Nhận SIM vật lý</span></label>
-    <button type="button" class="btn btn-primary btn-block" data-pick-plan="1" data-dest-name="$(Html-Escape $homeDefaultDest.name)" data-region-name="$(Html-Escape $homeDefaultRegion.name)" data-plan-label="$(Html-Escape $item.plan.label)" data-days="$($item.effectiveDays)" data-price="$($item.price)">Đặt qua Zalo</button>
+    <label class="physical-sim-opt"><input type="checkbox" data-card-physical="1"><span>Nhận SIM vật lý<span class="physical-sim-sub">(giao tận nơi)</span></span></label>
+    <button type="button" class="$ctaCls" data-pick-plan="1" data-dest-name="$(Html-Escape $homeDefaultDest.name)" data-region-name="$(Html-Escape $homeDefaultRegion.name)" data-plan-label="$(Html-Escape $item.plan.label)" data-days="$($item.effectiveDays)" data-price="$($item.price)">Đặt qua Zalo</button>
     <a class="rec-detail-link" href="./esim-$($homeDefaultDest.slug)/?days=5#bang-gia">Xem bảng giá chi tiết $(Html-Escape $homeDefaultDest.name)</a>
   </div>
 </article>
@@ -781,13 +782,15 @@ foreach ($dMeta in $visibleDests) {
     foreach ($c in $defaultCards) {
         $item = $c.item
         $popCls = if ($c.tierKey -eq "pho-bien") { " rec-card--popular" } else { "" }
+        $ctaCls = if ($c.tierKey -eq "pho-bien" -or $defaultCards.Count -eq 1) { "btn btn-primary btn-block" } else { "btn btn-cta-secondary btn-block" }
+        $tkBadgeHtml = if ($defaultRegion.id -eq "trung-quoc-dai-luc-tiktok" -or ($item.plan.note -like "*TikTok*")) { '<span class="rec-badge rec-badge--tiktok">✓ Dùng được TikTok</span>' } else { '' }
         $dayLabel = if ($item.effectiveDays -gt 5) { "$($item.plan.family) · Áp dụng mốc $($item.effectiveDays) ngày" } else { "$($item.plan.family) · $($item.effectiveDays) ngày" }
         $noteTxt = Format-PlanNote $item.plan
         $expTxt = if ($item.plan.family -eq "Unlimited") { "Thoải mái lướt web, bản đồ, mạng xã hội và gọi video cả chuyến không lo hết data." } else { "Đủ cho bản đồ, nhắn tin, lướt mạng xã hội và gọi video hằng ngày." }
         $preRecHtml += @"
 <article class="rec-card$popCls">
   <div>
-    <span class="rec-badge">$(Html-Escape $c.tier)</span>
+    <div class="rec-badge-row"><span class="rec-badge">$(Html-Escape $c.tier)</span>$tkBadgeHtml</div>
     <h3 class="rec-title">$(Html-Escape $item.plan.label)</h3>
     <p class="rec-family">$(Html-Escape $dayLabel)</p>
   </div>
@@ -798,8 +801,8 @@ foreach ($dMeta in $visibleDests) {
   <p class="rec-explain">$(Html-Escape $expTxt)</p>
   <p class="rec-note">$(Html-Escape $noteTxt)</p>
   <div class="rec-footer">
-    <label class="physical-sim-opt"><input type="checkbox" data-card-physical="1"><span>Nhận SIM vật lý</span></label>
-    <button type="button" class="btn btn-primary btn-block" data-pick-plan="1" data-dest-name="$(Html-Escape $dest.name)" data-region-name="$(Html-Escape $defaultRegion.name)" data-plan-label="$(Html-Escape $item.plan.label)" data-days="$($item.effectiveDays)" data-price="$($item.price)">Đặt qua Zalo</button>
+    <label class="physical-sim-opt"><input type="checkbox" data-card-physical="1"><span>Nhận SIM vật lý<span class="physical-sim-sub">(giao tận nơi)</span></span></label>
+    <button type="button" class="$ctaCls" data-pick-plan="1" data-dest-name="$(Html-Escape $dest.name)" data-region-name="$(Html-Escape $defaultRegion.name)" data-plan-label="$(Html-Escape $item.plan.label)" data-days="$($item.effectiveDays)" data-price="$($item.price)">Đặt qua Zalo</button>
     <a class="rec-detail-link" href="#plan-$($item.plan.id)">Xem chi tiết gói trong bảng giá</a>
   </div>
 </article>
@@ -849,6 +852,7 @@ foreach ($dMeta in $visibleDests) {
 <div class="family-block">
   <h3>$famTitle</h3>
   <p class="family-desc">$($familyDescs[$famName])</p>
+  <p class="table-scroll-hint" aria-hidden="true">← Vuốt ngang bảng để xem thêm mốc ngày &amp; cột Số ngày khác →</p>
   <div class="table-scroll">
     <table class="price-table">
       <thead>

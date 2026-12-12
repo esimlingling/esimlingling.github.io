@@ -381,6 +381,19 @@ button {
   color: var(--text);
 }
 
+/* Secondary Card CTA (Blue outline -> Orange hover, keeping Phổ biến as single standout orange CTA) */
+.btn-cta-secondary {
+  background: var(--surface);
+  color: var(--blue);
+  border-color: var(--blue);
+}
+
+.btn-cta-secondary:hover {
+  background: var(--orange);
+  border-color: var(--orange);
+  color: var(--text);
+}
+
 /* Secondary Outline — Blue */
 .btn-outline {
   background: var(--surface);
@@ -607,6 +620,26 @@ button {
   margin: 0;
   accent-color: var(--blue);
   flex-shrink: 0;
+}
+
+.physical-sim-sub {
+  font-weight: 400;
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-left: 4px;
+}
+
+.table-scroll-hint {
+  margin: 0 0 8px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--blue);
+}
+
+@media (min-width: 960px) {
+  .table-scroll-hint {
+    display: none;
+  }
 }
 
 .home-instant-results {
@@ -1202,6 +1235,13 @@ button {
   box-shadow: var(--shadow-md);
 }
 
+.rec-badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
 .rec-badge {
   display: inline-flex;
   align-items: center;
@@ -1214,7 +1254,12 @@ button {
   color: var(--blue);
 }
 
-.rec-card--popular .rec-badge {
+.rec-badge--tiktok {
+  background: #0B1F3A;
+  color: #FFFFFF;
+}
+
+.rec-card--popular .rec-badge:not(.rec-badge--tiktok) {
   background: var(--cyan);
   color: var(--text);
 }

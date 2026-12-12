@@ -123,7 +123,7 @@
     <div class="rec-grid" id="rec-cards-container">
       <article class="rec-card">
   <div>
-    <span class="rec-badge">Tiết kiệm</span>
+    <div class="rec-badge-row"><span class="rec-badge">Tiết kiệm</span></div>
     <h3 class="rec-title">1GB/ngày</h3>
     <p class="rec-family">Theo ngày · 5 ngày</p>
   </div>
@@ -134,13 +134,13 @@
   <p class="rec-explain">Đủ cho bản đồ, nhắn tin, lướt mạng xã hội và gọi video hằng ngày.</p>
   <p class="rec-note">Hết data trong ngày thì mất kết nối đến khi sang ngày mới. (Gợi ý kết hợp dùng Wi-Fi)</p>
   <div class="rec-footer">
-    <label class="physical-sim-opt"><input type="checkbox" data-card-physical="1"><span>Nhận SIM vật lý</span></label>
-    <button type="button" class="btn btn-primary btn-block" data-pick-plan="1" data-dest-name="Singapore" data-region-name="Singapore + Malaysia" data-plan-label="1GB/ngày" data-days="5" data-price="85000">Đặt qua Zalo</button>
+    <label class="physical-sim-opt"><input type="checkbox" data-card-physical="1"><span>Nhận SIM vật lý<span class="physical-sim-sub">(giao tận nơi)</span></span></label>
+    <button type="button" class="btn btn-cta-secondary btn-block" data-pick-plan="1" data-dest-name="Singapore" data-region-name="Singapore + Malaysia" data-plan-label="1GB/ngày" data-days="5" data-price="85000">Đặt qua Zalo</button>
     <a class="rec-detail-link" href="#plan-singapore-malaysia--theo-ngay--1gb-ngay">Xem chi tiết gói trong bảng giá</a>
   </div>
 </article><article class="rec-card rec-card--popular">
   <div>
-    <span class="rec-badge">Phổ biến</span>
+    <div class="rec-badge-row"><span class="rec-badge">Phổ biến</span></div>
     <h3 class="rec-title">2GB/ngày</h3>
     <p class="rec-family">Theo ngày · 5 ngày</p>
   </div>
@@ -151,13 +151,13 @@
   <p class="rec-explain">Đủ cho bản đồ, nhắn tin, lướt mạng xã hội và gọi video hằng ngày.</p>
   <p class="rec-note">Hết data trong ngày thì mất kết nối đến khi sang ngày mới. (Gợi ý kết hợp dùng Wi-Fi)</p>
   <div class="rec-footer">
-    <label class="physical-sim-opt"><input type="checkbox" data-card-physical="1"><span>Nhận SIM vật lý</span></label>
+    <label class="physical-sim-opt"><input type="checkbox" data-card-physical="1"><span>Nhận SIM vật lý<span class="physical-sim-sub">(giao tận nơi)</span></span></label>
     <button type="button" class="btn btn-primary btn-block" data-pick-plan="1" data-dest-name="Singapore" data-region-name="Singapore + Malaysia" data-plan-label="2GB/ngày" data-days="5" data-price="137000">Đặt qua Zalo</button>
     <a class="rec-detail-link" href="#plan-singapore-malaysia--theo-ngay--2gb-ngay">Xem chi tiết gói trong bảng giá</a>
   </div>
 </article><article class="rec-card">
   <div>
-    <span class="rec-badge">Thoải mái</span>
+    <div class="rec-badge-row"><span class="rec-badge">Thoải mái</span></div>
     <h3 class="rec-title">1GB tốc độ cao/ngày, sau đó 5Mbps</h3>
     <p class="rec-family">Unlimited · 5 ngày</p>
   </div>
@@ -168,8 +168,8 @@
   <p class="rec-explain">Thoải mái lướt web, bản đồ, mạng xã hội và gọi video cả chuyến không lo hết data.</p>
   <p class="rec-note">Không bị ngắt kết nối trong suốt thời hạn gói.</p>
   <div class="rec-footer">
-    <label class="physical-sim-opt"><input type="checkbox" data-card-physical="1"><span>Nhận SIM vật lý</span></label>
-    <button type="button" class="btn btn-primary btn-block" data-pick-plan="1" data-dest-name="Singapore" data-region-name="Singapore + Malaysia" data-plan-label="1GB tốc độ cao/ngày, sau đó 5Mbps" data-days="5" data-price="262000">Đặt qua Zalo</button>
+    <label class="physical-sim-opt"><input type="checkbox" data-card-physical="1"><span>Nhận SIM vật lý<span class="physical-sim-sub">(giao tận nơi)</span></span></label>
+    <button type="button" class="btn btn-cta-secondary btn-block" data-pick-plan="1" data-dest-name="Singapore" data-region-name="Singapore + Malaysia" data-plan-label="1GB tốc độ cao/ngày, sau đó 5Mbps" data-days="5" data-price="262000">Đặt qua Zalo</button>
     <a class="rec-detail-link" href="#plan-singapore-malaysia--unlimited--1gb-toc-do-cao-ngay-sau-do-5mbps">Xem chi tiết gói trong bảng giá</a>
   </div>
 </article>
@@ -196,6 +196,7 @@
   <div class="family-block">
   <h3>Data theo ngày</h3>
   <p class="family-desc">Mỗi ngày có hạn mức data riêng; hết data trong ngày thì mất kết nối đến khi sang ngày mới. (Gợi ý kết hợp dùng Wi-Fi)</p>
+  <p class="table-scroll-hint" aria-hidden="true">← Vuốt ngang bảng để xem thêm mốc ngày &amp; cột Số ngày khác →</p>
   <div class="table-scroll">
     <table class="price-table">
       <thead>
@@ -221,6 +222,7 @@
 </div><div class="family-block">
   <h3>Unlimited</h3>
   <p class="family-desc">Kết nối liên tục không lo gián đoạn trong suốt thời hạn gói. Mỗi gói ghi rõ phần tốc độ cao và tốc độ duy trì sau đó.</p>
+  <p class="table-scroll-hint" aria-hidden="true">← Vuốt ngang bảng để xem thêm mốc ngày &amp; cột Số ngày khác →</p>
   <div class="table-scroll">
     <table class="price-table">
       <thead>
@@ -245,6 +247,7 @@
 </div><div class="family-block">
   <h3>Data tổng</h3>
   <p class="family-desc">Dung lượng dùng chung cho cả chuyến đi, bán theo các mốc ngày có sẵn. Hết dung lượng sẽ áp dụng đúng theo ghi chú của từng gói.</p>
+  <p class="table-scroll-hint" aria-hidden="true">← Vuốt ngang bảng để xem thêm mốc ngày &amp; cột Số ngày khác →</p>
   <div class="table-scroll">
     <table class="price-table">
       <thead>
@@ -285,6 +288,7 @@
   <div class="family-block">
   <h3>Data theo ngày</h3>
   <p class="family-desc">Mỗi ngày có hạn mức data riêng; hết data trong ngày thì mất kết nối đến khi sang ngày mới. (Gợi ý kết hợp dùng Wi-Fi)</p>
+  <p class="table-scroll-hint" aria-hidden="true">← Vuốt ngang bảng để xem thêm mốc ngày &amp; cột Số ngày khác →</p>
   <div class="table-scroll">
     <table class="price-table">
       <thead>
@@ -310,6 +314,7 @@
 </div><div class="family-block">
   <h3>Unlimited</h3>
   <p class="family-desc">Kết nối liên tục không lo gián đoạn trong suốt thời hạn gói. Mỗi gói ghi rõ phần tốc độ cao và tốc độ duy trì sau đó.</p>
+  <p class="table-scroll-hint" aria-hidden="true">← Vuốt ngang bảng để xem thêm mốc ngày &amp; cột Số ngày khác →</p>
   <div class="table-scroll">
     <table class="price-table">
       <thead>
@@ -334,6 +339,7 @@
 </div><div class="family-block">
   <h3>Data tổng</h3>
   <p class="family-desc">Dung lượng dùng chung cho cả chuyến đi, bán theo các mốc ngày có sẵn. Hết dung lượng sẽ áp dụng đúng theo ghi chú của từng gói.</p>
+  <p class="table-scroll-hint" aria-hidden="true">← Vuốt ngang bảng để xem thêm mốc ngày &amp; cột Số ngày khác →</p>
   <div class="table-scroll">
     <table class="price-table">
       <thead>
@@ -374,6 +380,7 @@
   <div class="family-block">
   <h3>Data theo ngày</h3>
   <p class="family-desc">Mỗi ngày có hạn mức data riêng; hết data trong ngày thì mất kết nối đến khi sang ngày mới. (Gợi ý kết hợp dùng Wi-Fi)</p>
+  <p class="table-scroll-hint" aria-hidden="true">← Vuốt ngang bảng để xem thêm mốc ngày &amp; cột Số ngày khác →</p>
   <div class="table-scroll">
     <table class="price-table">
       <thead>
@@ -399,6 +406,7 @@
 </div><div class="family-block">
   <h3>Unlimited</h3>
   <p class="family-desc">Kết nối liên tục không lo gián đoạn trong suốt thời hạn gói. Mỗi gói ghi rõ phần tốc độ cao và tốc độ duy trì sau đó.</p>
+  <p class="table-scroll-hint" aria-hidden="true">← Vuốt ngang bảng để xem thêm mốc ngày &amp; cột Số ngày khác →</p>
   <div class="table-scroll">
     <table class="price-table">
       <thead>
@@ -422,6 +430,7 @@
 </div><div class="family-block">
   <h3>Data tổng</h3>
   <p class="family-desc">Dung lượng dùng chung cho cả chuyến đi, bán theo các mốc ngày có sẵn. Hết dung lượng sẽ áp dụng đúng theo ghi chú của từng gói.</p>
+  <p class="table-scroll-hint" aria-hidden="true">← Vuốt ngang bảng để xem thêm mốc ngày &amp; cột Số ngày khác →</p>
   <div class="table-scroll">
     <table class="price-table">
       <thead>
@@ -462,6 +471,7 @@
   <div class="family-block">
   <h3>Data tổng</h3>
   <p class="family-desc">Dung lượng dùng chung cho cả chuyến đi, bán theo các mốc ngày có sẵn. Hết dung lượng sẽ áp dụng đúng theo ghi chú của từng gói.</p>
+  <p class="table-scroll-hint" aria-hidden="true">← Vuốt ngang bảng để xem thêm mốc ngày &amp; cột Số ngày khác →</p>
   <div class="table-scroll">
     <table class="price-table">
       <thead>
@@ -637,7 +647,7 @@
       <div class="form-group">
         <label class="checkbox-row">
           <input type="checkbox" id="order-physical-check">
-          <span><strong>Nhận SIM vật lý</strong> (giao tận nơi — bắt buộc điền SĐT và địa chỉ nhận)</span>
+          <span><strong>Nhận SIM vật lý</strong> (giao tận nơi — bắt buộc điền SĐT &amp; địa chỉ, shop báo phí ship qua Zalo)</span>
         </label>
       </div>
 

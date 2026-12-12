@@ -468,13 +468,30 @@
     }
 
     result.cards.forEach((card) => {
+      const isPopular = card.tierKey === 'pho-bien';
+      const isOnlyCard = result.cards.length === 1;
+      const hasTikTok =
+        region.id === 'trung-quoc-dai-luc-tiktok' ||
+        (card.plan.note && card.plan.note.toLowerCase().includes('tiktok'));
+
       const article = document.createElement('article');
-      article.className = 'rec-card' + (card.tierKey === 'pho-bien' ? ' rec-card--popular' : '');
+      article.className = 'rec-card' + (isPopular ? ' rec-card--popular' : '');
 
       const top = document.createElement('div');
+      const badgeRow = document.createElement('div');
+      badgeRow.className = 'rec-badge-row';
+
       const badge = document.createElement('span');
       badge.className = 'rec-badge';
       badge.textContent = card.tier;
+      badgeRow.appendChild(badge);
+
+      if (hasTikTok) {
+        const tkBadge = document.createElement('span');
+        tkBadge.className = 'rec-badge rec-badge--tiktok';
+        tkBadge.textContent = '✓ Dùng được TikTok';
+        badgeRow.appendChild(tkBadge);
+      }
 
       const title = document.createElement('h3');
       title.className = 'rec-title';
@@ -487,7 +504,7 @@
           ? `${card.plan.family} · Áp dụng mốc ${card.effectiveDays} ngày`
           : `${card.plan.family} · ${card.effectiveDays} ngày`;
 
-      top.appendChild(badge);
+      top.appendChild(badgeRow);
       top.appendChild(title);
       top.appendChild(fam);
 
@@ -513,7 +530,7 @@
       const footer = document.createElement('div');
       footer.className = 'rec-footer';
 
-      // Physical SIM checkbox option on each card
+      // Physical SIM checkbox option on each card with transparent delivery hint
       const physLabel = document.createElement('label');
       physLabel.className = 'physical-sim-opt';
       const physCheck = document.createElement('input');
@@ -521,12 +538,17 @@
       physCheck.setAttribute('data-card-physical', '1');
       const physSpan = document.createElement('span');
       physSpan.textContent = 'Nhận SIM vật lý';
+      const physSub = document.createElement('span');
+      physSub.className = 'physical-sim-sub';
+      physSub.textContent = '(giao tận nơi)';
+      physSpan.appendChild(physSub);
       physLabel.appendChild(physCheck);
       physLabel.appendChild(physSpan);
 
       const orderBtn = document.createElement('button');
       orderBtn.type = 'button';
-      orderBtn.className = 'btn btn-primary btn-block';
+      orderBtn.className =
+        (isPopular || isOnlyCard ? 'btn btn-primary' : 'btn btn-cta-secondary') + ' btn-block';
       orderBtn.textContent = 'Đặt qua Zalo';
       orderBtn.addEventListener('click', () => {
         if (global.ESIMLinglingOpenOrder) {
