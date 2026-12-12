@@ -194,6 +194,9 @@ function Render-Header($rel, $activeNav) {
       <li><a href="${rel}#diem-den">Điểm đến phổ biến</a></li>
       <li><a href="${rel}huong-dan-cai-dat-esim/">Hướng dẫn cài đặt eSIM</a></li>
       <li><a href="${rel}kiem-tra-esim/">Kiểm tra máy hỗ trợ eSIM</a></li>
+      <li><a href="${rel}so-sanh-esim-va-sim-vat-ly/">So sánh eSIM hay SIM vật lý</a></li>
+      <li><a href="${rel}so-sanh-esim-va-roaming/">So sánh eSIM hay Roaming</a></li>
+      <li><a href="${rel}so-sanh-esim-va-wifi-di-dong/">So sánh eSIM hay Wi-Fi di động</a></li>
       <li><a href="${rel}hoi-dap/">Hỏi đáp thường gặp</a></li>
       <li><a href="${rel}chinh-sach/">Chính sách giao hàng &amp; hoàn tiền</a></li>
       <li><a href="${rel}doi-tac/">Chương trình đối tác</a></li>
@@ -221,7 +224,10 @@ function Render-Footer($rel) {
         <ul class="footer-links">
           <li><a href="${rel}huong-dan-cai-dat-esim/">Hướng dẫn cài đặt eSIM</a></li>
           <li><a href="${rel}kiem-tra-esim/">Kiểm tra điện thoại hỗ trợ eSIM</a></li>
-          <li><a href="${rel}chinh-sach/">Chính sách giao hàng, hoàn tiền &amp; bảo mật</a></li>
+          <li><a href="${rel}so-sanh-esim-va-sim-vat-ly/">So sánh: eSIM hay SIM vật lý?</a></li>
+          <li><a href="${rel}so-sanh-esim-va-roaming/">So sánh: eSIM hay Roaming?</a></li>
+          <li><a href="${rel}so-sanh-esim-va-wifi-di-dong/">So sánh: eSIM hay Wi-Fi di động?</a></li>
+          <li><a href="${rel}chinh-sach/">Chính sách giao hàng &amp; hoàn tiền</a></li>
           <li><a href="${rel}hoi-dap/">Hỏi đáp thường gặp</a></li>
           <li><a href="${rel}doi-tac/">Chương trình đối tác &amp; giới thiệu</a></li>
         </ul>
@@ -688,6 +694,29 @@ $homeBody = @"
   </div>
 </section>
 
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <h2>Đang phân vân chọn cách vào mạng khi đi nước ngoài?</h2>
+      <p>Xem nhanh bảng so sánh ngắn gọn giúp bạn chọn đúng phương án tiết kiệm và tiện nhất.</p>
+    </div>
+    <div class="compare-links-grid">
+      <a class="compare-link-card" href="./so-sanh-esim-va-sim-vat-ly/">
+        <strong>eSIM hay SIM vật lý?</strong>
+        <span>So sánh thời gian nhận, cách cài đặt, giữ SIM chính nhận OTP và khi nào nên chọn SIM vật lý.</span>
+      </a>
+      <a class="compare-link-card" href="./so-sanh-esim-va-roaming/">
+        <strong>eSIM hay Roaming nhà mạng?</strong>
+        <span>So sánh kiểm soát chi phí trọn gói, tránh cước roaming ngoài ý muốn và cách giữ số Việt Nam.</span>
+      </a>
+      <a class="compare-link-card" href="./so-sanh-esim-va-wifi-di-dong/">
+        <strong>eSIM hay Wi-Fi di động (cục phát)?</strong>
+        <span>So sánh sự gọn nhẹ, không cần đặt cọc/sạc pin, tách đoàn vẫn có mạng và chia sẻ nhóm đông.</span>
+      </a>
+    </div>
+  </div>
+</section>
+
 <section class="section section--alt">
   <div class="container">
     <div class="section-head">
@@ -770,7 +799,7 @@ foreach ($dMeta in $visibleDests) {
     if ($slug -eq "singapore" -or $slug -eq "malaysia") {
         $regionSpecialNote = "<div class=`"callout`"><strong>Mẹo tiết kiệm:</strong> Các vùng đa quốc gia (như <strong>Singapore + Malaysia</strong>, <strong>Singapore + Malaysia + Thái Lan</strong>) được đưa lên đầu vì dùng tốt ngay tại $(Html-Escape $dest.name) với rất nhiều mốc ngày và giá thấp hơn nhiều so với gói đơn lẻ.</div>"
     } elseif ($slug -eq "trung-quoc") {
-        $regionSpecialNote = "<div class=`"callout`"><strong>Chọn đúng vùng Trung Quốc:</strong> Chọn tab <strong>Trung Quốc đại lục TikTok</strong> nếu bạn cần dùng được cả TikTok; chọn <strong>Trung Quốc + Hồng Kông + Macao</strong> nếu hành trình đi qua nhiều khu vực.</div>"
+        $regionSpecialNote = "<div class=`"callout`"><strong>Dùng trực tiếp Google, Facebook, Zalo không cần VPN.</strong> Riêng nhu cầu <strong>TikTok</strong> hãy chọn tab <strong>Trung Quốc đại lục TikTok</strong>; đi qua Hồng Kông/Macao chọn tab <strong>Trung Quốc + Hồng Kông + Macao</strong>.</div>"
     } elseif ($slug -eq "chau-au" -or $slug -eq "dong-nam-a") {
         $regionSpecialNote = "<div class=`"callout callout--warn`"><strong>Lưu ý danh sách nước:</strong> Nhắn Zalo <a href=`"$($config.zalo_url)`" data-zalo-consult=`"1`" rel=`"noopener noreferrer`" target=`"_blank`"><strong>$($config.zalo_display)</strong></a> để biết danh sách nước cụ thể của từng nhóm vùng trước khi đặt.</div>"
     }
@@ -892,10 +921,14 @@ foreach ($dMeta in $visibleDests) {
 "@
     }
 
-    # Editorial intro paragraphs
+    # Editorial Q&A sections (H3 customer questions + short bullets for SEO & AI readability)
     $introHtml = ""
-    foreach ($para in $editorial.intro) {
-        $introHtml += "<p>$(Html-Escape $para)</p>`n"
+    foreach ($sec in $editorial.sections) {
+        $introHtml += "<h3>$(Html-Escape $sec.h3)</h3>`n<ul>`n"
+        foreach ($b in $sec.bullets) {
+            $introHtml += "  <li>$(Html-Escape $b)</li>`n"
+        }
+        $introHtml += "</ul>`n"
     }
 
     # FAQs
@@ -994,9 +1027,9 @@ foreach ($dMeta in $visibleDests) {
 <section class="section">
   <div class="container">
     <div class="prose-card">
-      <h2>Thông tin hữu ích khi dùng eSIM $(Html-Escape $dest.name)</h2>
+      <h2>Câu hỏi trọng tâm về eSIM $(Html-Escape $dest.name)</h2>
       $introHtml
-      <p style="margin-bottom:0;">Xem thêm: <a href="../huong-dan-cai-dat-esim/">Hướng dẫn cài đặt eSIM iPhone &amp; Android</a> · <a href="../kiem-tra-esim/">Kiểm tra điện thoại hỗ trợ eSIM</a> · <a href="../hoi-dap/">Hỏi đáp chung</a>.</p>
+      <p style="margin-bottom:0;">Xem thêm: <a href="../huong-dan-cai-dat-esim/">Hướng dẫn cài đặt eSIM</a> · <a href="../kiem-tra-esim/">Kiểm tra máy hỗ trợ</a> · <a href="../so-sanh-esim-va-sim-vat-ly/">eSIM hay SIM vật lý</a> · <a href="../so-sanh-esim-va-roaming/">eSIM hay Roaming</a> · <a href="../so-sanh-esim-va-wifi-di-dong/">eSIM hay Wi-Fi di động</a> · <a href="../hoi-dap/">Hỏi đáp</a>.</p>
     </div>
   </div>
 </section>
@@ -1412,6 +1445,311 @@ Write-Utf8 (Join-Path $RepoRoot "doi-tac\index.html") (Render-Layout @{
 })
 
 # =========================================================================
+# 8B. BUILD 3 DEDICATED SEO COMPARISON PAGES
+# =========================================================================
+$compareDestGridHtml = ""
+foreach ($d in $visibleDests) {
+    $compareDestGridHtml += @"
+<a class="dest-card" href="../esim-$($d.slug)/">
+  <div class="dest-card-top">
+    <img class="flag-icon flag-icon--lg" src="../assets/img/flags/$($d.slug).svg" alt="$(Html-Escape $d.name)" width="32" height="24" loading="lazy">
+    <span class="dest-name">eSIM $(Html-Escape $d.name)</span>
+  </div>
+  <div class="dest-price">từ $(Format-VND $d.min_price)</div>
+</a>
+"@
+}
+
+# --- Page A: /so-sanh-esim-va-sim-vat-ly/ ---
+$cmpSimFaqs = @(
+    @{ q = "eSIM hay SIM vật lý tốt hơn khi đi du lịch ngắn ngày?"; a = "Nếu điện thoại hỗ trợ eSIM (bản quốc tế), eSIM tiện hơn rõ rệt: nhận mã QR trong 5–15 phút, không cần chờ ship, không cần tháo SIM Việt Nam và vẫn nhận OTP ngân hàng bình thường. Nếu máy không hỗ trợ eSIM, bạn chọn SIM vật lý." },
+    @{ q = "eSIM Lingling có bán cả SIM vật lý không?"; a = "Có. Ngay trên mỗi gói cước của website đều có ô tick 'Nhận SIM vật lý (giao tận nơi)' dành cho khách dùng máy chưa hỗ trợ eSIM hoặc thích lắp SIM rời." },
+    @{ q = "Dùng eSIM có bị mất số điện thoại chính Việt Nam không?"; a = "Không. SIM vật lý Việt Nam vẫn nằm nguyên trong khay SIM để nhận SMS OTP và cuộc gọi, còn eSIM chạy song song cho dữ liệu di động." }
+)
+$cmpSimFaqHtml = ($cmpSimFaqs | ForEach-Object { "<details class=`"faq-item`"><summary>$(Html-Escape $_.q)</summary><div class=`"faq-body`"><p>$(Html-Escape $_.a)</p></div></details>" }) -join "`n"
+
+$cmpSimBody = @"
+<section class="hero" style="padding-bottom:24px;">
+  <div class="container">
+    <nav aria-label="Đường dẫn">
+      <ol class="breadcrumb">
+        <li><a href="../">Trang chủ</a></li>
+        <li aria-current="page">So sánh eSIM hay SIM vật lý</li>
+      </ol>
+    </nav>
+    <h1>eSIM hay SIM vật lý: Đi du lịch nên chọn loại nào?</h1>
+    <p class="hero-sub">So sánh nhanh ưu nhược điểm giữa eSIM và SIM vật lý để chọn đúng giải pháp gọn nhẹ, tiết kiệm và giữ được SIM chính nhận OTP ngân hàng.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="prose-card">
+      <h2>Bảng so sánh eSIM và SIM vật lý du lịch</h2>
+      <p class="table-scroll-hint" aria-hidden="true">← Vuốt ngang bảng để xem đầy đủ →</p>
+      <div class="table-scroll">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th scope="col">Tiêu chí</th>
+              <th scope="col">eSIM du lịch</th>
+              <th scope="col">SIM vật lý du lịch</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Thời gian nhận</strong></td><td>Nhận mã QR trong 5–15 phút (8:00 – 22:00 hằng ngày). Đặt sát giờ bay vẫn kịp.</td><td>Cần thời gian giao tận nơi hoặc mua tại sân bay.</td></tr>
+            <tr><td><strong>Cách cài đặt</strong></td><td>Quét mã QR trong Cài đặt khi có Wi-Fi, không cần que chọc SIM.</td><td>Phải tháo khay SIM, thay thẻ SIM vật lý.</td></tr>
+            <tr><td><strong>Giữ SIM chính nhận OTP</strong></td><td>Giữ nguyên SIM Việt Nam trong máy để nhận OTP ngân hàng bình thường.</td><td>Nếu máy chỉ có 1 khe SIM vật lý, phải tháo SIM chính ra (dễ mất SIM, không nhận được OTP).</td></tr>
+            <tr><td><strong>Tương thích điện thoại</strong></td><td>Cần máy bản quốc tế có hỗ trợ eSIM (<a href="../kiem-tra-esim/">kiểm tra *#06# trong 30 giây</a>).</td><td>Dùng được cho hầu hết mọi điện thoại bản quốc tế.</td></tr>
+            <tr><td><strong>Chuyển sang máy khác</strong></td><td>Mỗi mã QR chỉ quét và cài 1 lần trên 1 máy.</td><td>Có thể tháo thẻ SIM sang máy khác.</td></tr>
+            <tr><td><strong>Hoàn tiền khi đổi kế hoạch</strong></td><td>Hoàn 100% trong 3 ngày nếu chưa quét mã QR.</td><td>Liên hệ trực tiếp Zalo 0866.913.918.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Khi nào bạn nên chọn eSIM?</h3>
+      <ul>
+        <li>Điện thoại có hỗ trợ eSIM (bản quốc tế không khóa mạng).</li>
+        <li>Muốn giữ nguyên SIM Việt Nam trong máy để nhận tin nhắn OTP ngân hàng và liên lạc quan trọng.</li>
+        <li>Cần nhận nhanh trong 5–15 phút, cài sẵn ở nhà trước khi ra sân bay.</li>
+      </ul>
+
+      <h3>Khi nào bạn nên chọn SIM vật lý?</h3>
+      <ul>
+        <li>Điện thoại chưa hỗ trợ eSIM hoặc máy phiên bản 2 SIM vật lý không có mục Thêm eSIM.</li>
+        <li>Bạn muốn dễ dàng tháo SIM chuyển qua lại giữa nhiều máy (ví dụ lắp vào máy phụ hoặc bộ phát).</li>
+        <li>Tại eSIM Lingling, bạn vẫn có thể chọn gói ngay trên web rồi tick ô <strong>Nhận SIM vật lý</strong> để shop giao tận nơi.</li>
+      </ul>
+
+      <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:16px;">
+        <a class="btn btn-primary" href="../kiem-tra-esim/">Kiểm tra máy có hỗ trợ eSIM không</a>
+        <a class="btn btn-outline" href="../huong-dan-cai-dat-esim/">Xem hướng dẫn cài đặt eSIM 3 bước</a>
+      </div>
+    </div>
+
+    <div style="margin-top:28px;">
+      <div class="section-head"><h2>Câu hỏi thường gặp</h2></div>
+      <div class="faq-list">$cmpSimFaqHtml</div>
+    </div>
+
+    <div style="margin-top:28px;">
+      <div class="section-head"><h2>Xem thêm các bài so sánh khác</h2></div>
+      <div class="compare-links-grid">
+        <a class="compare-link-card" href="../so-sanh-esim-va-roaming/"><strong>eSIM hay Roaming nhà mạng?</strong><span>So sánh chi phí trọn gói và cách tránh phát sinh cước chuyển vùng.</span></a>
+        <a class="compare-link-card" href="../so-sanh-esim-va-wifi-di-dong/"><strong>eSIM hay Wi-Fi di động?</strong><span>So sánh gọn nhẹ, pin, đặt cọc thiết bị và đi nhóm.</span></a>
+        <a class="compare-link-card" href="../huong-dan-cai-dat-esim/"><strong>Hướng dẫn cài đặt eSIM</strong><span>3 bước cài đặt cho iPhone &amp; Android kèm lưu ý quan trọng.</span></a>
+      </div>
+    </div>
+
+    <div style="margin-top:28px;">
+      <div class="section-head"><h2>Chọn điểm đến để xem bảng giá chi tiết</h2></div>
+      <div class="dest-grid">$compareDestGridHtml</div>
+    </div>
+  </div>
+</section>
+"@
+
+Write-Utf8 (Join-Path $RepoRoot "so-sanh-esim-va-sim-vat-ly\index.html") (Render-Layout @{
+    rel = "../"
+    activeNav = "guide"
+    title = "eSIM hay SIM vật lý? So sánh chi tiết | eSIM Lingling"
+    description = "So sánh eSIM và SIM vật lý du lịch: thời gian nhận 5–15 phút, giữ SIM chính nhận OTP, tương thích máy và gợi ý chọn loại phù hợp."
+    canonical = "$($config.site_url)/so-sanh-esim-va-sim-vat-ly/"
+    jsonLd = @($orgJsonLd, (Build-BreadcrumbLd @(@{name="Trang chủ";url="$($config.site_url)/"}, @{name="So sánh eSIM và SIM vật lý";url="$($config.site_url)/so-sanh-esim-va-sim-vat-ly/"})), (Build-FaqLd $cmpSimFaqs))
+    body = $cmpSimBody
+    includeModal = $false
+})
+
+# --- Page B: /so-sanh-esim-va-roaming/ ---
+$cmpRoamFaqs = @(
+    @{ q = "Dùng eSIM du lịch có bị nhà mạng Việt Nam tính cước Roaming không?"; a = "Không, nếu bạn chọn eSIM làm đường dây Dữ liệu di động, bật Chuyển vùng dữ liệu (Data Roaming) cho riêng eSIM và tắt Chuyển vùng dữ liệu trên SIM chính Việt Nam." },
+    @{ q = "Tại sao nhiều người chọn eSIM du lịch thay vì bật Roaming?"; a = "eSIM du lịch trả trước trọn gói rõ ràng ngay từ đầu (từ 23.000đ, chọn chính xác 1–30 ngày, có cả gói Unlimited), không lo phát sinh cước ngoài ý muốn khi dùng quá dung lượng." },
+    @{ q = "Đi Trung Quốc dùng eSIM hay Roaming tiện hơn?"; a = "eSIM Trung Quốc tại eSIM Lingling truy cập trực tiếp được Google, Facebook, Zalo không cần VPN (và có riêng vùng dùng được TikTok), giá trọn gói minh bạch theo ngày." }
+)
+$cmpRoamFaqHtml = ($cmpRoamFaqs | ForEach-Object { "<details class=`"faq-item`"><summary>$(Html-Escape $_.q)</summary><div class=`"faq-body`"><p>$(Html-Escape $_.a)</p></div></details>" }) -join "`n"
+
+$cmpRoamBody = @"
+<section class="hero" style="padding-bottom:24px;">
+  <div class="container">
+    <nav aria-label="Đường dẫn">
+      <ol class="breadcrumb">
+        <li><a href="../">Trang chủ</a></li>
+        <li aria-current="page">So sánh eSIM hay Roaming</li>
+      </ol>
+    </nav>
+    <h1>eSIM hay Roaming nhà mạng: Đi nước ngoài nên chọn cách nào?</h1>
+    <p class="hero-sub">So sánh rõ ràng giữa eSIM du lịch trả trước và chuyển vùng quốc tế (Roaming) để bạn chọn cách giữ liên lạc chủ động, không lo phát sinh chi phí bất ngờ.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="prose-card">
+      <h2>Bảng so sánh eSIM du lịch và Roaming nhà mạng</h2>
+      <p class="table-scroll-hint" aria-hidden="true">← Vuốt ngang bảng để xem đầy đủ →</p>
+      <div class="table-scroll">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th scope="col">Tiêu chí</th>
+              <th scope="col">eSIM du lịch (eSIM Lingling)</th>
+              <th scope="col">Roaming nhà mạng Việt Nam</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Kiểm soát chi phí</strong></td><td>Trả trước trọn gói 1 lần (từ 23.000đ), không bao giờ phát sinh cước vượt gói.</td><td>Dễ phát sinh cước cao nếu quên đăng ký gói hoặc hết dung lượng gói roaming.</td></tr>
+            <tr><td><strong>Linh hoạt số ngày &amp; data</strong></td><td>Chọn lẻ 1–30 ngày; đủ Data theo ngày, Data tổng và gói Unlimited.</td><td>Thường cố định theo một số ít gói cước có sẵn của từng nhà mạng.</td></tr>
+            <tr><td><strong>Giữ số chính nhận OTP</strong></td><td>Giữ nguyên SIM Việt Nam nhận SMS OTP; tắt Data Roaming trên SIM chính để an toàn.</td><td>Giữ nguyên số chính nghe gọi và nhắn tin trực tiếp.</td></tr>
+            <tr><td><strong>Đi nhiều nước liên tuyến</strong></td><td>Có sẵn gói liên vùng (Singapore + Malaysia + Thái Lan, Mỹ + Canada, Trung Quốc + HK + Macao...).</td><td>Phụ thuộc phạm vi từng gói roaming của nhà mạng.</td></tr>
+            <tr><td><strong>Thao tác cài đặt</strong></td><td>Quét mã QR trong 2–3 phút, nhận mã trong 5–15 phút (8:00 – 22:00).</td><td>Đăng ký qua SMS hoặc ứng dụng nhà mạng.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Khi nào nên chọn eSIM du lịch?</h3>
+      <ul>
+        <li>Bạn chủ yếu cần data 4G/5G mạnh để tra bản đồ, gọi xe, nhắn tin Zalo/WhatsApp, lướt mạng xã hội và làm việc online.</li>
+        <li>Muốn biết trước chính xác tổng chi phí chuyến đi và chắc chắn không bị trừ tiền ngoài ý muốn.</li>
+        <li>Đi Trung Quốc cần vào trực tiếp Google, Facebook, Zalo (không cần VPN) hoặc cần gói dùng được TikTok.</li>
+      </ul>
+
+      <h3>Khi nào cần bật Roaming nhà mạng?</h3>
+      <ul>
+        <li>Bạn bắt buộc phải nghe/gọi thoại truyền thống trực tiếp bằng số di động Việt Nam rất nhiều trong chuyến đi (tuy nhiên vẫn có thể kết hợp: bật Roaming thoại/SMS trên SIM chính, còn toàn bộ dữ liệu di động dùng eSIM du lịch để tiết kiệm).</li>
+      </ul>
+
+      <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:16px;">
+        <a class="btn btn-primary" href="../#diem-den">Xem bảng giá eSIM theo từng nước</a>
+        <a class="btn btn-outline" href="../huong-dan-cai-dat-esim/">Cách cài eSIM không phát sinh cước SIM chính</a>
+      </div>
+    </div>
+
+    <div style="margin-top:28px;">
+      <div class="section-head"><h2>Câu hỏi thường gặp</h2></div>
+      <div class="faq-list">$cmpRoamFaqHtml</div>
+    </div>
+
+    <div style="margin-top:28px;">
+      <div class="section-head"><h2>Xem thêm các bài so sánh khác</h2></div>
+      <div class="compare-links-grid">
+        <a class="compare-link-card" href="../so-sanh-esim-va-sim-vat-ly/"><strong>eSIM hay SIM vật lý?</strong><span>So sánh thời gian nhận, cách cài đặt và giữ SIM chính.</span></a>
+        <a class="compare-link-card" href="../so-sanh-esim-va-wifi-di-dong/"><strong>eSIM hay Wi-Fi di động?</strong><span>So sánh sự gọn nhẹ, sạc pin và chia sẻ nhóm.</span></a>
+        <a class="compare-link-card" href="../chinh-sach/"><strong>Chính sách giao hàng &amp; hoàn tiền</strong><span>Hoàn 100% trong 3 ngày nếu chưa quét mã QR.</span></a>
+      </div>
+    </div>
+
+    <div style="margin-top:28px;">
+      <div class="section-head"><h2>Chọn điểm đến để xem bảng giá chi tiết</h2></div>
+      <div class="dest-grid">$compareDestGridHtml</div>
+    </div>
+  </div>
+</section>
+"@
+
+Write-Utf8 (Join-Path $RepoRoot "so-sanh-esim-va-roaming\index.html") (Render-Layout @{
+    rel = "../"
+    activeNav = "guide"
+    title = "eSIM hay Roaming nhà mạng? So sánh 2026 | eSIM Lingling"
+    description = "So sánh eSIM du lịch và Roaming chuyển vùng quốc tế: kiểm soát chi phí trọn gói từ 23.000đ, giữ SIM chính nhận OTP không sợ cước phát sinh."
+    canonical = "$($config.site_url)/so-sanh-esim-va-roaming/"
+    jsonLd = @($orgJsonLd, (Build-BreadcrumbLd @(@{name="Trang chủ";url="$($config.site_url)/"}, @{name="So sánh eSIM và Roaming";url="$($config.site_url)/so-sanh-esim-va-roaming/"})), (Build-FaqLd $cmpRoamFaqs))
+    body = $cmpRoamBody
+    includeModal = $false
+})
+
+# --- Page C: /so-sanh-esim-va-wifi-di-dong/ ---
+$cmpWifiFaqs = @(
+    @{ q = "Đi du lịch tự túc 1–2 người nên thuê cục phát Wi-Fi hay mua eSIM?"; a = "eSIM tiện hơn rất nhiều: không cần đặt cọc thiết bị, không phải mang thêm cục phát và sạc dự phòng mỗi ngày, đặc biệt khi tách nhau đi mua sắm mỗi người vẫn có mạng riêng." },
+    @{ q = "Dùng eSIM có chia sẻ phát Wi-Fi (Hotspot) cho laptop hoặc người đi cùng được không?"; a = "Có thể dùng tính năng Điểm truy cập cá nhân (Personal Hotspot) trên điện thoại. Nếu hay phát Wi-Fi cho nhiều thiết bị, bạn nên chọn gói Data lớn hoặc nhóm gói Unlimited." },
+    @{ q = "Đi nhóm đông 4–5 người thì sao?"; a = "Nếu cả nhóm đi sát nhau suốt ngày, cục phát Wi-Fi chia tiền ra cũng tiết kiệm; nhưng nếu có lúc tách nhóm tham quan hoặc mua sắm riêng, mỗi người một eSIM gói 1GB/ngày thường gọn và chủ động hơn hẳn." }
+)
+$cmpWifiFaqHtml = ($cmpWifiFaqs | ForEach-Object { "<details class=`"faq-item`"><summary>$(Html-Escape $_.q)</summary><div class=`"faq-body`"><p>$(Html-Escape $_.a)</p></div></details>" }) -join "`n"
+
+$cmpWifiBody = @"
+<section class="hero" style="padding-bottom:24px;">
+  <div class="container">
+    <nav aria-label="Đường dẫn">
+      <ol class="breadcrumb">
+        <li><a href="../">Trang chủ</a></li>
+        <li aria-current="page">So sánh eSIM hay Wi-Fi di động</li>
+      </ol>
+    </nav>
+    <h1>eSIM hay Wi-Fi di động (cục phát): Nên chọn loại nào?</h1>
+    <p class="hero-sub">So sánh thực tế giữa cài eSIM trực tiếp vào điện thoại và thuê cục phát Wi-Fi du lịch theo các tiêu chí gọn nhẹ, chi phí, pin và tính chủ động.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="prose-card">
+      <h2>Bảng so sánh eSIM du lịch và cục phát Wi-Fi di động</h2>
+      <p class="table-scroll-hint" aria-hidden="true">← Vuốt ngang bảng để xem đầy đủ →</p>
+      <div class="table-scroll">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th scope="col">Tiêu chí</th>
+              <th scope="col">eSIM du lịch</th>
+              <th scope="col">Wi-Fi di động (cục phát)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Gọn nhẹ &amp; pin</strong></td><td>Cài thẳng vào máy, không mang thêm thiết bị, không lo hết pin cục phát giữa ngày.</td><td>Phải luôn mang theo cục phát, cáp sạc và sạc mỗi tối.</td></tr>
+            <tr><td><strong>Nhận &amp; trả thiết bị</strong></td><td>Nhận mã QR online trong 5–15 phút, không cần đặt cọc, không cần hoàn trả sau chuyến đi.</td><td>Phải nhận/trả tại sân bay hoặc gửi ship và thường cần đặt cọc thiết bị.</td></tr>
+            <tr><td><strong>Khi tách đoàn mua sắm</strong></td><td>Mỗi người có mạng riêng hoàn toàn độc lập, dễ liên lạc Zalo tìm nhau.</td><td>Người đi xa cục phát sẽ mất mạng ngay lập tức.</td></tr>
+            <tr><td><strong>Chia sẻ nhiều thiết bị</strong></td><td>Phát Hotspot từ điện thoại cho laptop hoặc bạn đồng hành khi cần.</td><td>Kết nối sẵn nhiều máy cùng lúc nếu luôn đi chung một chỗ.</td></tr>
+            <tr><td><strong>Phù hợp nhất cho</strong></td><td>Khách đi 1–3 người, đi công tác, du lịch tự túc thích gọn nhẹ.</td><td>Gia đình hoặc nhóm đi sát nhau cả ngày và có nhiều máy không hỗ trợ eSIM.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Khi nào nên chọn eSIM thay vì thuê cục phát Wi-Fi?</h3>
+      <ul>
+        <li>Đi du lịch tự túc 1–3 người hoặc đi công tác cần di chuyển nhiều, không muốn mang thêm đồ sạc lỉnh kỉnh.</li>
+        <li>Thường xuyên tách nhau khi đi trung tâm thương mại, chợ đêm hoặc ga tàu điện.</li>
+        <li>Muốn đặt sát ngày bay (nhận mã QR trong 5–15 phút từ 8:00 – 22:00) và không phải lo thủ tục hoàn trả thiết bị lúc về.</li>
+      </ul>
+
+      <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:16px;">
+        <a class="btn btn-primary" href="../#diem-den">Chọn điểm đến &amp; xem giá eSIM ngay</a>
+        <a class="btn btn-outline" href="../kiem-tra-esim/">Kiểm tra máy hỗ trợ eSIM</a>
+      </div>
+    </div>
+
+    <div style="margin-top:28px;">
+      <div class="section-head"><h2>Câu hỏi thường gặp</h2></div>
+      <div class="faq-list">$cmpWifiFaqHtml</div>
+    </div>
+
+    <div style="margin-top:28px;">
+      <div class="section-head"><h2>Xem thêm các bài so sánh khác</h2></div>
+      <div class="compare-links-grid">
+        <a class="compare-link-card" href="../so-sanh-esim-va-sim-vat-ly/"><strong>eSIM hay SIM vật lý?</strong><span>So sánh thời gian nhận, cách cài đặt và giữ SIM chính.</span></a>
+        <a class="compare-link-card" href="../so-sanh-esim-va-roaming/"><strong>eSIM hay Roaming nhà mạng?</strong><span>So sánh chi phí trọn gói và cách tránh phát sinh cước.</span></a>
+        <a class="compare-link-card" href="../hoi-dap/"><strong>Hỏi đáp thường gặp</strong><span>Giải đáp ngày lịch, hết data, hoàn tiền 100% trong 3 ngày.</span></a>
+      </div>
+    </div>
+
+    <div style="margin-top:28px;">
+      <div class="section-head"><h2>Chọn điểm đến để xem bảng giá chi tiết</h2></div>
+      <div class="dest-grid">$compareDestGridHtml</div>
+    </div>
+  </div>
+</section>
+"@
+
+Write-Utf8 (Join-Path $RepoRoot "so-sanh-esim-va-wifi-di-dong\index.html") (Render-Layout @{
+    rel = "../"
+    activeNav = "guide"
+    title = "eSIM hay Wi-Fi di động (cục phát)? | eSIM Lingling"
+    description = "So sánh eSIM du lịch và cục phát Wi-Fi di động: không cần đặt cọc hay sạc pin, tách đoàn vẫn có mạng và đặt online trong 5–15 phút."
+    canonical = "$($config.site_url)/so-sanh-esim-va-wifi-di-dong/"
+    jsonLd = @($orgJsonLd, (Build-BreadcrumbLd @(@{name="Trang chủ";url="$($config.site_url)/"}, @{name="So sánh eSIM và Wi-Fi di động";url="$($config.site_url)/so-sanh-esim-va-wifi-di-dong/"})), (Build-FaqLd $cmpWifiFaqs))
+    body = $cmpWifiBody
+    includeModal = $false
+})
+
+# =========================================================================
 # 9. BUILD /404.html
 # =========================================================================
 $notFoundBody = @"
@@ -1446,6 +1784,9 @@ $sitemapUrls = @(
     "$($config.site_url)/",
     "$($config.site_url)/huong-dan-cai-dat-esim/",
     "$($config.site_url)/kiem-tra-esim/",
+    "$($config.site_url)/so-sanh-esim-va-sim-vat-ly/",
+    "$($config.site_url)/so-sanh-esim-va-roaming/",
+    "$($config.site_url)/so-sanh-esim-va-wifi-di-dong/",
     "$($config.site_url)/chinh-sach/",
     "$($config.site_url)/hoi-dap/",
     "$($config.site_url)/doi-tac/"
@@ -1467,6 +1808,28 @@ $urlEntries
 Write-Utf8 (Join-Path $RepoRoot "sitemap.xml") $sitemapXml
 
 $robotsTxt = @"
+# Cho phép tất cả công cụ tìm kiếm và AI search bot lập chỉ mục nội dung công khai
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
 User-agent: *
 Allow: /
 
@@ -1481,34 +1844,42 @@ $llmsDestLines = ($visibleDests | ForEach-Object {
 $llmsTxt = @"
 # eSIM Lingling – SIM Du Lịch Quốc Tế
 
-> Hạ cánh là có mạng – Quét mã là vi vu. Cửa hàng eSIM du lịch quốc tế 100+ điểm đến dành cho khách Việt Nam. Website tĩnh minh bạch giá bán lẻ, không cần đăng nhập, đặt nhanh qua Zalo 0866.913.918.
+> Hạ cánh là có mạng – Quét mã là vi vu. Website tĩnh trưng bày giá bán lẻ minh bạch các gói eSIM & SIM vật lý du lịch quốc tế 100+ điểm đến dành cho khách Việt Nam. Không cần đăng nhập, đặt trực tiếp qua Zalo / WhatsApp 0866.913.918.
 
 ## Thông tin chính
 - Thương hiệu: eSIM Lingling – SIM Du Lịch Quốc Tế
 - Website: $($config.site_url)/
-- Liên hệ đặt hàng & tư vấn: Zalo $($config.zalo_display) ($($config.zalo_url))
-- Giờ hỗ trợ: 8:00 – 22:00 hằng ngày
+- Liên hệ đặt hàng & tư vấn: Zalo $($config.zalo_display) ($($config.zalo_url)) | WhatsApp ($($config.whatsapp_url))
+- Giờ hỗ trợ: 8:00 – 22:00 hằng ngày (hỗ trợ chậm hơn ngoài khung giờ)
 - Cập nhật bảng giá: $($config.price_updated_display)
-- Tiền tệ: VND (giá bán lẻ cuối cùng)
+- Tiền tệ: VND (giá bán lẻ trọn gói)
 
-## Cam kết dịch vụ
-- Nhận mã QR eSIM qua email trong 5–15 phút (8:00 – 22:00 hằng ngày), hỗ trợ chậm hơn ngoài khung giờ.
-- Không cần tháo lắp SIM vật lý, giữ nguyên số chính Việt Nam để nhận mã OTP ngân hàng.
-- Hoàn tiền 100% trong 3 ngày nếu khách hàng chưa quét mã QR eSIM. eSIM đã quét hoặc đã cài đặt không hoàn tiền, trừ khi lỗi do nhà cung cấp.
-- Chỉ chuyển khoản theo thông tin do eSIM Lingling gửi trực tiếp qua Zalo $($config.zalo_display).
+## Dữ kiện cốt lõi (chính sách & quy tắc gói)
+- **Hoàn tiền:** Hoàn tiền 100% trong 3 ngày nếu khách hàng chưa quét mã QR eSIM. eSIM đã quét hoặc đã cài đặt không hoàn tiền, trừ khi lỗi do nhà cung cấp.
+- **Thời gian giao mã QR:** Nhận mã QR eSIM qua email/Zalo trong 5–15 phút (8:00 – 22:00 hằng ngày), hỗ trợ chậm hơn ngoài khung giờ.
+- **Cách tính ngày:** "Ngày" là **ngày dương lịch (Natural day)**, tính từ lúc kích hoạt tại điểm đến đến 24h cùng ngày là hết 1 ngày. Khách cần gói tính tròn 24 giờ hoặc chuyến đi dài hơn 30 ngày nhắn Zalo $($config.zalo_display).
+- **Gói Data theo ngày:** Hết hạn mức data trong ngày sẽ **mất kết nối hoàn toàn** cho đến khi sang ngày mới (gợi ý kết hợp dùng Wi-Fi). Khách cần dùng liên tục nên chọn nhóm gói Unlimited.
+- **Giữ số chính:** Không cần tháo SIM vật lý Việt Nam, giữ nguyên số chính nhận SMS OTP ngân hàng. Có thêm tùy chọn **Nhận SIM vật lý** giao tận nơi cho máy không hỗ trợ eSIM.
+- **eSIM Trung Quốc:** Dùng trực tiếp được **Google, Facebook, Zalo, WhatsApp** mà không cần cài VPN. Riêng nhu cầu **TikTok** chọn đúng vùng **Trung Quốc đại lục TikTok**; đi kèm Hồng Kông/Macao chọn vùng **Trung Quốc + Hồng Kông + Macao**.
+- **An toàn thanh toán:** Chỉ chuyển khoản theo thông tin do eSIM Lingling gửi trong Zalo $($config.zalo_display).
 
-## Danh sách điểm đến nổi bật (giai đoạn thí điểm)
+## Danh sách trang điểm đến (có sẵn bảng giá 3, 5, 7, 10, 15, 30 ngày trong HTML tĩnh)
 $llmsDestLines
 
-*(Khách hàng cần điểm đến khác trong 100+ quốc gia, bao gồm Châu Âu, Đông Nam Á hoặc gói tính theo 24 giờ / trên 30 ngày, vui lòng nhắn Zalo $($config.zalo_display) để được báo giá trực tiếp.)*
+*(Khách hàng cần điểm đến khác trong 100+ quốc gia như Châu Âu, Đông Nam Á đa quốc gia, Úc... hoặc gói 24h / >30 ngày vui lòng nhắn Zalo / WhatsApp $($config.zalo_display).)*
 
-## Trang hướng dẫn & chính sách
-- [Hướng dẫn cài đặt eSIM (iPhone & Android)]($($config.site_url)/huong-dan-cai-dat-esim/)
-- [Kiểm tra điện thoại hỗ trợ eSIM]($($config.site_url)/kiem-tra-esim/)
+## Bài so sánh & tư vấn chọn gói
+- [So sánh: eSIM hay SIM vật lý?]($($config.site_url)/so-sanh-esim-va-sim-vat-ly/)
+- [So sánh: eSIM hay Roaming nhà mạng?]($($config.site_url)/so-sanh-esim-va-roaming/)
+- [So sánh: eSIM hay Wi-Fi di động (cục phát)?]($($config.site_url)/so-sanh-esim-va-wifi-di-dong/)
+
+## Trang hướng dẫn, kiểm tra máy & chính sách
+- [Hướng dẫn cài đặt eSIM (iPhone & Android 3 bước)]($($config.site_url)/huong-dan-cai-dat-esim/)
+- [Kiểm tra điện thoại hỗ trợ eSIM (*#06# & danh sách máy)]($($config.site_url)/kiem-tra-esim/)
 - [Chính sách giao hàng, hoàn tiền & bảo mật]($($config.site_url)/chinh-sach/)
 - [Hỏi đáp thường gặp]($($config.site_url)/hoi-dap/)
 - [Chương trình đối tác & giới thiệu]($($config.site_url)/doi-tac/)
 "@
 Write-Utf8 (Join-Path $RepoRoot "llms.txt") $llmsTxt
 
-Write-Output "BUILD SUCCESS: Generated $($visibleDests.Count) destination pages + 6 core pages + sitemap.xml, robots.txt, llms.txt."
+Write-Output "BUILD SUCCESS: Generated $($visibleDests.Count) destination pages + 9 core/comparison pages + sitemap.xml, robots.txt, llms.txt."

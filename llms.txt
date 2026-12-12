@@ -1,22 +1,25 @@
 # eSIM Lingling – SIM Du Lịch Quốc Tế
 
-> Hạ cánh là có mạng – Quét mã là vi vu. Cửa hàng eSIM du lịch quốc tế 100+ điểm đến dành cho khách Việt Nam. Website tĩnh minh bạch giá bán lẻ, không cần đăng nhập, đặt nhanh qua Zalo 0866.913.918.
+> Hạ cánh là có mạng – Quét mã là vi vu. Website tĩnh trưng bày giá bán lẻ minh bạch các gói eSIM & SIM vật lý du lịch quốc tế 100+ điểm đến dành cho khách Việt Nam. Không cần đăng nhập, đặt trực tiếp qua Zalo / WhatsApp 0866.913.918.
 
 ## Thông tin chính
 - Thương hiệu: eSIM Lingling – SIM Du Lịch Quốc Tế
 - Website: https://esimlingling.github.io/
-- Liên hệ đặt hàng & tư vấn: Zalo 0866.913.918 (https://zalo.me/0866913918)
-- Giờ hỗ trợ: 8:00 – 22:00 hằng ngày
+- Liên hệ đặt hàng & tư vấn: Zalo 0866.913.918 (https://zalo.me/0866913918) | WhatsApp (https://wa.me/84866913918)
+- Giờ hỗ trợ: 8:00 – 22:00 hằng ngày (hỗ trợ chậm hơn ngoài khung giờ)
 - Cập nhật bảng giá: 08/12/2026
-- Tiền tệ: VND (giá bán lẻ cuối cùng)
+- Tiền tệ: VND (giá bán lẻ trọn gói)
 
-## Cam kết dịch vụ
-- Nhận mã QR eSIM qua email trong 5–15 phút (8:00 – 22:00 hằng ngày), hỗ trợ chậm hơn ngoài khung giờ.
-- Không cần tháo lắp SIM vật lý, giữ nguyên số chính Việt Nam để nhận mã OTP ngân hàng.
-- Hoàn tiền 100% trong 3 ngày nếu khách hàng chưa quét mã QR eSIM. eSIM đã quét hoặc đã cài đặt không hoàn tiền, trừ khi lỗi do nhà cung cấp.
-- Chỉ chuyển khoản theo thông tin do eSIM Lingling gửi trực tiếp qua Zalo 0866.913.918.
+## Dữ kiện cốt lõi (chính sách & quy tắc gói)
+- **Hoàn tiền:** Hoàn tiền 100% trong 3 ngày nếu khách hàng chưa quét mã QR eSIM. eSIM đã quét hoặc đã cài đặt không hoàn tiền, trừ khi lỗi do nhà cung cấp.
+- **Thời gian giao mã QR:** Nhận mã QR eSIM qua email/Zalo trong 5–15 phút (8:00 – 22:00 hằng ngày), hỗ trợ chậm hơn ngoài khung giờ.
+- **Cách tính ngày:** "Ngày" là **ngày dương lịch (Natural day)**, tính từ lúc kích hoạt tại điểm đến đến 24h cùng ngày là hết 1 ngày. Khách cần gói tính tròn 24 giờ hoặc chuyến đi dài hơn 30 ngày nhắn Zalo 0866.913.918.
+- **Gói Data theo ngày:** Hết hạn mức data trong ngày sẽ **mất kết nối hoàn toàn** cho đến khi sang ngày mới (gợi ý kết hợp dùng Wi-Fi). Khách cần dùng liên tục nên chọn nhóm gói Unlimited.
+- **Giữ số chính:** Không cần tháo SIM vật lý Việt Nam, giữ nguyên số chính nhận SMS OTP ngân hàng. Có thêm tùy chọn **Nhận SIM vật lý** giao tận nơi cho máy không hỗ trợ eSIM.
+- **eSIM Trung Quốc:** Dùng trực tiếp được **Google, Facebook, Zalo, WhatsApp** mà không cần cài VPN. Riêng nhu cầu **TikTok** chọn đúng vùng **Trung Quốc đại lục TikTok**; đi kèm Hồng Kông/Macao chọn vùng **Trung Quốc + Hồng Kông + Macao**.
+- **An toàn thanh toán:** Chỉ chuyển khoản theo thông tin do eSIM Lingling gửi trong Zalo 0866.913.918.
 
-## Danh sách điểm đến nổi bật (giai đoạn thí điểm)
+## Danh sách trang điểm đến (có sẵn bảng giá 3, 5, 7, 10, 15, 30 ngày trong HTML tĩnh)
 - [eSIM Nhật Bản](https://esimlingling.github.io/esim-nhat-ban/): giá từ 32.000đ (các vùng: Nhật Bản)
 - [eSIM Hàn Quốc](https://esimlingling.github.io/esim-han-quoc/): giá từ 23.000đ (các vùng: Hàn Quốc)
 - [eSIM Thái Lan](https://esimlingling.github.io/esim-thai-lan/): giá từ 46.000đ (các vùng: Thái Lan)
@@ -26,11 +29,16 @@
 - [eSIM Malaysia](https://esimlingling.github.io/esim-malaysia/): giá từ 28.000đ (các vùng: Singapore + Malaysia, Singapore + Malaysia + Thái Lan, Singapore + Malaysia + Indonesia, Malaysia)
 - [eSIM Mỹ](https://esimlingling.github.io/esim-my/): giá từ 32.000đ (các vùng: Mỹ, Mỹ + Canada, Mỹ + Canada + Mexico)
 
-*(Khách hàng cần điểm đến khác trong 100+ quốc gia, bao gồm Châu Âu, Đông Nam Á hoặc gói tính theo 24 giờ / trên 30 ngày, vui lòng nhắn Zalo 0866.913.918 để được báo giá trực tiếp.)*
+*(Khách hàng cần điểm đến khác trong 100+ quốc gia như Châu Âu, Đông Nam Á đa quốc gia, Úc... hoặc gói 24h / >30 ngày vui lòng nhắn Zalo / WhatsApp 0866.913.918.)*
 
-## Trang hướng dẫn & chính sách
-- [Hướng dẫn cài đặt eSIM (iPhone & Android)](https://esimlingling.github.io/huong-dan-cai-dat-esim/)
-- [Kiểm tra điện thoại hỗ trợ eSIM](https://esimlingling.github.io/kiem-tra-esim/)
+## Bài so sánh & tư vấn chọn gói
+- [So sánh: eSIM hay SIM vật lý?](https://esimlingling.github.io/so-sanh-esim-va-sim-vat-ly/)
+- [So sánh: eSIM hay Roaming nhà mạng?](https://esimlingling.github.io/so-sanh-esim-va-roaming/)
+- [So sánh: eSIM hay Wi-Fi di động (cục phát)?](https://esimlingling.github.io/so-sanh-esim-va-wifi-di-dong/)
+
+## Trang hướng dẫn, kiểm tra máy & chính sách
+- [Hướng dẫn cài đặt eSIM (iPhone & Android 3 bước)](https://esimlingling.github.io/huong-dan-cai-dat-esim/)
+- [Kiểm tra điện thoại hỗ trợ eSIM (*#06# & danh sách máy)](https://esimlingling.github.io/kiem-tra-esim/)
 - [Chính sách giao hàng, hoàn tiền & bảo mật](https://esimlingling.github.io/chinh-sach/)
 - [Hỏi đáp thường gặp](https://esimlingling.github.io/hoi-dap/)
 - [Chương trình đối tác & giới thiệu](https://esimlingling.github.io/doi-tac/)

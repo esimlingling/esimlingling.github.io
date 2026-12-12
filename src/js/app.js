@@ -922,7 +922,7 @@
           regionNoteEl.textContent = `Mẹo tiết kiệm: Các vùng đa quốc gia (Singapore + Malaysia...) được đưa lên đầu vì dùng tốt ngay tại ${dest.name} với nhiều mốc ngày và giá tiết kiệm hơn gói đơn lẻ.`;
         } else if (dest.slug === 'trung-quoc') {
           regionNoteEl.hidden = false;
-          regionNoteEl.textContent = 'Chọn vùng Trung Quốc đại lục TikTok nếu bạn cần dùng được cả TikTok; chọn Trung Quốc + Hồng Kông + Macao nếu đi qua nhiều khu vực.';
+          regionNoteEl.textContent = 'Dùng trực tiếp Google, Facebook, Zalo không cần VPN. Riêng TikTok chọn tab Trung Quốc đại lục TikTok; đi kèm Hồng Kông/Macao chọn tab Trung Quốc + Hồng Kông + Macao.';
         } else {
           regionNoteEl.hidden = true;
         }

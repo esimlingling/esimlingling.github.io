@@ -1,9 +1,22 @@
 {
   "nhat-ban": {
-    "intro": [
-      "Khi du lịch hoặc công tác Nhật Bản từ 3 đến 15 ngày, việc có kết nối internet ngay lúc hạ cánh giúp bạn tra tuyến tàu điện, mở bản đồ đường phố, dịch thực đơn và liên lạc Zalo với người thân cực kỳ thuận tiện. Với eSIM Nhật Bản tại eSIM Lingling, bạn không cần tháo lắp SIM vật lý, không phải xếp hàng mua SIM ở sân bay và vẫn giữ nguyên SIM Việt Nam trong máy để nhận tin nhắn OTP ngân hàng.",
-      "Bạn chỉ cần chọn số ngày đi và mức dùng data phù hợp, đặt nhanh qua Zalo 0866.913.918 và nhận mã QR qua email trong vòng 15 phút (khung giờ hỗ trợ 8:00 – 22:00 hằng ngày). Bạn nên quét mã cài đặt eSIM tại nhà khi có Wi-Fi ổn định, tạm tắt eSIM trước khi bay, rồi bật lại cùng mục Chuyển vùng dữ liệu khi máy bay hạ cánh tại Nhật Bản.",
-      "Tất cả gói eSIM Nhật Bản hiển thị trên trang đều tính theo ngày lịch (Natural day) với đầy đủ lựa chọn data theo ngày, data tổng cả chuyến và gói không giới hạn. Nếu bạn đi dài hơn 30 ngày hoặc cần gói tính theo chu kỳ 24 giờ, hãy nhắn Zalo để eSIM Lingling tư vấn riêng."
+    "sections": [
+      {
+        "h3": "eSIM Nhật Bản có gói 3, 5, 7, 10, 15, 30 ngày và gói Unlimited không?",
+        "bullets": [
+          "Có đầy đủ các mốc phổ biến 3, 5, 7, 10, 15, 30 ngày và cho phép chọn lẻ từng ngày từ 1 đến 30 ngày ngay trên bảng giá.",
+          "Gồm đủ 3 nhóm gói: Data theo ngày (1GB, 2GB, 3GB/ngày), gói Unlimited (không giới hạn dung lượng, ghi rõ tốc độ tối đa hoặc tốc độ sau hạn mức cao) và gói Data tổng dùng chung cả chuyến.",
+          "Ngày sử dụng được tính theo ngày dương lịch (Natural day), từ lúc kích hoạt tại Nhật Bản đến 24h cùng ngày là hết 1 ngày. Gói Data theo ngày hết hạn mức trong ngày sẽ mất kết nối đến khi sang ngày mới (gợi ý kết hợp dùng Wi-Fi)."
+        ]
+      },
+      {
+        "h3": "eSIM Nhật Bản có dùng chung khu vực châu Á (Asia / ASEAN) được không?",
+        "bullets": [
+          "Các gói hiển thị trên trang này dùng riêng cho Nhật Bản để tối ưu chi phí tốt nhất cho chuyến đi một nước.",
+          "Nếu lịch trình của bạn đi nhiều nước châu Á (Asia) hoặc kết hợp Hàn Quốc, Đài Loan, Đông Nam Á (ASEAN), hãy nhắn Zalo 0866.913.918 để shop tư vấn gói liên vùng phù hợp.",
+          "Nhận mã QR qua email trong 5–15 phút (8:00 – 22:00 hằng ngày), hỗ trợ chậm hơn ngoài khung giờ; hoàn tiền 100% trong 3 ngày nếu chưa quét mã QR; giữ nguyên SIM chính nhận OTP."
+        ]
+      }
     ],
     "related": ["han-quoc", "dai-loan", "trung-quoc", "thai-lan", "singapore"],
     "faqs": [
@@ -17,11 +30,11 @@
       },
       {
         "q": "Gói data theo ngày tại Nhật Bản hết dung lượng thì sao?",
-        "a": "Với gói Theo ngày, khi dùng hết hạn mức tốc độ cao trong ngày, kết nối sẽ tạm dừng cho đến khi bước sang ngày lịch mới và tự cấp lại dung lượng mới. Nếu muốn dùng liên tục không gián đoạn, bạn có thể chọn nhóm gói Unlimited."
+        "a": "Hết data trong ngày thì mất kết nối đến khi sang ngày mới (gợi ý kết hợp dùng Wi-Fi). Nếu muốn kết nối liên tục không ngắt quãng, bạn nên chọn nhóm gói Unlimited."
       },
       {
         "q": "Đi Nhật Bản 5–7 ngày nên chọn gói data nào?",
-        "a": "Nếu bạn chủ yếu tra bản đồ, xem giờ tàu, nhắn tin và lướt mạng xã hội (mức Vừa), gói 1GB/ngày đến 2GB/ngày là lựa chọn gọn gàng và tiết kiệm. Nếu hay xem video, livestream hoặc phát Wi-Fi cho máy khác, hãy chọn gói Unlimited."
+        "a": "Nếu chủ yếu tra bản đồ, giờ tàu, nhắn tin và lướt mạng xã hội, gói 1GB/ngày đến 2GB/ngày là gọn và tiết kiệm. Nếu hay xem video hoặc phát Wi-Fi, hãy chọn nhóm gói Unlimited."
       },
       {
         "q": "Tôi có thể quét mã QR eSIM Nhật Bản sang điện thoại khác nếu đổi máy không?",
@@ -30,10 +43,23 @@
     ]
   },
   "han-quoc": {
-    "intro": [
-      "Du lịch Hàn Quốc cần internet ổn định mọi lúc để mở bản đồ tìm đường, đặt xe, tra cứu quán ăn và dịch biển hiệu tiếng Hàn. eSIM Hàn Quốc của eSIM Lingling giúp bạn kết nối ngay sau khi hạ cánh mà không phải thuê cục phát Wi-Fi cồng kềnh hay tháo lắp SIM vật lý, đồng thời giữ nguyên số chính tại Việt Nam để nhận mã OTP ngân hàng và tin nhắn quan trọng.",
-      "Quy trình đặt eSIM hoàn toàn đơn giản: chọn số ngày (từ 1 đến 30 ngày) và mức dùng data ngay trên trang, gửi yêu cầu qua Zalo 0866.913.918 và nhận mã QR qua email trong vòng 15 phút (8:00 – 22:00 hằng ngày). Bạn nên cài đặt sẵn bằng Wi-Fi trước khi lên máy bay, tắt tạm đường dây eSIM rồi bật lại cùng Chuyển vùng dữ liệu khi đến Hàn Quốc.",
-      "Bảng giá eSIM Hàn Quốc có đầy đủ gói Theo ngày (tính theo ngày lịch), gói Unlimited cho người dùng nhiều và gói Data tổng dùng chung cho cả hành trình. Mọi mức giá hiển thị đều là giá bán lẻ trọn gói, minh bạch và hoàn tiền 100% trong 3 ngày nếu bạn chưa quét mã QR."
+    "sections": [
+      {
+        "h3": "eSIM Hàn Quốc có gói 3, 5, 7, 10, 15, 30 ngày và gói Unlimited không?",
+        "bullets": [
+          "Có đủ mọi mốc ngày từ 1 đến 30 ngày (3, 5, 7, 10, 15, 30 ngày và ô chọn ngày lẻ theo đúng lịch bay).",
+          "Đủ 3 loại: Data theo ngày (tính theo ngày dương lịch đến 24h cùng ngày; hết hạn mức trong ngày sẽ mất kết nối đến sang ngày mới, gợi ý kết hợp Wi-Fi), Unlimited không giới hạn và Data tổng.",
+          "Có thêm tùy chọn nhận SIM vật lý giao tận nơi nếu điện thoại của bạn chưa hỗ trợ eSIM."
+        ]
+      },
+      {
+        "h3": "eSIM Hàn Quốc có dùng được cho các nước châu Á (Asia) khác không?",
+        "bullets": [
+          "Bảng giá trên trang này áp dụng riêng cho Hàn Quốc giúp tiết kiệm chi phí nhất khi bạn chỉ đi một quốc gia.",
+          "Nếu hành trình kết hợp thêm Nhật Bản, Đài Loan, Trung Quốc hoặc các nước châu Á / Đông Nam Á (Asia / ASEAN), hãy nhắn Zalo 0866.913.918 để được báo giá gói đa quốc gia.",
+          "Nhận mã QR trong 5–15 phút (8:00 – 22:00 hằng ngày), hỗ trợ chậm hơn ngoài khung giờ; hoàn 100% trong 3 ngày nếu chưa quét QR."
+        ]
+      }
     ],
     "related": ["nhat-ban", "dai-loan", "trung-quoc", "thai-lan", "singapore"],
     "faqs": [
@@ -47,33 +73,45 @@
       },
       {
         "q": "Cách tính ngày của eSIM Hàn Quốc như thế nào?",
-        "a": "Các gói hiển thị trên website tính theo ngày lịch (Natural day) bắt đầu từ khi eSIM kích hoạt tại điểm đến. Nếu bạn cần gói tính tròn 24 giờ, hãy nhắn Zalo để được tư vấn thêm."
+        "a": "Các gói hiển thị trên website tính theo ngày dương lịch (Natural day), bắt đầu từ lúc kích hoạt tại Hàn Quốc đến 24h cùng ngày là hết 1 ngày. Nếu cần gói tính tròn 24 giờ, hãy nhắn Zalo 0866.913.918."
       },
       {
         "q": "Nếu đến nơi bật eSIM chưa thấy có mạng thì làm sao?",
-        "a": "Hãy kiểm tra đã bật đường dây eSIM, đã chọn eSIM làm Dữ liệu di động và đã bật Chuyển vùng dữ liệu (Data Roaming) cho riêng eSIM đó. Nếu vẫn chưa kết nối sau 2 phút, hãy nhắn Zalo 0866.913.918 kèm mã ICCID để shop hỗ trợ ngay."
+        "a": "Kiểm tra đã bật đường dây eSIM, chọn eSIM làm Dữ liệu di động và bật Chuyển vùng dữ liệu (Data Roaming) cho riêng eSIM đó. Nếu vẫn chưa kết nối sau 2 phút, nhắn Zalo 0866.913.918 kèm mã ICCID để shop hỗ trợ."
       },
       {
         "q": "Mua eSIM trước chuyến đi bao lâu thì hợp lý?",
-        "a": "Bạn có thể đặt trước 1 đến 7 ngày để chủ động cài đặt sẵn khi có Wi-Fi ổn định ở nhà. Mã QR chưa quét được hỗ trợ hoàn tiền 100% trong vòng 3 ngày."
+        "a": "Bạn có thể đặt trước 1 đến 7 ngày để chủ động cài sẵn bằng Wi-Fi ở nhà (ngày bắt đầu dùng chọn được trong vòng 90 ngày tới). Hoàn tiền 100% trong 3 ngày nếu chưa quét mã QR."
       }
     ]
   },
   "thai-lan": {
-    "intro": [
-      "Thái Lan là điểm đến quen thuộc cho các chuyến du lịch ngắn ngày từ 3 đến 7 ngày. Thay vì chờ đợi mua SIM tại quầy sân bay hay lo lắng làm rơi SIM chính khi tháo lắp, bạn có thể chuẩn bị sẵn eSIM Thái Lan từ eSIM Lingling ngay tại Việt Nam. Chỉ cần quét mã QR một lần, hạ cánh là có mạng ngay để gọi xe, xem bản đồ, đặt vé tham quan và giữ liên lạc với gia đình.",
-      "eSIM Thái Lan có nhiều lựa chọn linh hoạt theo nhu cầu: gói Data theo ngày (1GB, 2GB, 3GB mỗi ngày), gói Data tổng dùng chung cho cả chuyến (3GB đến 50GB) và gói Unlimited không giới hạn dung lượng. Tất cả mức giá đều hiển thị rõ ràng theo từng mốc ngày để bạn dễ so sánh mà không cần tạo tài khoản hay đăng nhập.",
-      "Khi đặt hàng qua Zalo 0866.913.918 trong khung giờ 8:00 – 22:00 hằng ngày, bạn sẽ nhận mã QR qua email trong vòng 15 phút sau khi xác nhận thanh toán. Nếu chuyến đi của bạn kết hợp cả Singapore hoặc Malaysia, hãy tham khảo thêm các gói đa quốc gia để tiết kiệm chi phí."
+    "sections": [
+      {
+        "h3": "eSIM Thái Lan có gói 3, 5, 7, 10, 15, 30 ngày và gói Unlimited không?",
+        "bullets": [
+          "Đầy đủ các mốc phổ biến 3, 5, 7, 10, 15, 30 ngày cùng tùy chọn chọn lẻ 1–30 ngày trong bảng giá.",
+          "Có đủ Data theo ngày (1GB, 2GB, 3GB/ngày — hết data trong ngày mất kết nối đến sang ngày mới, gợi ý kết hợp Wi-Fi), gói Unlimited và các gói Data tổng lớn (3GB đến 50GB).",
+          "Giá bán lẻ trọn gói minh bạch, không cần đăng nhập; giao mã QR trong 5–15 phút (8:00 – 22:00 hằng ngày), hoàn 100% trong 3 ngày nếu chưa quét QR."
+        ]
+      },
+      {
+        "h3": "Đi Thái Lan kết hợp Singapore, Malaysia (ASEAN / Asia) có gói dùng chung không?",
+        "bullets": [
+          "Có. Nếu bạn đi tuyến Thái Lan – Singapore – Malaysia, hãy xem ngay tab vùng Singapore + Malaysia + Thái Lan ở trang eSIM Singapore (giá chỉ từ 28.000đ) để dùng 1 mã QR xuyên suốt.",
+          "Với các tuyến Đông Nam Á (ASEAN) hoặc châu Á (Asia) nhiều nước hơn, nhắn Zalo 0866.913.918 để shop kiểm tra danh sách nước chính xác."
+        ]
+      }
     ],
     "related": ["singapore", "malaysia", "dai-loan", "han-quoc", "nhat-ban"],
     "faqs": [
       {
         "q": "Gói Data tổng 15GB hoặc 30GB Thái Lan khác gì gói Theo ngày?",
-        "a": "Gói Data tổng cho phép bạn dùng chung toàn bộ dung lượng trong suốt thời hạn cố định của gói (ví dụ 7 ngày hoặc 10 ngày), phù hợp nếu có ngày dùng nhiều, ngày dùng ít. Gói Theo ngày chia đều hạn mức từng ngày lịch."
+        "a": "Gói Data tổng dùng chung toàn bộ dung lượng cho cả chuyến đi (ví dụ 7 hoặc 10 ngày), phù hợp nếu có ngày dùng nhiều, ngày dùng ít. Gói Theo ngày chia đều hạn mức theo từng ngày dương lịch."
       },
       {
         "q": "Tôi đi Thái Lan 4 ngày nhưng gói Data tổng chỉ có mốc 5 ngày thì sao?",
-        "a": "Với gói Data tổng, hệ thống sẽ áp dụng mốc ngày lớn hơn gần nhất có trong bảng giá (ví dụ chọn 4 ngày sẽ dùng mốc 5 ngày) để đảm bảo bạn có mạng xuyên suốt cả chuyến."
+        "a": "Với gói Data tổng, hệ thống tự áp dụng mốc ngày lớn hơn gần nhất có trong bảng giá (ví dụ chọn 4 ngày sẽ dùng mốc 5 ngày) để đảm bảo bạn có mạng xuyên suốt cả chuyến."
       },
       {
         "q": "Có giữ được số điện thoại Việt Nam khi dùng eSIM Thái Lan không?",
@@ -81,45 +119,74 @@
       },
       {
         "q": "Khi nào eSIM Thái Lan bắt đầu tính ngày?",
-        "a": "Hiệu lực gói dữ liệu chỉ bắt đầu khi eSIM được kích hoạt và bắt sóng tại Thái Lan. Bạn nên cài đặt trước ở nhà khi có Wi-Fi rồi tạm tắt eSIM cho tới lúc hạ cánh."
+        "a": "Hiệu lực gói dữ liệu bắt đầu từ lúc eSIM kích hoạt tại Thái Lan, tính đến 24h cùng ngày là hết 1 ngày dương lịch. Nên cài sẵn ở nhà bằng Wi-Fi rồi tạm tắt cho tới khi hạ cánh."
       }
     ]
   },
   "trung-quoc": {
-    "intro": [
-      "Khi đi du lịch, đánh hàng hoặc công tác Trung Quốc, việc chọn đúng vùng eSIM là yếu tố rất quan trọng. Tại eSIM Lingling, eSIM Trung Quốc được tách rõ thành 3 vùng riêng biệt để bạn chọn đúng nhu cầu ngay từ đầu: Trung Quốc đại lục, Trung Quốc đại lục TikTok (ghi chú rõ dùng được cả TikTok) và gói liên vùng Trung Quốc + Hồng Kông + Macao tiện lợi cho lịch trình di chuyển qua nhiều khu vực.",
-      "Toàn bộ quy trình chọn gói và đặt mua diễn ra nhanh gọn trên điện thoại: chọn đúng vùng, nhập số ngày đi (1 đến 30 ngày), chọn mức dùng data để xem ngay 3 gói gợi ý tối ưu nhất, rồi gửi đơn qua Zalo 0866.913.918. Mã QR được gửi về email trong vòng 15 phút (8:00 – 22:00 hằng ngày).",
-      "Bạn nên quét mã cài eSIM trước khi khởi hành khi còn ở Việt Nam với Wi-Fi ổn định, sau đó tắt tạm đường dây eSIM cho đến khi tới nơi mới bật lên kèm Chuyển vùng dữ liệu. Giữ nguyên SIM chính giúp bạn không bị gián đoạn nhận mã OTP ngân hàng trong suốt chuyến đi."
+    "sections": [
+      {
+        "h3": "eSIM Trung Quốc có dùng được Google, Facebook, Zalo và TikTok không?",
+        "bullets": [
+          "Có dùng được Google, Facebook, Zalo, WhatsApp, Instagram, YouTube trực tiếp mà KHÔNG cần cài thêm VPN.",
+          "Riêng ứng dụng TikTok tại Trung Quốc đại lục: bạn cần chọn đúng tab vùng Trung Quốc đại lục TikTok (các thẻ gói có gắn huy hiệu ✓ Dùng được TikTok).",
+          "Nếu lịch trình đi qua cả Hồng Kông hoặc Macao, chọn tab Trung Quốc + Hồng Kông + Macao để dùng chung một mã eSIM duy nhất."
+        ]
+      },
+      {
+        "h3": "eSIM Trung Quốc có gói 3, 5, 7, 10, 15, 30 ngày, gói Unlimited và dùng chung châu Á (Asia) không?",
+        "bullets": [
+          "Đầy đủ các mốc 3, 5, 7, 10, 15, 30 ngày và chọn lẻ từ 1 đến 30 ngày cho cả 3 vùng (Đại lục, Đại lục TikTok, Trung Quốc + Hồng Kông + Macao).",
+          "Có đủ 3 nhóm gói: Data theo ngày (hết hạn mức trong ngày sẽ mất kết nối đến sang ngày mới, gợi ý kết hợp Wi-Fi), Unlimited không giới hạn và Data tổng.",
+          "Ngày tính theo ngày dương lịch (từ lúc kích hoạt tại điểm đến đến 24h cùng ngày là hết 1 ngày). Cần gói liên vùng châu Á (Asia) nhiều nước hơn hoặc gói 24 giờ, nhắn Zalo 0866.913.918."
+        ]
+      }
     ],
     "related": ["dai-loan", "han-quoc", "nhat-ban", "singapore", "thai-lan"],
     "faqs": [
       {
-        "q": "Vùng Trung Quốc đại lục và Trung Quốc đại lục TikTok khác nhau điểm nào?",
-        "a": "Vùng Trung Quốc đại lục TikTok được phân loại riêng với ghi chú 'Dùng được cả TikTok' cho khách có nhu cầu sử dụng ứng dụng TikTok. Nếu bạn cũng sang Hồng Kông hoặc Macao, hãy chọn tab Trung Quốc + Hồng Kông + Macao."
+        "q": "eSIM Trung Quốc có dùng được Google, Facebook, Zalo không?",
+        "a": "Có. Tất cả gói eSIM Trung Quốc tại eSIM Lingling đều dùng trực tiếp được Google (Maps, Gmail, YouTube), Facebook, Messenger, Zalo và WhatsApp mà không cần cài thêm VPN."
       },
       {
-        "q": "Có nên cài đặt eSIM Trung Quốc trước khi bay không?",
-        "a": "Rất nên. Bạn hãy cài eSIM bằng Wi-Fi ổn định tại Việt Nam một ngày trước khi bay, sau đó tạm tắt eSIM. Khi hạ cánh tại Trung Quốc, bật lại eSIM và bật Chuyển vùng dữ liệu."
+        "q": "eSIM TikTok Trung Quốc khác gì gói Trung Quốc đại lục thường?",
+        "a": "Vùng Trung Quốc đại lục TikTok được phân loại riêng với huy hiệu '✓ Dùng được TikTok' dành cho khách cần truy cập ứng dụng TikTok tại Trung Quốc đại lục (vẫn dùng được cả Google, Facebook, Zalo)."
       },
       {
         "q": "Tôi đi cả Thượng Hải và Hồng Kông thì chọn gói nào?",
         "a": "Bạn hãy chuyển sang tab vùng 'Trung Quốc + Hồng Kông + Macao' ngay phía trên để dùng chung một mã eSIM duy nhất mà không cần mua hai gói rời."
       },
       {
+        "q": "Có nên cài đặt eSIM Trung Quốc trước khi bay không?",
+        "a": "Rất nên. Hãy quét mã cài eSIM bằng Wi-Fi ổn định tại Việt Nam trước ngày bay 1 ngày, sau đó tạm tắt đường dây eSIM. Khi hạ cánh tại Trung Quốc, bật lại eSIM và bật Chuyển vùng dữ liệu."
+      },
+      {
         "q": "Gói Theo ngày tại Trung Quốc hết data trong ngày thì thế nào?",
-        "a": "Khi hết dung lượng trong ngày, gói Theo ngày sẽ tạm mất kết nối cho tới khi sang ngày lịch mới. Nếu cần kết nối liên tục cho công việc hoặc bản đồ, hãy chọn nhóm gói Unlimited."
+        "a": "Hết data trong ngày thì mất kết nối đến khi sang ngày mới (gợi ý kết hợp dùng Wi-Fi). Nếu cần kết nối liên tục cho công việc hoặc bản đồ, bạn nên chọn nhóm gói Unlimited."
       },
       {
         "q": "Có thể hoàn tiền nếu hủy chuyến đi Trung Quốc không?",
-        "a": "eSIM Lingling hoàn tiền 100% trong vòng 3 ngày nếu bạn chưa quét mã QR eSIM. Khi mã đã được quét hoặc cài đặt vào điện thoại thì không thể hoàn tiền, trừ trường hợp lỗi do nhà cung cấp."
+        "a": "Hoàn tiền 100% trong vòng 3 ngày nếu bạn chưa quét mã QR eSIM. Khi mã đã được quét hoặc cài đặt vào điện thoại thì không thể hoàn tiền, trừ trường hợp lỗi do nhà cung cấp."
       }
     ]
   },
   "singapore": {
-    "intro": [
-      "Với khách du lịch Singapore, một mẹo rất tiết kiệm tại eSIM Lingling là ưu tiên chọn các vùng đa quốc gia như Singapore + Malaysia, Singapore + Malaysia + Thái Lan hoặc Singapore + Malaysia + Indonesia. Lý do là các gói đơn lẻ chỉ riêng Singapore hiện có rất ít lựa chọn và mức giá cao hơn đáng kể, trong khi gói đa quốc gia dùng tốt ngay tại Singapore với mức giá chỉ từ 28.000đ và đa dạng số ngày từ 1 đến 30 ngày.",
-      "Vì vậy, trang eSIM Singapore đã đưa sẵn các tab vùng đa quốc gia lên đầu để bạn dễ chọn được gói vừa hợp túi tiền, vừa tiện lợi nếu lịch trình có ghé thêm Malaysia, Thái Lan hoặc Indonesia. Bạn hoàn toàn không cần cài thêm SIM khác khi di chuyển qua biên giới giữa các nước nằm trong cùng vùng gói.",
-      "Sau khi chọn gói và gửi tin đặt hàng qua Zalo 0866.913.918, bạn sẽ nhận mã QR eSIM trong 15 phút (8:00 – 22:00 hằng ngày). Cài sẵn bằng Wi-Fi tại nhà và bật Chuyển vùng dữ liệu khi hạ cánh tại sân bay Changi là có mạng ngay."
+    "sections": [
+      {
+        "h3": "eSIM Singapore có gói 3, 5, 7, 10, 15, 30 ngày và gói Unlimited không?",
+        "bullets": [
+          "Có đủ mọi mốc 1–30 ngày (3, 5, 7, 10, 15, 30 ngày và chọn ngày lẻ) với đầy đủ Data theo ngày, Unlimited và Data tổng.",
+          "Mẹo tiết kiệm: các vùng đa quốc gia như Singapore + Malaysia, Singapore + Malaysia + Thái Lan hoặc Singapore + Malaysia + Indonesia được đưa lên đầu vì dùng tốt ngay tại Singapore với giá chỉ từ 28.000đ (rẻ hơn nhiều so với gói Singapore đơn lẻ).",
+          "Gói tính theo ngày dương lịch (đến 24h cùng ngày là hết 1 ngày); hết data theo ngày sẽ mất kết nối đến sang ngày mới (gợi ý kết hợp Wi-Fi)."
+        ]
+      },
+      {
+        "h3": "eSIM Singapore có dùng chung Đông Nam Á (ASEAN) hoặc châu Á (Asia) không?",
+        "bullets": [
+          "Có ngay trên trang này 3 vùng liên tuyến ASEAN phổ biến: Singapore + Malaysia, Singapore + Malaysia + Thái Lan và Singapore + Malaysia + Indonesia — đi qua biên giới không cần đổi SIM.",
+          "Nếu lịch trình có thêm các nước Đông Nam Á hoặc châu Á khác, nhắn Zalo 0866.913.918 để shop kiểm tra danh sách nước cụ thể."
+        ]
+      }
     ],
     "related": ["malaysia", "thai-lan", "dai-loan", "nhat-ban", "han-quoc"],
     "faqs": [
@@ -129,23 +196,35 @@
       },
       {
         "q": "Tôi đi tour kết hợp Singapore – Malaysia 5 ngày thì nên chọn tab nào?",
-        "a": "Bạn chọn ngay tab 'Singapore + Malaysia' (hoặc 'Singapore + Malaysia + Thái Lan' nếu giá tốt hơn), nhập 5 ngày và mức dùng phù hợp để xem 3 gợi ý tối ưu nhất."
+        "a": "Chọn ngay tab 'Singapore + Malaysia' (hoặc 'Singapore + Malaysia + Thái Lan'), chọn 5 ngày để xem ngay 3 gói gợi ý tối ưu nhất."
       },
       {
         "q": "eSIM Singapore có giữ nguyên số điện thoại Việt Nam nhận OTP không?",
         "a": "Có. Bạn không cần tháo SIM vật lý đang dùng, chỉ cần chọn eSIM cho phần Dữ liệu di động."
       },
       {
-        "q": "Cài đặt eSIM Singapore mất bao lâu?",
-        "a": "Chỉ khoảng 2–3 phút thao tác quét mã QR trong phần Cài đặt của điện thoại khi có Wi-Fi ổn định."
+        "q": "Nhận mã QR eSIM Singapore mất bao lâu?",
+        "a": "Nhận mã QR eSIM qua email trong 5–15 phút (8:00 – 22:00 hằng ngày), hỗ trợ chậm hơn ngoài khung giờ; hoàn 100% trong 3 ngày nếu chưa quét mã."
       }
     ]
   },
   "malaysia": {
-    "intro": [
-      "Nếu bạn đang tìm eSIM đi Malaysia, hãy ưu tiên chọn ngay các tab vùng đa quốc gia (Singapore + Malaysia, Singapore + Malaysia + Thái Lan hoặc Singapore + Malaysia + Indonesia) được đặt sẵn ở vị trí đầu tiên trên trang này. Hiện gói đơn lẻ chỉ riêng Malaysia chỉ có 1 lựa chọn dung lượng lớn 50GB/30 ngày với chi phí cao, trong khi các gói đa quốc gia dùng mượt mà tại Malaysia với mức giá chỉ từ 28.000đ và linh hoạt từ 1 đến 30 ngày.",
-      "Việc chọn gói đa quốc gia giúp bạn tiết kiệm đáng kể cho các chuyến đi Kuala Lumpur, Penang, Langkawi hay tour kết hợp Malaysia – Singapore. Mọi mức giá hiển thị đều là giá bán lẻ cuối cùng đã công khai rõ ràng theo từng ngày, không phát sinh phụ phí ẩn.",
-      "Bạn chỉ cần chọn số ngày đi, chọn mức dùng data để hệ thống gợi ý 3 gói phù hợp nhất, bấm đặt qua Zalo 0866.913.918 và nhận mã QR qua email trong 15 phút (khung giờ 8:00 – 22:00 hằng ngày)."
+    "sections": [
+      {
+        "h3": "eSIM Malaysia có gói 3, 5, 7, 10, 15, 30 ngày và gói Unlimited không?",
+        "bullets": [
+          "Có đầy đủ các mốc 3, 5, 7, 10, 15, 30 ngày (và chọn lẻ 1–30 ngày), đủ Data theo ngày, Unlimited và Data tổng thông qua các tab vùng đa quốc gia đặt ngay đầu trang.",
+          "Gói đơn lẻ chỉ riêng Malaysia hiện chỉ có 1 lựa chọn 50GB/30 ngày giá cao, nên việc chọn tab Singapore + Malaysia hoặc Singapore + Malaysia + Thái Lan giúp bạn tiết kiệm rất nhiều mà vẫn dùng bình thường tại Malaysia (giá từ 28.000đ).",
+          "Ngày tính theo ngày dương lịch (từ lúc kích hoạt đến 24h cùng ngày là hết 1 ngày); gói Theo ngày hết hạn mức sẽ mất kết nối đến sang ngày mới (gợi ý kết hợp Wi-Fi)."
+        ]
+      },
+      {
+        "h3": "eSIM Malaysia có dùng chung khu vực Đông Nam Á (ASEAN / Asia) được không?",
+        "bullets": [
+          "Có sẵn 3 vùng liên tuyến ASEAN ngay trên trang: Singapore + Malaysia, Singapore + Malaysia + Thái Lan và Singapore + Malaysia + Indonesia.",
+          "Nếu đi thêm các nước Đông Nam Á / châu Á khác, nhắn Zalo 0866.913.918 để được báo giá gói đa quốc gia phù hợp."
+        ]
+      }
     ],
     "related": ["singapore", "thai-lan", "dai-loan", "han-quoc", "nhat-ban"],
     "faqs": [
@@ -158,20 +237,32 @@
         "a": "Tab Malaysia riêng hiện chỉ có gói Data tổng 50GB cố định 30 ngày, phù hợp nếu bạn ở Malaysia trọn 1 tháng và cần đúng dung lượng tổng lớn."
       },
       {
-        "q": "Tôi đi Malaysia 4 ngày nên chọn mức data nào?",
-        "a": "Mức dùng Vừa (khoảng 1GB/ngày) đáp ứng tốt nhu cầu gọi xe, tra bản đồ và nhắn tin. Nếu cần phát Wi-Fi hoặc xem video thường xuyên, hãy chọn gói Unlimited."
+        "q": "Tôi đi Malaysia 4 ngày nên chọn gói nào?",
+        "a": "Chỉ cần chọn số ngày là 4 ở khung đầu trang, hệ thống tự đề xuất ngay 3 gói Tiết kiệm, Phổ biến và Thoải mái (Unlimited) khớp chính xác lịch trình."
       },
       {
         "q": "Chuyển khoản ngoài khung giờ 8:00 – 22:00 thì khi nào nhận mã QR?",
-        "a": "Các đơn chuyển khoản ngoài giờ làm việc sẽ được eSIM Lingling ưu tiên xử lý và gửi mã QR từ 8:00 sáng hôm sau."
+        "a": "Nhận mã QR eSIM qua email trong 5–15 phút (8:00 – 22:00 hằng ngày), hỗ trợ chậm hơn ngoài khung giờ."
       }
     ]
   },
   "dai-loan": {
-    "intro": [
-      "Du lịch Đài Loan tự túc hay theo tour đều rất cần internet ổn định để tra tuyến tàu điện MRT, tìm quán ăn chợ đêm, dịch thực đơn và đặt vé tham quan. Với eSIM Đài Loan từ eSIM Lingling, bạn chỉ cần quét mã QR trước khi khởi hành, giữ nguyên SIM Việt Nam trong máy để nhận OTP ngân hàng và có mạng ngay khi máy bay vừa hạ cánh.",
-      "Các gói eSIM Đài Loan có đầy đủ 3 nhóm: Data theo ngày (1GB, 2GB, 3GB/ngày tính theo ngày lịch), gói Unlimited không giới hạn dung lượng và gói Data tổng linh hoạt cho cả chuyến. Bạn có thể tự chọn chính xác số ngày từ 1 đến 30 ngày để xem tổng chi phí và giá trung bình mỗi ngày trước khi đặt.",
-      "Đặt nhanh qua Zalo 0866.913.918 không cần đăng ký tài khoản, giao mã QR qua email trong vòng 15 phút (8:00 – 22:00 hằng ngày) và hoàn tiền 100% trong 3 ngày nếu chưa quét mã."
+    "sections": [
+      {
+        "h3": "eSIM Đài Loan có gói 3, 5, 7, 10, 15, 30 ngày và gói Unlimited không?",
+        "bullets": [
+          "Đầy đủ mọi mốc 3, 5, 7, 10, 15, 30 ngày và chọn lẻ từ 1 đến 30 ngày ngay trên bảng giá.",
+          "Có đủ Data theo ngày (1GB, 2GB, 3GB/ngày — hết hạn mức trong ngày sẽ mất kết nối đến sang ngày mới, gợi ý kết hợp Wi-Fi), gói Unlimited không giới hạn và Data tổng linh hoạt.",
+          "Nhận mã QR trong 5–15 phút (8:00 – 22:00 hằng ngày), giữ nguyên SIM chính nhận OTP, hoàn 100% trong 3 ngày nếu chưa quét mã QR."
+        ]
+      },
+      {
+        "h3": "eSIM Đài Loan có dùng chung khu vực châu Á (Asia) được không?",
+        "bullets": [
+          "Bảng giá trên trang này dành riêng cho Đài Loan nhằm tối ưu chi phí tốt nhất cho chuyến đi một điểm đến.",
+          "Nếu bạn đi kết hợp Đài Loan với Nhật Bản, Hàn Quốc, Hồng Kông hoặc các nước châu Á khác, nhắn Zalo 0866.913.918 để shop tư vấn gói liên vùng."
+        ]
+      }
     ],
     "related": ["nhat-ban", "han-quoc", "trung-quoc", "thai-lan", "singapore"],
     "faqs": [
@@ -185,29 +276,41 @@
       },
       {
         "q": "Điện thoại iPhone và Android nào dùng được eSIM Đài Loan?",
-        "a": "Các dòng máy quốc tế (đã mở khóa mạng) có mục 'Thêm eSIM' trong phần Cài đặt đều dùng được. Bạn nên kiểm tra nhanh bằng cú pháp *#06# (có dòng EID) hoặc xem trang Kiểm tra eSIM trước khi mua."
+        "a": "Các dòng máy quốc tế (đã mở khóa mạng) có mục 'Thêm eSIM' trong phần Cài đặt đều dùng được. Hãy bấm *#06# kiểm tra có dòng EID hoặc xem trang Kiểm tra eSIM trước khi mua."
       },
       {
         "q": "Nếu không cài được mã QR do mạng chập chờn thì sao?",
-        "a": "Bạn hãy chuyển sang một mạng Wi-Fi ổn định hơn rồi thử lại, tuyệt đối không xóa eSIM đã thêm thành công. Cần hỗ trợ trực tiếp hãy nhắn ngay Zalo 0866.913.918."
+        "a": "Chuyển sang mạng Wi-Fi ổn định hơn rồi thử lại, tuyệt đối không xóa eSIM đã thêm thành công. Cần hỗ trợ trực tiếp hãy nhắn ngay Zalo 0866.913.918."
       }
     ]
   },
   "my": {
-    "intro": [
-      "Hành trình du lịch, thăm thân hoặc công tác tại Mỹ thường kéo dài từ 7 đến 30 ngày và đôi khi kết hợp di chuyển sang Canada hoặc Mexico. eSIM Mỹ tại eSIM Lingling được chia rõ 3 vùng: Mỹ, Mỹ + Canada và Mỹ + Canada + Mexico để bạn chọn đúng phạm vi chuyến đi chỉ với một mã QR duy nhất.",
-      "Không cần mua SIM đắt đỏ tại sân bay hay lo mất số điện thoại Việt Nam khi tháo SIM vật lý, bạn vẫn nhận được mã OTP ngân hàng bình thường trên SIM chính trong khi dùng eSIM cho mọi nhu cầu bản đồ, đặt xe, liên lạc Zalo và làm việc trực tuyến.",
-      "Bạn chỉ cần chọn vùng phù hợp, nhập số ngày đi và mức dùng data để hệ thống đề xuất 3 gói tối ưu nhất (Tiết kiệm, Phổ biến, Thoải mái). Sau khi đặt qua Zalo 0866.913.918, mã QR sẽ được gửi qua email trong vòng 15 phút (8:00 – 22:00 hằng ngày). Với chuyến đi dài hơn 30 ngày, hãy nhắn Zalo để shop báo giá riêng."
+    "sections": [
+      {
+        "h3": "eSIM Mỹ có gói 3, 5, 7, 10, 15, 30 ngày và gói Unlimited không?",
+        "bullets": [
+          "Đầy đủ các mốc 3, 5, 7, 10, 15, 30 ngày và chọn lẻ từ 1 đến 30 ngày cho cả 3 vùng: Mỹ, Mỹ + Canada và Mỹ + Canada + Mexico.",
+          "Có đủ Data theo ngày (tính theo ngày dương lịch đến 24h cùng ngày; hết hạn mức mất kết nối đến sang ngày mới, gợi ý kết hợp Wi-Fi), gói Unlimited và Data tổng.",
+          "Đi dài hơn 30 ngày hoặc cần gói tính theo chu kỳ 24 giờ, nhắn Zalo 0866.913.918 để shop báo giá riêng."
+        ]
+      },
+      {
+        "h3": "eSIM Mỹ có dùng chung Canada, Mexico hay các nước khác được không?",
+        "bullets": [
+          "Có sẵn 2 tab liên vùng ngay đầu trang: Mỹ + Canada và Mỹ + Canada + Mexico giúp bạn di chuyển Bắc Mỹ liền mạch chỉ với 1 mã QR.",
+          "Nhận mã QR qua email trong 5–15 phút (8:00 – 22:00 hằng ngày), giữ nguyên SIM Việt Nam nhận OTP ngân hàng, hoàn tiền 100% trong 3 ngày nếu chưa quét mã."
+        ]
+      }
     ],
     "related": ["nhat-ban", "han-quoc", "dai-loan", "singapore", "trung-quoc"],
     "faqs": [
       {
         "q": "Tôi đi cả Mỹ và Canada thì chọn tab vùng nào?",
-        "a": "Bạn hãy chọn tab 'Mỹ + Canada' (hoặc 'Mỹ + Canada + Mexico' nếu có sang Mexico) để dùng liền mạch một mã eSIM duy nhất suốt chuyến đi."
+        "a": "Chọn ngay tab 'Mỹ + Canada' (hoặc 'Mỹ + Canada + Mexico' nếu có sang Mexico) để dùng liền mạch một mã eSIM duy nhất suốt chuyến đi."
       },
       {
         "q": "Chuyến đi Mỹ dài hơn 30 ngày thì đặt thế nào?",
-        "a": "Website hiển thị sẵn giá từ 1 đến 30 ngày. Nếu bạn đi trên 30 ngày, hãy bấm nút nhắn Zalo 0866.913.918 để eSIM Lingling tư vấn phương án dài ngày phù hợp."
+        "a": "Website hiển thị sẵn giá từ 1 đến 30 ngày. Nếu bạn đi trên 30 ngày, hãy nhắn Zalo 0866.913.918 để eSIM Lingling tư vấn phương án dài ngày phù hợp."
       },
       {
         "q": "Nên cài eSIM Mỹ vào lúc nào trước chuyến bay dài?",
@@ -215,14 +318,19 @@
       },
       {
         "q": "Điện thoại bản khóa mạng (Lock) có dùng được eSIM Mỹ không?",
-        "a": "Không. Điện thoại phải là phiên bản quốc tế đã mở khóa mạng và hỗ trợ eSIM. Bạn vui lòng kiểm tra trước tại trang Kiểm tra eSIM hoặc nhắn Zalo để shop hỗ trợ kiểm tra."
+        "a": "Không. Điện thoại phải là phiên bản quốc tế đã mở khóa mạng và hỗ trợ eSIM. Nếu máy không hỗ trợ eSIM, bạn có thể tick chọn 'Nhận SIM vật lý' ngay trên thẻ gói."
       }
     ]
   },
   "chau-au": {
-    "intro": [
-      "eSIM Châu Âu giúp bạn giữ kết nối xuyên suốt khi di chuyển qua nhiều quốc gia mà không cần đổi SIM tại từng biên giới. Trang hiển thị các nhóm vùng theo số nước (30, 33, 40, 41 nước) với đầy đủ gói Data theo ngày, Unlimited và Data tổng từ 1 đến 30 ngày.",
-      "Vì danh sách quốc gia cụ thể của từng nhóm vùng đang được cập nhật chi tiết, bạn vui lòng nhắn Zalo 0866.913.918 để shop kiểm tra đúng các nước trong lịch trình của bạn trước khi đặt mua."
+    "sections": [
+      {
+        "h3": "eSIM Châu Âu có những nhóm vùng nào?",
+        "bullets": [
+          "Hỗ trợ các nhóm vùng 30, 33, 40 và 41 nước với thời hạn từ 1 đến 30 ngày.",
+          "Vui lòng nhắn Zalo 0866.913.918 danh sách các nước trong lịch trình để shop kiểm tra chính xác phạm vi áp dụng trước khi đặt."
+        ]
+      }
     ],
     "related": ["my", "nhat-ban", "han-quoc", "singapore", "thai-lan"],
     "faqs": [
@@ -232,36 +340,25 @@
       },
       {
         "q": "Khi di chuyển giữa các nước Châu Âu có cần quét lại mã QR không?",
-        "a": "Không. Bạn chỉ cần quét một lần duy nhất và giữ bật Chuyển vùng dữ liệu cho đường dây eSIM khi đi qua các quốc gia nằm trong phạm vi gói."
-      },
-      {
-        "q": "Tôi có thể giữ SIM Việt Nam nhận OTP khi đi Châu Âu không?",
-        "a": "Có. SIM vật lý Việt Nam vẫn giữ nguyên trong máy để nhận SMS OTP ngân hàng."
-      },
-      {
-        "q": "Bao lâu sau khi chuyển khoản tôi nhận được mã QR?",
-        "a": "Trong vòng 15 phút sau khi nhận được tiền trong khung giờ 8:00 – 22:00 hằng ngày."
+        "a": "Không. Bạn chỉ cần quét một lần duy nhất và giữ bật Chuyển vùng dữ liệu cho đường dây eSIM."
       }
     ]
   },
   "dong-nam-a": {
-    "intro": [
-      "eSIM Đông Nam Á phù hợp cho lịch trình kết hợp nhiều quốc gia trong khu vực trên cùng một chuyến đi. Các gói được phân chia theo nhóm 4 nước và 5 nước với thời hạn từ 1 đến 30 ngày.",
-      "Để chắc chắn lịch trình của bạn nằm trọn trong phạm vi gói, vui lòng nhắn Zalo 0866.913.918 để eSIM Lingling xác nhận danh sách quốc gia cụ thể trước khi đặt."
+    "sections": [
+      {
+        "h3": "eSIM Đông Nam Á (ASEAN) có những nhóm vùng nào?",
+        "bullets": [
+          "Hỗ trợ các nhóm vùng 4 nước và 5 nước với thời hạn từ 1 đến 30 ngày.",
+          "Vui lòng nhắn Zalo 0866.913.918 để xác nhận danh sách quốc gia cụ thể trước khi đặt."
+        ]
+      }
     ],
     "related": ["singapore", "malaysia", "thai-lan", "dai-loan", "trung-quoc"],
     "faqs": [
       {
         "q": "Gói Đông Nam Á (4 nước / 5 nước) gồm những nước nào?",
         "a": "Vui lòng nhắn Zalo 0866.913.918 để shop gửi chính xác danh sách nước của từng nhóm vùng trước khi bạn đặt mua."
-      },
-      {
-        "q": "Cài đặt eSIM trước chuyến bay có bị trừ ngày không?",
-        "a": "Không, miễn là bạn tạm tắt đường dây eSIM sau khi quét mã và chỉ bật lại khi đến quốc gia đầu tiên trong hành trình."
-      },
-      {
-        "q": "Gói Theo ngày hết data trong ngày thì sao?",
-        "a": "Kết nối sẽ tạm dừng đến khi bước sang ngày lịch mới và được cấp lại dung lượng."
       },
       {
         "q": "Chính sách hoàn tiền áp dụng như thế nào?",
