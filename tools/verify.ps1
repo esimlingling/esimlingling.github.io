@@ -114,7 +114,7 @@ foreach ($d in $visibleDests) {
         }
     }
     $html = Get-Content (Join-Path $RepoRoot "esim-$($d.slug)\index.html") -Raw -Encoding UTF8
-    $btnMatches = [regex]::Matches($html, 'data-pick-plan="1" data-region-name="([^"]+)" data-plan-label="([^"]+)" data-days="(\d+)" data-price="(\d+)"')
+    $btnMatches = [regex]::Matches($html, 'data-pick-plan="1"(?: data-dest-name="[^"]+")? data-region-name="([^"]+)" data-plan-label="([^"]+)" data-days="(\d+)" data-price="(\d+)"')
     if ($btnMatches.Count -eq 0) { Fail "No price buttons found in esim-$($d.slug)/index.html"; continue }
     foreach ($m in $btnMatches) {
         $regName = [System.Net.WebUtility]::HtmlDecode($m.Groups[1].Value)
@@ -157,7 +157,9 @@ $pairs = @(
     @{ name="Price Highlight (#C2410C on White)"; fg="#C2410C"; bg="#FFFFFF" },
     @{ name="Body Text (#0B1F3A on #F8FAFC)"; fg="#0B1F3A"; bg="#F8FAFC" },
     @{ name="Muted Text (#5B6B82 on White)"; fg="#5B6B82"; bg="#FFFFFF" },
-    @{ name="Popular Badge (Navy on Cyan #00B8D9)"; fg="#0B1F3A"; bg="#00B8D9" }
+    @{ name="Popular Badge (Navy on Cyan #00B8D9)"; fg="#0B1F3A"; bg="#00B8D9" },
+    @{ name="Custom Day Header (Navy on #CFFAFE)"; fg="#0B1F3A"; bg="#CFFAFE" },
+    @{ name="Custom Day Picker (Navy on #E0F7FA)"; fg="#0B1F3A"; bg="#E0F7FA" }
 )
 foreach ($p in $pairs) {
     $ratio = Get-Contrast $p.fg $p.bg

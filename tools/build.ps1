@@ -198,7 +198,7 @@ function Render-Footer($rel) {
           <img src="${rel}assets/img/logo-full.png" alt="eSIM Lingling" width="160" height="89" loading="lazy">
         </div>
         <p><strong>eSIM Lingling – SIM Du Lịch Quốc Tế</strong></p>
-        <p>Hạ cánh là có mạng – Quét mã là vi vu. Giao mã QR eSIM trong 15 phút sau khi nhận được tiền (8:00 đến 22:00 hằng ngày). Chuyển khoản ngoài giờ sẽ được xử lý từ 8:00 sáng hôm sau.</p>
+        <p>Hạ cánh là có mạng – Quét mã là vi vu. Nhận mã QR eSIM qua email trong 5–15 phút (8:00 – 22:00 hằng ngày), hỗ trợ chậm hơn ngoài khung giờ.</p>
         <p>Hoàn tiền 100% trong 3 ngày nếu bạn chưa quét mã QR eSIM. eSIM đã quét hoặc đã cài đặt thì không hoàn tiền, trừ khi lỗi do nhà cung cấp. Vui lòng kiểm tra điện thoại hỗ trợ eSIM trước khi đặt mua.</p>
       </div>
       <div>
@@ -240,39 +240,67 @@ function Render-OrderModal($rel) {
 <div class="modal-backdrop" id="order-modal" role="dialog" aria-modal="true" aria-labelledby="order-modal-title" hidden>
   <div class="modal-panel">
     <div class="modal-head">
-      <h2 id="order-modal-title">Đặt eSIM qua Zalo</h2>
+      <h2 id="order-modal-title">Đặt SIM / eSIM qua Zalo</h2>
       <button type="button" class="modal-close" id="order-close" aria-label="Đóng khung đặt hàng">×</button>
     </div>
     <div class="order-summary" aria-label="Tóm tắt gói đã chọn">
       <div class="order-summary-line"><span>Mã đơn:</span><strong id="sum-code">LL-0000-XXXX</strong></div>
       <div class="order-summary-line"><span>Điểm đến:</span><strong id="sum-dest">–</strong></div>
       <div class="order-summary-line"><span>Vùng áp dụng:</span><strong id="sum-region">–</strong></div>
+      <div class="order-summary-line"><span>Loại SIM:</span><strong id="sum-type">eSIM</strong></div>
       <div class="order-summary-line"><span>Gói đã chọn:</span><strong id="sum-plan">–</strong></div>
       <div class="order-summary-line"><span>Tổng giá bán lẻ:</span><span class="order-summary-price" id="sum-price">0đ</span></div>
     </div>
     <form id="order-form" novalidate>
       <div class="form-group">
-        <label for="order-name">Họ và tên <span aria-hidden="true">*</span></label>
-        <input class="text-input" id="order-name" name="name" type="text" required maxlength="60" autocomplete="name" placeholder="Ví dụ: Nguyễn Minh Anh">
+        <label for="order-qty">Số lượng SIM <span aria-hidden="true">*</span></label>
+        <div class="qty-stepper">
+          <button type="button" class="stepper-btn" id="order-qty-minus" aria-label="Giảm số lượng SIM">−</button>
+          <input class="text-input stepper-input" id="order-qty" name="qty" type="number" inputmode="numeric" min="1" max="20" value="1" required>
+          <button type="button" class="stepper-btn" id="order-qty-plus" aria-label="Tăng số lượng SIM">+</button>
+        </div>
       </div>
+
       <div class="form-group">
-        <label for="order-email">Email nhận mã QR eSIM <span aria-hidden="true">*</span></label>
-        <input class="text-input" id="order-email" name="email" type="email" required maxlength="100" autocomplete="email" placeholder="tenban@email.com">
+        <label class="checkbox-row">
+          <input type="checkbox" id="order-physical-check">
+          <span><strong>Nhận SIM vật lý</strong> (giao tận nơi — bắt buộc điền SĐT và địa chỉ nhận)</span>
+        </label>
       </div>
+
+      <div class="physical-sim-fields" id="physical-sim-fields" hidden>
+        <div class="form-group">
+          <label for="order-phone">Số điện thoại nhận SIM <span aria-hidden="true">*</span></label>
+          <input class="text-input" id="order-phone" name="phone" type="tel" maxlength="20" autocomplete="tel" placeholder="Ví dụ: 0912345678">
+        </div>
+        <div class="form-group">
+          <label for="order-address">Địa chỉ nhận SIM <span aria-hidden="true">*</span></label>
+          <input class="text-input" id="order-address" name="address" type="text" maxlength="200" autocomplete="street-address" placeholder="Số nhà, đường, phường/xã, quận/huyện, tỉnh/TP">
+        </div>
+      </div>
+
       <div class="form-group">
         <label for="order-date">Ngày bắt đầu dùng <span aria-hidden="true">*</span></label>
         <input class="text-input" id="order-date" name="startDate" type="date" required>
       </div>
+
       <div class="form-group">
-        <label for="order-note">Ghi chú (không bắt buộc)</label>
-        <input class="text-input" id="order-note" name="note" type="text" maxlength="200" placeholder="Ví dụ: Bay chuyến sáng, cần hỗ trợ cài đặt...">
+        <label for="order-name">Họ và tên (không bắt buộc)</label>
+        <input class="text-input" id="order-name" name="name" type="text" maxlength="60" autocomplete="name" placeholder="Ví dụ: Nguyễn Minh Anh">
       </div>
+
       <div class="form-group">
+        <label for="order-email">Email nhận mã QR (không bắt buộc)</label>
+        <input class="text-input" id="order-email" name="email" type="email" maxlength="100" autocomplete="email" placeholder="tenban@email.com">
+      </div>
+
+      <div class="form-group" id="order-esim-group">
         <label class="checkbox-row">
           <input type="checkbox" id="order-esim-check" required>
           <span>Điện thoại của tôi hỗ trợ eSIM · <a href="${rel}kiem-tra-esim/" target="_blank" rel="noopener noreferrer">Kiểm tra ngay</a></span>
         </label>
       </div>
+
       <p class="form-error" id="order-error" role="alert"></p>
       <button type="submit" class="btn btn-primary btn-block">Gửi qua Zalo ($($config.zalo_display))</button>
       <div class="preview-box">
@@ -285,7 +313,7 @@ function Render-OrderModal($rel) {
       <ol class="order-steps-mini">
         <li>Dán và gửi tin nhắn cho eSIM Lingling trên Zalo <strong>$($config.zalo_display)</strong>.</li>
         <li>Zalo tự gửi thông tin thanh toán, bạn chuyển khoản đúng số tiền và gửi ảnh bill.</li>
-        <li>Nhận mã QR eSIM qua email trong 15 phút (8:00 – 22:00 hằng ngày).</li>
+        <li>Nhận mã QR eSIM qua email trong 5–15 phút (8:00 – 22:00 hằng ngày), hỗ trợ chậm hơn ngoài khung giờ.</li>
       </ol>
     </form>
   </div>
@@ -441,7 +469,7 @@ foreach ($d in $visibleDests) {
 $homeFaqs = @(
     @{ q = "eSIM du lịch là gì và có giữ được SIM chính nhận OTP không?"; a = "eSIM là SIM điện tử cài trực tiếp bằng cách quét mã QR, không cần tháo lắp SIM vật lý. SIM Việt Nam của bạn vẫn giữ nguyên trong máy để nhận SMS OTP ngân hàng bình thường." },
     @{ q = "Khi nào nên quét mã cài đặt eSIM?"; a = "Bạn nên cài eSIM khi đang có Wi-Fi ổn định (trước ngày bay 1 ngày), sau đó tạm tắt đường dây eSIM. Khi hạ cánh tới điểm đến, bật eSIM và bật Chuyển vùng dữ liệu để bắt đầu dùng mạng." },
-    @{ q = "Sau khi chuyển khoản bao lâu tôi nhận được mã QR?"; a = "Bạn nhận mã QR eSIM qua email trong vòng 15 phút sau khi shop xác nhận đã nhận tiền (khung giờ 8:00 – 22:00 hằng ngày). Chuyển khoản ngoài giờ sẽ được xử lý từ 8:00 sáng hôm sau." },
+    @{ q = "Sau khi chuyển khoản bao lâu tôi nhận được mã QR?"; a = "Nhận mã QR eSIM qua email trong 5–15 phút (8:00 – 22:00 hằng ngày), hỗ trợ chậm hơn ngoài khung giờ." },
     @{ q = "Nếu hủy chuyến có được hoàn tiền không?"; a = "Hoàn tiền 100% trong 3 ngày nếu bạn chưa quét mã QR eSIM. eSIM đã quét hoặc đã cài đặt vào máy thì không hoàn tiền, trừ khi lỗi do nhà cung cấp." }
 )
 
@@ -450,19 +478,65 @@ foreach ($f in $homeFaqs) {
     $homeFaqHtml += "<details class=`"faq-item`"><summary>$(Html-Escape $f.q)</summary><div class=`"faq-body`"><p>$(Html-Escape $f.a)</p></div></details>`n"
 }
 
+function Format-PlanNote($plan) {
+    $dailyStd = "Hết data trong ngày thì mất kết nối đến khi sang ngày mới. (Gợi ý kết hợp dùng Wi-Fi)"
+    if ($plan.note) {
+        if ($plan.note -like "*Hết data trong ngày thì mất kết nối đến khi sang ngày mới*" -and $plan.note -notlike "*Wi-Fi*") {
+            return $dailyStd
+        }
+        return $plan.note
+    }
+    if ($plan.family -eq "Theo ngày") { return $dailyStd }
+    if ($plan.family -eq "Unlimited") { return "Không bị ngắt kết nối trong suốt thời hạn gói." }
+    return "Dùng chung tổng dung lượng cho cả chuyến đi."
+}
+
+# Pre-render instant default cards for Homepage (Nhật Bản, 5 ngày)
+$homeDefaultDest = $destObjects[$visibleDests[0].slug]
+$homeDefaultRegion = $homeDefaultDest.regions[0]
+$homeDefaultCards = Get-RecommendCards $homeDefaultRegion 5 "vua"
+$homePreRecHtml = ""
+foreach ($c in $homeDefaultCards) {
+    $item = $c.item
+    $popCls = if ($c.tierKey -eq "pho-bien") { " rec-card--popular" } else { "" }
+    $dayLabel = if ($item.effectiveDays -gt 5) { "$($item.plan.family) · Áp dụng mốc $($item.effectiveDays) ngày" } else { "$($item.plan.family) · $($item.effectiveDays) ngày" }
+    $noteTxt = Format-PlanNote $item.plan
+    $expTxt = if ($item.plan.family -eq "Unlimited") { "Thoải mái lướt web, bản đồ, mạng xã hội và gọi video cả chuyến không lo hết data." } else { "Đủ cho bản đồ, nhắn tin, lướt mạng xã hội và gọi video hằng ngày." }
+    $homePreRecHtml += @"
+<article class="rec-card$popCls">
+  <div>
+    <span class="rec-badge">$(Html-Escape $c.tier)</span>
+    <h3 class="rec-title">$(Html-Escape $item.plan.label)</h3>
+    <p class="rec-family">$(Html-Escape $dayLabel)</p>
+  </div>
+  <div class="rec-price-box">
+    <div class="rec-price">$(Format-VND $item.price)</div>
+    <div class="rec-per-day">Khoảng $(Format-VND $item.pricePerDay)/ngày</div>
+  </div>
+  <p class="rec-explain">$(Html-Escape $expTxt)</p>
+  <p class="rec-note">$(Html-Escape $noteTxt)</p>
+  <div class="rec-footer">
+    <label class="physical-sim-opt"><input type="checkbox" data-card-physical="1"><span>Nhận SIM vật lý</span></label>
+    <button type="button" class="btn btn-primary btn-block" data-pick-plan="1" data-dest-name="$(Html-Escape $homeDefaultDest.name)" data-region-name="$(Html-Escape $homeDefaultRegion.name)" data-plan-label="$(Html-Escape $item.plan.label)" data-days="$($item.effectiveDays)" data-price="$($item.price)">Đặt qua Zalo</button>
+    <a class="rec-detail-link" href="./esim-$($homeDefaultDest.slug)/?days=5#bang-gia">Xem bảng giá chi tiết $(Html-Escape $homeDefaultDest.name)</a>
+  </div>
+</article>
+"@
+}
+
 $homeBody = @"
 <section class="hero">
   <div class="container">
-    <div class="hero-badge"><span class="hero-badge-dot" aria-hidden="true"></span><span>eSIM Lingling · 100+ điểm đến · Nhận mã QR trong 15 phút</span></div>
+    <div class="hero-badge"><span class="hero-badge-dot" aria-hidden="true"></span><span>eSIM Lingling · 100+ điểm đến · Nhận mã QR trong 5–15 phút</span></div>
     <h1>Hạ cánh là có mạng – Quét mã là vi vu.</h1>
-    <p class="hero-sub">eSIM du lịch 100+ điểm đến. Nhận mã QR trong 15 phút, giữ nguyên SIM chính để nhận OTP. Không cần đăng nhập, xem giá minh bạch ngay trên điện thoại.</p>
+    <p class="hero-sub">eSIM du lịch 100+ điểm đến. Nhận mã QR qua email trong 5–15 phút (8:00 – 22:00 hằng ngày), giữ nguyên SIM chính để nhận OTP.</p>
 
-    <form class="finder-card" id="home-finder" novalidate>
+    <div class="finder-card" id="home-finder">
       <div class="finder-grid finder-grid--home">
         <div>
           <label class="field-label" for="finder-dest-input">1. Bạn đi đâu?</label>
           <div class="input-wrap">
-            <input class="text-input" id="finder-dest-input" type="text" value="Nhật Bản" autocomplete="off" placeholder="Nhập tên nước (ví dụ: nhat, korea, japan...)" aria-label="Tìm điểm đến">
+            <input class="text-input" id="finder-dest-input" type="text" value="$(Html-Escape $homeDefaultDest.name)" autocomplete="off" placeholder="Nhập tên nước (ví dụ: nhat, korea, japan...)" aria-label="Tìm điểm đến">
             <ul class="autocomplete-list" id="finder-dest-list" hidden role="listbox" aria-label="Gợi ý điểm đến"></ul>
           </div>
           <div class="chip-row" role="group" aria-label="Điểm đến nhanh">
@@ -489,34 +563,26 @@ $homeBody = @"
             Chuyến đi dài? Nhắn Zalo <strong>$($config.zalo_display)</strong> để được báo giá riêng.
           </div>
         </div>
+      </div>
 
-        <div>
-          <span class="field-label">3. Bạn dùng data thế nào?</span>
-          <div class="usage-group" role="group" aria-label="Mức sử dụng data">
-            <button type="button" class="usage-card" data-use-card="it" aria-pressed="false">
-              <span class="usage-title">Ít</span>
-              <span class="usage-desc">Bản đồ, nhắn tin</span>
-            </button>
-            <button type="button" class="usage-card is-active" data-use-card="vua" aria-pressed="true">
-              <span class="usage-title">Vừa</span>
-              <span class="usage-desc">Mạng xã hội, gọi video</span>
-            </button>
-            <button type="button" class="usage-card" data-use-card="nhieu" aria-pressed="false">
-              <span class="usage-title">Nhiều</span>
-              <span class="usage-desc">Xem video, phát Wi-Fi</span>
-            </button>
+      <div class="home-instant-results" id="home-instant-results">
+        <div class="home-instant-head">
+          <div>
+            <h2>Gói gợi ý cho bạn <span class="section-sub-inline">hoặc <a id="home-full-table-link" href="./esim-$($homeDefaultDest.slug)/?days=5#bang-gia">xem bảng giá chi tiết $(Html-Escape $homeDefaultDest.name)</a></span></h2>
+            <p id="home-rec-summary">Gợi ý cho $(Html-Escape $homeDefaultRegion.name) · 5 ngày</p>
           </div>
-          <p class="field-hint">Tự động gợi ý tối đa 3 gói Tiết kiệm, Phổ biến và Thoải mái.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+            <a class="btn btn-outline btn-sm" href="$($config.zalo_url)" data-zalo-consult="1" rel="noopener noreferrer" target="_blank">Hỏi tư vấn qua Zalo</a>
+            <a class="nav-link" href="./kiem-tra-esim/">Kiểm tra máy hỗ trợ eSIM</a>
+          </div>
+        </div>
+        <div class="tabs-bar" id="home-region-tabs" role="tablist" aria-label="Chọn vùng áp dụng" hidden></div>
+        <div class="callout" id="home-region-note" hidden></div>
+        <div class="rec-grid" id="home-rec-cards">
+          $homePreRecHtml
         </div>
       </div>
-
-      <p class="form-error" id="finder-error" role="alert"></p>
-      <div class="finder-actions">
-        <button type="submit" class="btn btn-primary">Xem gói phù hợp</button>
-        <a class="btn btn-outline" href="$($config.zalo_url)" data-zalo-consult="1" rel="noopener noreferrer" target="_blank">Hỏi tư vấn qua Zalo</a>
-        <a class="nav-link" href="./kiem-tra-esim/">Kiểm tra máy hỗ trợ eSIM</a>
-      </div>
-    </form>
+    </div>
   </div>
 </section>
 
@@ -524,10 +590,10 @@ $homeBody = @"
   <div class="container">
     <div class="trust-grid">
       <div class="trust-item">
-        <div class="trust-icon" aria-hidden="true">15p</div>
+        <div class="trust-icon" aria-hidden="true">5–15p</div>
         <div>
-          <p class="trust-title">Nhận mã QR trong 15 phút</p>
-          <p class="trust-desc">Hỗ trợ giao nhanh từ 8:00 đến 22:00 hằng ngày qua email &amp; Zalo.</p>
+          <p class="trust-title">Nhận mã QR trong 5–15 phút</p>
+          <p class="trust-desc">Hỗ trợ 8:00 – 22:00 hằng ngày, hỗ trợ chậm hơn ngoài khung giờ.</p>
         </div>
       </div>
       <div class="trust-item">
@@ -548,7 +614,7 @@ $homeBody = @"
         <div class="trust-icon" aria-hidden="true">1:1</div>
         <div>
           <p class="trust-title">Hỗ trợ cài đặt qua Zalo</p>
-          <p class="trust-desc">Hướng dẫn từng bước cho iPhone &amp; Android, đồng hành suốt chuyến đi.</p>
+          <p class="trust-desc">Hướng dẫn từng bước cho iPhone &amp; Android, có cả tùy chọn SIM vật lý.</p>
         </div>
       </div>
     </div>
@@ -559,7 +625,7 @@ $homeBody = @"
   <div class="container">
     <div class="section-head">
       <h2>Điểm đến phổ biến</h2>
-      <p>Chọn quốc gia để xem ngay 3 gói gợi ý và bảng giá đầy đủ từ 1 đến 30 ngày. Cập nhật giá ngày $($config.price_updated_display).</p>
+      <p>Chọn quốc gia để xem bảng giá đầy đủ từ 1 đến 30 ngày. Cập nhật giá ngày $($config.price_updated_display).</p>
     </div>
     <div class="dest-grid">
       $destCardsHtml
@@ -585,7 +651,7 @@ $homeBody = @"
       <div class="step-card">
         <div class="step-num">2</div>
         <h3>Chuyển khoản và nhận mã QR</h3>
-        <p>Zalo tự gửi thông tin thanh toán. Bạn chuyển khoản, gửi ảnh bill và nhận mã QR eSIM qua email trong 15 phút (8:00 – 22:00).</p>
+        <p>Zalo tự gửi thông tin thanh toán. Bạn chuyển khoản, gửi ảnh bill và nhận mã QR eSIM qua email trong 5–15 phút (8:00 – 22:00 hằng ngày), hỗ trợ chậm hơn ngoài khung giờ.</p>
       </div>
       <div class="step-card">
         <div class="step-num">3</div>
@@ -610,17 +676,28 @@ $homeBody = @"
 </section>
 "@
 
-$visibleIndexJson = ([ordered]@{ destinations = $visibleDests } | ConvertTo-Json -Depth 6 -Compress)
+# Build compact all-dest payload for instant homepage recommendations
+$allDestPayload = @()
+foreach ($d in $visibleDests) {
+    $obj = $destObjects[$d.slug]
+    $allDestPayload += [ordered]@{
+        slug = $obj.slug
+        name = $obj.name
+        min_price = $d.min_price
+        regions = $obj.regions
+    }
+}
+$allDestJson = ($allDestPayload | ConvertTo-Json -Depth 10 -Compress)
 $homeHtml = Render-Layout @{
     rel = "./"
     activeNav = "dest"
     title = "eSIM Du Lịch Quốc Tế giá rẻ 100+ nước | eSIM Lingling"
-    description = "eSIM du lịch 100+ điểm đến Nhật, Hàn, Thái, Trung Quốc, Singapore... Nhận mã QR trong 15 phút qua Zalo 0866.913.918, giữ SIM chính nhận OTP."
+    description = "eSIM du lịch 100+ điểm đến Nhật, Hàn, Thái, Trung Quốc, Singapore... Nhận mã QR trong 5–15 phút qua Zalo 0866.913.918, giữ SIM chính nhận OTP."
     canonical = $config.site_url + "/"
     jsonLd = @($orgJsonLd, $webSiteJsonLd, (Build-FaqLd $homeFaqs))
     body = $homeBody
-    includeModal = $false
-    extraScripts = "<script type=`"application/json`" id=`"index-data`">$visibleIndexJson</script>"
+    includeModal = $true
+    extraScripts = "<script type=`"application/json`" id=`"all-dest-data`">$allDestJson</script>"
 }
 Write-Utf8 (Join-Path $RepoRoot "index.html") $homeHtml
 
@@ -628,7 +705,7 @@ Write-Utf8 (Join-Path $RepoRoot "index.html") $homeHtml
 # 3. BUILD DESTINATION PAGES (/esim-{slug}/index.html)
 # =========================================================================
 $familyDescs = @{
-    "Theo ngày" = "Mỗi ngày có hạn mức data riêng; hết hạn mức trong ngày thì mất kết nối đến khi sang ngày mới (tính theo ngày lịch)."
+    "Theo ngày" = "Mỗi ngày có hạn mức data riêng; hết data trong ngày thì mất kết nối đến khi sang ngày mới. (Gợi ý kết hợp dùng Wi-Fi)"
     "Unlimited" = "Kết nối liên tục không lo gián đoạn trong suốt thời hạn gói. Mỗi gói ghi rõ phần tốc độ cao và tốc độ duy trì sau đó."
     "Data tổng" = "Dung lượng dùng chung cho cả chuyến đi, bán theo các mốc ngày có sẵn. Hết dung lượng sẽ áp dụng đúng theo ghi chú của từng gói."
 }
@@ -680,7 +757,7 @@ foreach ($dMeta in $visibleDests) {
         $item = $c.item
         $popCls = if ($c.tierKey -eq "pho-bien") { " rec-card--popular" } else { "" }
         $dayLabel = if ($item.effectiveDays -gt 5) { "$($item.plan.family) · Áp dụng mốc $($item.effectiveDays) ngày" } else { "$($item.plan.family) · $($item.effectiveDays) ngày" }
-        $noteTxt = if ($item.plan.note) { $item.plan.note } elseif ($item.plan.family -eq "Theo ngày") { "Hết data trong ngày thì mất kết nối đến khi sang ngày mới (tính theo ngày lịch)." } elseif ($item.plan.family -eq "Unlimited") { "Không bị ngắt kết nối trong suốt thời hạn gói." } else { "Dùng chung tổng dung lượng cho cả chuyến đi." }
+        $noteTxt = Format-PlanNote $item.plan
         $expTxt = if ($item.plan.family -eq "Unlimited") { "Thoải mái lướt web, bản đồ, mạng xã hội và gọi video cả chuyến không lo hết data." } else { "Đủ cho bản đồ, nhắn tin, lướt mạng xã hội và gọi video hằng ngày." }
         $preRecHtml += @"
 <article class="rec-card$popCls">
@@ -696,7 +773,8 @@ foreach ($dMeta in $visibleDests) {
   <p class="rec-explain">$(Html-Escape $expTxt)</p>
   <p class="rec-note">$(Html-Escape $noteTxt)</p>
   <div class="rec-footer">
-    <button type="button" class="btn btn-primary btn-block" data-pick-plan="1" data-region-name="$(Html-Escape $defaultRegion.name)" data-plan-label="$(Html-Escape $item.plan.label)" data-days="$($item.effectiveDays)" data-price="$($item.price)">Đặt qua Zalo</button>
+    <label class="physical-sim-opt"><input type="checkbox" data-card-physical="1"><span>Nhận SIM vật lý</span></label>
+    <button type="button" class="btn btn-primary btn-block" data-pick-plan="1" data-dest-name="$(Html-Escape $dest.name)" data-region-name="$(Html-Escape $defaultRegion.name)" data-plan-label="$(Html-Escape $item.plan.label)" data-days="$($item.effectiveDays)" data-price="$($item.price)">Đặt qua Zalo</button>
     <a class="rec-detail-link" href="#plan-$($item.plan.id)">Xem chi tiết gói trong bảng giá</a>
   </div>
 </article>
@@ -721,7 +799,8 @@ foreach ($dMeta in $visibleDests) {
             $famTitle = if ($famName -eq "Theo ngày") { "Data theo ngày" } else { $famName }
             $rowsHtml = ""
             foreach ($p in $famPlans) {
-                $noteSpan = if ($p.note) { "<span class=`"plan-cell-note`">$(Html-Escape $p.note)</span>" } else { "" }
+                $displayNote = if ($p.note) { Format-PlanNote $p } else { "" }
+                $noteSpan = if ($displayNote) { "<span class=`"plan-cell-note`">$(Html-Escape $displayNote)</span>" } else { "" }
                 $cellsHtml = ""
                 foreach ($m in $milestones) {
                     $mk = [string]$m
@@ -825,7 +904,7 @@ foreach ($dMeta in $visibleDests) {
       <img class="flag-icon flag-icon--lg" src="../assets/img/flags/$slug.svg" alt="$(Html-Escape $dest.name)" width="32" height="24">
       <h1 style="margin:0;">eSIM $(Html-Escape $dest.name) – giá từ $minStr</h1>
     </div>
-    <p class="hero-sub" style="margin-bottom:16px;">Giao mã QR trong 15 phút (8:00 – 22:00), giữ nguyên SIM chính nhận OTP, hoàn tiền 100% trong 3 ngày nếu chưa quét mã. <span class="price-updated-tag">Cập nhật giá ngày $($config.price_updated_display).</span></p>
+    <p class="hero-sub" style="margin-bottom:16px;">Nhận mã QR qua email trong 5–15 phút (8:00 – 22:00 hằng ngày), giữ nguyên SIM chính nhận OTP, hoàn tiền 100% trong 3 ngày nếu chưa quét mã. <span class="price-updated-tag">Cập nhật giá ngày $($config.price_updated_display).</span></p>
 
     <div class="finder-card">
       $regionTabsHtml
@@ -850,24 +929,6 @@ foreach ($dMeta in $visibleDests) {
             Chuyến đi dài? Nhắn Zalo <strong>$($config.zalo_display)</strong> để được báo giá riêng.
           </div>
         </div>
-        <div>
-          <span class="field-label">Mức dùng data mỗi ngày</span>
-          <div class="usage-group" role="group" aria-label="Mức sử dụng data">
-            <button type="button" class="usage-card" data-dest-use-card="it" aria-pressed="false">
-              <span class="usage-title">Ít</span>
-              <span class="usage-desc">Bản đồ, nhắn tin</span>
-            </button>
-            <button type="button" class="usage-card is-active" data-dest-use-card="vua" aria-pressed="true">
-              <span class="usage-title">Vừa</span>
-              <span class="usage-desc">Mạng xã hội, gọi video</span>
-            </button>
-            <button type="button" class="usage-card" data-dest-use-card="nhieu" aria-pressed="false">
-              <span class="usage-title">Nhiều</span>
-              <span class="usage-desc">Xem video, phát Wi-Fi</span>
-            </button>
-          </div>
-          <p class="field-hint">Đổi số ngày hoặc mức dùng để cập nhật ngay 3 gói gợi ý bên dưới.</p>
-        </div>
       </div>
     </div>
   </div>
@@ -875,12 +936,9 @@ foreach ($dMeta in $visibleDests) {
 
 <section class="section" id="goi-goi-y">
   <div class="container">
-    <div class="section-head" style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;">
-      <div>
-        <h2>Gói gợi ý cho bạn</h2>
-        <p id="rec-summary">Gợi ý cho $(Html-Escape $defaultRegion.name) · 5 ngày · Mức dùng Vừa</p>
-      </div>
-      <a class="btn btn-outline btn-sm" href="#bang-gia">Xem tất cả gói</a>
+    <div class="section-head">
+      <h2>Gói gợi ý cho bạn <span class="section-sub-inline">hoặc <a href="#bang-gia">kéo xuống xem bảng giá chi tiết</a></span></h2>
+      <p id="rec-summary">Gợi ý cho $(Html-Escape $defaultRegion.name) · 5 ngày</p>
     </div>
     <div class="rec-grid" id="rec-cards-container">
       $preRecHtml
@@ -892,11 +950,12 @@ foreach ($dMeta in $visibleDests) {
   <div class="container">
     <div class="section-head">
       <h2>Bảng giá đầy đủ eSIM $(Html-Escape $dest.name)</h2>
-      <p>Giá bán lẻ trọn gói (VNĐ). Chạm vào bất kỳ ô giá nào để đặt nhanh qua Zalo $($config.zalo_display).</p>
+      <p>Giá bán lẻ trọn gói (VNĐ). Chạm vào bất kỳ ô giá nào để đặt nhanh qua Zalo $($config.zalo_display) (có tùy chọn nhận SIM vật lý trong khung đặt).</p>
     </div>
     $tablesHtml
     <div class="callout callout--blue" style="margin-top:20px;margin-bottom:0;">
-      <strong>Lưu ý về ngày lịch &amp; gói 24 giờ:</strong> Các gói trên trang tính theo ngày lịch (Natural day) bắt đầu từ lúc kích hoạt tại điểm đến. Nếu bạn cần <a href="$($config.zalo_url)" data-zalo-consult="1" data-zalo-topic="24h" rel="noopener noreferrer" target="_blank">gói data tính theo 24 giờ</a> hoặc chuyến đi dài hơn 30 ngày, hãy nhắn Zalo <strong>$($config.zalo_display)</strong> để shop tư vấn riêng.
+      <p style="margin:0 0 8px;"><strong>Lưu ý về ngày lịch &amp; gói 24 giờ:</strong> Các gói trên trang tính theo ngày lịch (Natural day) bắt đầu từ lúc kích hoạt tại điểm đến đến 24h cùng ngày là hết 1 ngày.</p>
+      <p style="margin:0;">Nếu bạn cần <a href="$($config.zalo_url)" data-zalo-consult="1" data-zalo-topic="24h" rel="noopener noreferrer" target="_blank">gói data tính theo 24 giờ</a> hoặc chuyến đi dài hơn 30 ngày, hãy nhắn Zalo <strong>$($config.zalo_display)</strong> để shop tư vấn riêng.</p>
     </div>
   </div>
 </section>
@@ -1140,7 +1199,7 @@ $checkBody = @"
         <li><strong>Các hãng khác (Xiaomi, Oppo, Sony, Huawei...):</strong> Chỉ một số mẫu đời mới hỗ trợ eSIM tùy phiên bản khu vực.</li>
       </ul>
       <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:16px;">
-        <a class="btn btn-primary" href="../#diem-den">Máy hỗ trợ rồi – Chọn gói eSIM</a>
+        <a class="btn btn-primary" href="../#diem-den">Máy hỗ trợ rồi, chọn eSIM ở đây</a>
         <a class="btn btn-outline" href="$($config.zalo_url)" data-zalo-consult="1" data-zalo-msg="Chào eSIM Lingling 👋 Nhờ shop kiểm tra giúp dòng máy của mình có dùng được eSIM không ạ." rel="noopener noreferrer" target="_blank">Nhờ shop kiểm tra giúp qua Zalo</a>
       </div>
     </div>
@@ -1180,8 +1239,8 @@ $policyBody = @"
   <div class="container">
     <div class="prose-card">
       <h2>1. Chính sách giao mã QR eSIM</h2>
-      <p>Giao mã QR eSIM trong <strong>15 phút</strong> sau khi nhận được tiền (<strong>8:00 đến 22:00 hằng ngày</strong>). Chuyển khoản ngoài giờ sẽ được xử lý từ <strong>8:00 sáng hôm sau</strong>.</p>
-      <p>Mã QR và hướng dẫn cài đặt sẽ được gửi tới địa chỉ email bạn cung cấp khi đặt hàng qua Zalo <strong>$($config.zalo_display)</strong>.</p>
+      <p>Nhận mã QR eSIM qua email trong <strong>5–15 phút</strong> sau khi nhận được tiền (<strong>8:00 – 22:00 hằng ngày</strong>), hỗ trợ chậm hơn ngoài khung giờ.</p>
+      <p>Mã QR và hướng dẫn cài đặt sẽ được gửi qua Zalo <strong>$($config.zalo_display)</strong> (hoặc email nếu bạn điền khi đặt hàng).</p>
 
       <h2>2. Chính sách hoàn tiền</h2>
       <p><strong>Hoàn tiền 100% trong 3 ngày</strong> nếu bạn chưa quét mã QR eSIM.</p>
@@ -1219,9 +1278,9 @@ $allFaqs = @(
     @{ q = "Điện thoại nào dùng được eSIM?"; a = "Hầu hết iPhone từ XS/XR trở lên (bản quốc tế) và nhiều dòng Android (Samsung Galaxy S/Z, Google Pixel...) có hỗ trợ eSIM. Bạn hãy bấm *#06# kiểm tra có dòng EID hoặc xem mục Thêm eSIM trong phần Cài đặt trước khi mua." },
     @{ q = "Nên cài đặt eSIM vào lúc nào?"; a = "Bạn nên quét mã QR cài đặt khi đang có Wi-Fi ổn định (tốt nhất trước ngày bay 1 ngày), sau đó tạm tắt đường dây eSIM. Khi máy bay hạ cánh tới điểm đến, hãy bật eSIM và bật Chuyển vùng dữ liệu cho eSIM." },
     @{ q = "Dùng eSIM có giữ được số chính Việt Nam nhận OTP không?"; a = "Có. SIM vật lý Việt Nam của bạn vẫn nằm nguyên trong máy để nhận cuộc gọi và tin nhắn OTP ngân hàng bình thường. Bạn chỉ cần chọn eSIM du lịch cho phần Dữ liệu di động." },
-    @{ q = "Hết data trong gói thì thế nào?"; a = "Với gói Data theo ngày, hết hạn mức trong ngày sẽ mất kết nối cho đến khi bước sang ngày lịch mới. Với gói Unlimited, sau phần dung lượng tốc độ cao sẽ duy trì ở mức tốc độ ghi rõ trong tên gói (như 5Mbps hoặc 10Mbps). Với gói Data tổng, hết dung lượng sẽ áp dụng đúng theo ghi chú của từng gói (còn chậm khoảng 128kbps hoặc ngừng kết nối)." },
+    @{ q = "Hết data trong gói thì thế nào?"; a = "Với gói Data theo ngày, hết data trong ngày thì mất kết nối đến khi sang ngày mới (gợi ý kết hợp dùng Wi-Fi). Với gói Unlimited, sau phần dung lượng tốc độ cao sẽ duy trì ở mức tốc độ ghi rõ trong tên gói (như 5Mbps hoặc 10Mbps). Với gói Data tổng, hết dung lượng sẽ áp dụng đúng theo ghi chú của từng gói (còn chậm khoảng 128kbps hoặc ngừng kết nối)." },
     @{ q = "Chính sách hoàn tiền như thế nào?"; a = "Hoàn tiền 100% trong 3 ngày nếu bạn chưa quét mã QR eSIM. eSIM đã quét hoặc đã cài đặt vào thiết bị sẽ không thể hoàn tiền, trừ trường hợp lỗi do nhà cung cấp." },
-    @{ q = "Sau khi thanh toán bao lâu tôi nhận được mã QR?"; a = "Trong vòng 15 phút sau khi shop xác nhận đã nhận tiền trong khung giờ 8:00 – 22:00 hằng ngày. Đơn chuyển khoản ngoài giờ sẽ được xử lý từ 8:00 sáng hôm sau." },
+    @{ q = "Sau khi thanh toán bao lâu tôi nhận được mã QR?"; a = "Nhận mã QR eSIM qua email trong 5–15 phút (8:00 – 22:00 hằng ngày), hỗ trợ chậm hơn ngoài khung giờ." },
     @{ q = "Một mã QR eSIM có cài lại hoặc chuyển sang máy khác được không?"; a = "Không. Mã QR eSIM chỉ cài đặt và kích hoạt một lần duy nhất trên một thiết bị. Nếu xóa eSIM khỏi máy, mã QR đó không thể quét lại." },
     @{ q = "Tôi đi dài hơn 30 ngày hoặc cần gói tính theo 24 giờ thì sao?"; a = "Website hiển thị sẵn các gói theo ngày lịch từ 1 đến 30 ngày. Nếu bạn cần gói tính tròn 24 giờ hoặc lịch trình trên 30 ngày, hãy nhắn trực tiếp Zalo 0866.913.918 để được tư vấn riêng." }
 )
@@ -1402,7 +1461,7 @@ $llmsTxt = @"
 - Tiền tệ: VND (giá bán lẻ cuối cùng)
 
 ## Cam kết dịch vụ
-- Giao mã QR eSIM trong 15 phút sau khi nhận được tiền (8:00 – 22:00 hằng ngày). Chuyển khoản ngoài giờ được xử lý từ 8:00 sáng hôm sau.
+- Nhận mã QR eSIM qua email trong 5–15 phút (8:00 – 22:00 hằng ngày), hỗ trợ chậm hơn ngoài khung giờ.
 - Không cần tháo lắp SIM vật lý, giữ nguyên số chính Việt Nam để nhận mã OTP ngân hàng.
 - Hoàn tiền 100% trong 3 ngày nếu khách hàng chưa quét mã QR eSIM. eSIM đã quét hoặc đã cài đặt không hoàn tiền, trừ khi lỗi do nhà cung cấp.
 - Chỉ chuyển khoản theo thông tin do eSIM Lingling gửi trực tiếp qua Zalo $($config.zalo_display).

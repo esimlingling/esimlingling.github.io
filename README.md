@@ -18,10 +18,10 @@ Bạn không cần cài thêm phần mềm gì để xem thử:
 2. Nhấp đúp vào file `index.html` → chọn mở bằng **Microsoft Edge**.
 3. Thử 6 thao tác kiểm tra nhanh:
    - Nhấn `F12` trên bàn phím → bấm biểu tượng điện thoại (Toggle device emulation) → chọn chiều rộng **360px** và kiểm tra trang không bị tràn ngang.
-   - Gõ `nhat` hoặc `japan` vào ô **Bạn đi đâu?**, chọn `5 ngày`, chọn mức **Vừa**, bấm nút cam **Xem gói phù hợp**.
-   - Kiểm tra trang **eSIM Nhật Bản** hiện 3 thẻ gợi ý (Tiết kiệm, Phổ biến, Thoải mái) đúng giá bán lẻ.
+   - Gõ `nhat` hoặc `japan` vào ô **Bạn đi đâu?**, chọn `5 ngày` → kiểm tra 3 thẻ gói gợi ý hiện ngay lập tức phía dưới mà không cần bấm thêm nút.
+   - Mở trang **eSIM Nhật Bản**, kiểm tra cột cuối **Số ngày khác (1–30)** được tô màu đồng bộ với ô chọn ngày.
    - Đổi số ngày thành `31` để thấy thông báo nhắn Zalo báo giá chuyến đi dài.
-   - Bấm **Đặt qua Zalo** trên một gói bất kỳ → điền họ tên, email, ngày đi, tích xác nhận hỗ trợ eSIM → bấm **Gửi qua Zalo** để kiểm tra tin nhắn đã được sao chép sẵn kèm mã đơn `LL-MMDD-XXXX` và mở đúng Zalo `0866.913.918`.
+   - Tích chọn **Nhận SIM vật lý** ở một gói rồi bấm **Đặt qua Zalo** → kiểm tra khung đặt hiện thêm 2 ô bắt buộc **SĐT** + **Địa chỉ**, có ô chọn **Số lượng SIM**, còn Họ tên & Email không bắt buộc.
    - Mở trang **Hướng dẫn** để xem đủ 3 bước cho iPhone và Android, và mở **Kiểm tra eSIM** để kiểm tra cú pháp `*#06#`.
 
 ---

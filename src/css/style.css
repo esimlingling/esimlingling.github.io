@@ -401,18 +401,79 @@ button {
 .finder-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 20px;
+  gap: 16px;
 }
 
-@media (min-width: 900px) {
+@media (min-width: 768px) {
   .finder-grid--home {
-    grid-template-columns: 1.25fr 0.9fr 1.25fr;
+    grid-template-columns: 1.35fr 1fr;
     align-items: start;
   }
   .finder-grid--dest {
-    grid-template-columns: 1fr 1.5fr;
+    grid-template-columns: 1fr;
     align-items: start;
   }
+}
+
+.section-sub-inline {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.physical-sim-opt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.physical-sim-opt:hover {
+  border-color: var(--blue);
+  background: var(--blue-soft);
+}
+
+.physical-sim-opt input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--blue);
+  flex-shrink: 0;
+}
+
+.home-instant-results {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.home-instant-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.home-instant-head h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  color: var(--blue);
+}
+
+.home-instant-head p {
+  margin: 2px 0 0;
+  font-size: 0.9375rem;
+  color: var(--muted);
 }
 
 .field-label {
@@ -1067,16 +1128,46 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  padding: 6px 12px;
+  background: #E0F7FA;
+  border: 2px solid var(--cyan);
+  border-radius: var(--radius-md);
   font-size: 0.9375rem;
-  font-weight: 600;
+  font-weight: 700;
+  color: var(--text);
 }
 
 .custom-day-picker select {
-  min-height: 44px;
-  padding: 6px 12px;
-  border: 1.5px solid #CBD5E1;
+  min-height: 40px;
+  padding: 4px 10px;
+  border: 1.5px solid var(--blue);
   border-radius: var(--radius-sm);
   background: var(--surface);
+  font-weight: 700;
+  color: var(--blue-dark);
+}
+
+.price-table thead th[data-custom-day-head] {
+  background: #CFFAFE;
+  color: var(--text);
+  border-left: 2px solid var(--cyan);
+}
+
+.price-table td[data-custom-price-cell] {
+  background: #ECFEFF;
+  border-left: 2px solid var(--cyan);
+}
+
+.price-table td[data-custom-price-cell] .price-pick-btn {
+  background: #FFFFFF;
+  border-color: var(--cyan);
+  color: var(--text);
+}
+
+.price-table td[data-custom-price-cell] .price-pick-btn:hover {
+  background: var(--orange);
+  border-color: var(--orange);
+  color: var(--text);
 }
 
 .table-scroll {
@@ -1379,6 +1470,32 @@ button {
   margin-top: 2px;
   flex-shrink: 0;
   accent-color: var(--blue);
+}
+
+.physical-sim-fields {
+  padding: 12px;
+  background: #FFF7ED;
+  border: 1.5px solid #FDBA74;
+  border-radius: var(--radius-md);
+  margin-bottom: 14px;
+}
+
+.physical-sim-fields[hidden] {
+  display: none;
+}
+
+.physical-sim-fields .form-group:last-child {
+  margin-bottom: 0;
+}
+
+.qty-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.qty-stepper .stepper-input {
+  width: 72px;
 }
 
 .form-error {

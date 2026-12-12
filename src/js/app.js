@@ -1,5 +1,5 @@
 /* eSIM Lingling — Vanilla ES2020 Frontend
-   Modules: referral, recommender (pure), finder, order, ui
+   Modules: referral, recommender (pure), finder (instant results), order (eSIM / physical SIM + qty), ui
    Zero external dependencies. Never uses innerHTML with user input.
 */
 (function (global) {
@@ -10,6 +10,7 @@
   const REF_KEY = 'll_ref';
   const REF_TTL_MS = 30 * 24 * 60 * 60 * 1000;
   const ORDER_ALPHABET = '23456789ABCDEFGHJKMNPQRSTUVWXYZ';
+  const DAILY_LIMIT_NOTE = 'Hết data trong ngày thì mất kết nối đến khi sang ngày mới. (Gợi ý kết hợp dùng Wi-Fi)';
 
   const DEST_KEYWORDS = {
     'nhat-ban': ['nhat', 'nhat ban', 'japan', 'jp', 'tokyo', 'osaka', 'kyoto'],
@@ -40,6 +41,10 @@
     return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.') + 'đ';
   }
 
+  function isFileProtocol() {
+    return Boolean(global.location && global.location.protocol === 'file:');
+  }
+
   function getTodayVN() {
     const now = new Date();
     const vnMs = now.getTime() + 7 * 60 * 60 * 1000;
@@ -66,7 +71,7 @@
           global.localStorage.setItem(REF_KEY, JSON.stringify(payload));
         }
       } catch (_) {
-        // Ignore storage errors (private browsing, disabled storage)
+        // Ignore storage errors
       }
     },
     getCode() {
@@ -89,7 +94,6 @@
   /* ---------- Module: recommender (Pure functions) ---------- */
   function parseDataGB(label) {
     const text = String(label || '');
-    // Match GB or MB, explicitly excluding Mbps / MBps
     const match = /(\d+(?:[.,]\d+)?)\s*(GB|MB)(?!ps)\b/i.exec(text);
     if (!match) return null;
     const num = parseFloat(match[1].replace(',', '.'));
@@ -100,7 +104,7 @@
   function getNeedPerDay(useLevel) {
     if (useLevel === 'it') return 0.5;
     if (useLevel === 'nhieu') return 2;
-    return 1; // 'vua' default
+    return 1;
   }
 
   function getPlanPriceForDays(plan, days) {
@@ -151,9 +155,15 @@
   }
 
   function getPostLimitNote(plan) {
-    if (plan.note && plan.note.trim()) return plan.note.trim();
+    const raw = (plan.note || '').trim();
+    if (raw) {
+      if (raw.includes('Hết data trong ngày thì mất kết nối đến khi sang ngày mới') && !raw.includes('Wi-Fi')) {
+        return DAILY_LIMIT_NOTE;
+      }
+      return raw;
+    }
     if (plan.family === 'Theo ngày') {
-      return 'Hết data trong ngày thì mất kết nối đến khi sang ngày mới (tính theo ngày lịch).';
+      return DAILY_LIMIT_NOTE;
     }
     if (plan.family === 'Unlimited') {
       return 'Không bị ngắt kết nối trong suốt thời hạn gói.';
@@ -232,7 +242,6 @@
     const eligible = candidates.filter((c) => c.enough);
 
     if (eligible.length === 0) {
-      // Fallback: largest capacity plan + Zalo consult note
       const sortedCap = candidates.slice().sort((a, b) => b.dailyCap - a.dailyCap || a.price - b.price);
       const best = sortedCap[0];
       return {
@@ -252,14 +261,13 @@
         ],
         overMaxDays: false,
         noExactEnough: true,
-        message: 'Chưa có gói đủ mức dùng bạn chọn. Xem gói dung lượng lớn nhất bên dưới hoặc nhắn Zalo để được tư vấn.'
+        message: 'Chưa có gói đủ mức dùng này. Xem gói dung lượng lớn nhất bên dưới hoặc nhắn Zalo để được tư vấn.'
       };
     }
 
     const pickedIds = new Set();
     const cards = [];
 
-    // Card 1: Tiết kiệm — cheapest enough plan, excluding Unlimited unless no other exists
     const nonUnlEligible = eligible.filter((c) => c.plan.family !== 'Unlimited').sort(byPriceAsc);
     const card1Pool = nonUnlEligible.length > 0 ? nonUnlEligible : eligible.slice().sort(byPriceAsc);
     const card1 = card1Pool[0];
@@ -278,7 +286,6 @@
       });
     }
 
-    // Card 2: Phổ biến — cheapest enough plan with capacity >= 1.5 * need, distinct from card 1
     const card2Pool = eligible
       .filter((c) => c.enough15 && !pickedIds.has(c.plan.id))
       .sort(byPriceAsc);
@@ -298,7 +305,6 @@
       });
     }
 
-    // Card 3: Thoải mái — cheapest Unlimited; else largest capacity <= 2 * card2.price (or card1.price)
     const unlPool = eligible
       .filter((c) => c.plan.family === 'Unlimited' && !pickedIds.has(c.plan.id))
       .sort(byPriceAsc);
@@ -347,7 +353,7 @@
         await navigator.clipboard.writeText(text);
         return true;
       } catch (_) {
-        // fall through to execCommand
+        // fallback below
       }
     }
     try {
@@ -384,24 +390,173 @@
   }
 
   function buildOrderMessage(ctx) {
+    const qty = Math.max(1, Math.floor(Number(ctx.qty) || 1));
+    const unitPrice = Number(ctx.price) || 0;
+    const totalPrice = unitPrice * qty;
+    const isPhysical = Boolean(ctx.physicalSim);
+    const simTypeText = isPhysical ? 'SIM vật lý' : 'eSIM';
+
     const lines = [
-      'Chào eSIM Lingling 👋 Mình muốn đặt eSIM:',
+      `Chào eSIM Lingling 👋 Mình muốn đặt ${simTypeText}:`,
       `• Mã đơn: ${ctx.orderCode}`,
       `• Điểm đến: ${ctx.destination}${ctx.region && ctx.region !== ctx.destination ? ' (' + ctx.region + ')' : ''}`,
+      `• Loại SIM: ${simTypeText}`,
       `• Gói: ${ctx.planLabel} – ${ctx.days} ngày`,
-      `• Giá: ${formatVND(ctx.price)}`,
-      `• Họ tên: ${ctx.name}`,
-      `• Email nhận QR: ${ctx.email}`,
+      `• Số lượng: ${qty} SIM`,
+      `• Tổng giá: ${formatVND(totalPrice)}${qty > 1 ? ' (' + formatVND(unitPrice) + '/SIM)' : ''}`,
       `• Ngày bắt đầu dùng: ${formatDateVN(ctx.startDate)}`
     ];
-    if (ctx.note && ctx.note.trim()) {
-      lines.push(`• Ghi chú: ${ctx.note.trim()}`);
+    if (ctx.name && ctx.name.trim()) {
+      lines.push(`• Họ tên: ${ctx.name.trim()}`);
+    }
+    if (ctx.email && ctx.email.trim()) {
+      lines.push(`• Email nhận QR: ${ctx.email.trim()}`);
+    }
+    if (isPhysical) {
+      lines.push(`• SĐT nhận SIM: ${(ctx.phone || '').trim() || '...'}`);
+      lines.push(`• Địa chỉ nhận SIM: ${(ctx.address || '').trim() || '...'}`);
     }
     if (ctx.refCode) {
       lines.push(`• Mã giới thiệu: ${ctx.refCode}`);
     }
-    lines.push('✅ Mình đã kiểm tra điện thoại hỗ trợ eSIM.');
+    if (!isPhysical) {
+      lines.push('✅ Mình đã kiểm tra điện thoại hỗ trợ eSIM.');
+    }
     return lines.join('\n');
+  }
+
+  /* ---------- Shared Recommendation Cards Renderer ---------- */
+  function renderRecCards(container, destData, region, days, useLevel, options) {
+    if (!container) return;
+    const opts = options || {};
+    const result = recommendPlans(region, days, useLevel);
+
+    while (container.firstChild) container.removeChild(container.firstChild);
+
+    if (result.overMaxDays) {
+      const box = document.createElement('div');
+      box.className = 'callout callout--warn';
+      box.style.gridColumn = '1 / -1';
+      const p = document.createElement('p');
+      p.style.margin = '0 0 12px';
+      p.textContent = result.message;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn btn-blue btn-sm';
+      btn.textContent = 'Nhắn Zalo báo giá chuyến đi dài';
+      btn.addEventListener('click', () => {
+        handleConsultZalo(`Chào eSIM Lingling, mình cần eSIM ${region.name} cho chuyến đi ${days} ngày.`);
+      });
+      box.appendChild(p);
+      box.appendChild(btn);
+      container.appendChild(box);
+      return;
+    }
+
+    if (result.message) {
+      const notice = document.createElement('div');
+      notice.className = 'callout callout--warn';
+      notice.style.gridColumn = '1 / -1';
+      notice.textContent = result.message;
+      container.appendChild(notice);
+    }
+
+    result.cards.forEach((card) => {
+      const article = document.createElement('article');
+      article.className = 'rec-card' + (card.tierKey === 'pho-bien' ? ' rec-card--popular' : '');
+
+      const top = document.createElement('div');
+      const badge = document.createElement('span');
+      badge.className = 'rec-badge';
+      badge.textContent = card.tier;
+
+      const title = document.createElement('h3');
+      title.className = 'rec-title';
+      title.textContent = card.plan.label;
+
+      const fam = document.createElement('p');
+      fam.className = 'rec-family';
+      fam.textContent =
+        card.effectiveDays > card.requestedDays
+          ? `${card.plan.family} · Áp dụng mốc ${card.effectiveDays} ngày`
+          : `${card.plan.family} · ${card.effectiveDays} ngày`;
+
+      top.appendChild(badge);
+      top.appendChild(title);
+      top.appendChild(fam);
+
+      const priceBox = document.createElement('div');
+      priceBox.className = 'rec-price-box';
+      const priceEl = document.createElement('div');
+      priceEl.className = 'rec-price';
+      priceEl.textContent = formatVND(card.price);
+      const perDayEl = document.createElement('div');
+      perDayEl.className = 'rec-per-day';
+      perDayEl.textContent = `Khoảng ${formatVND(card.pricePerDay)}/ngày`;
+      priceBox.appendChild(priceEl);
+      priceBox.appendChild(perDayEl);
+
+      const exp = document.createElement('p');
+      exp.className = 'rec-explain';
+      exp.textContent = card.explanation;
+
+      const note = document.createElement('p');
+      note.className = 'rec-note';
+      note.textContent = card.note;
+
+      const footer = document.createElement('div');
+      footer.className = 'rec-footer';
+
+      // Physical SIM checkbox option on each card
+      const physLabel = document.createElement('label');
+      physLabel.className = 'physical-sim-opt';
+      const physCheck = document.createElement('input');
+      physCheck.type = 'checkbox';
+      physCheck.setAttribute('data-card-physical', '1');
+      const physSpan = document.createElement('span');
+      physSpan.textContent = 'Nhận SIM vật lý';
+      physLabel.appendChild(physCheck);
+      physLabel.appendChild(physSpan);
+
+      const orderBtn = document.createElement('button');
+      orderBtn.type = 'button';
+      orderBtn.className = 'btn btn-primary btn-block';
+      orderBtn.textContent = 'Đặt qua Zalo';
+      orderBtn.addEventListener('click', () => {
+        if (global.ESIMLinglingOpenOrder) {
+          global.ESIMLinglingOpenOrder({
+            destination: destData.name,
+            region: region.name,
+            planLabel: card.plan.label,
+            days: card.effectiveDays,
+            price: card.price,
+            physicalSim: physCheck.checked
+          });
+        }
+      });
+
+      const detailLink = document.createElement('a');
+      detailLink.className = 'rec-detail-link';
+      if (opts.mode === 'home') {
+        const suffix = isFileProtocol() ? 'index.html' : '';
+        detailLink.href = `./esim-${destData.slug}/${suffix}?days=${encodeURIComponent(days)}&region=${encodeURIComponent(region.id)}#bang-gia`;
+        detailLink.textContent = `Xem bảng giá chi tiết ${destData.name}`;
+      } else {
+        detailLink.href = `#plan-${card.plan.id}`;
+        detailLink.textContent = 'Xem chi tiết gói trong bảng giá';
+      }
+
+      footer.appendChild(physLabel);
+      footer.appendChild(orderBtn);
+      footer.appendChild(detailLink);
+
+      article.appendChild(top);
+      article.appendChild(priceBox);
+      article.appendChild(exp);
+      article.appendChild(note);
+      article.appendChild(footer);
+      container.appendChild(article);
+    });
   }
 
   /* ---------- Module: order (Modal + Zalo flow) ---------- */
@@ -411,7 +566,9 @@
     region: '',
     planLabel: '',
     days: 5,
-    price: 0
+    price: 0,
+    qty: 1,
+    physicalSim: false
   };
 
   function initOrderModal() {
@@ -420,11 +577,18 @@
 
     const closeBtn = document.getElementById('order-close');
     const form = document.getElementById('order-form');
+    const qtyInput = document.getElementById('order-qty');
+    const qtyMinus = document.getElementById('order-qty-minus');
+    const qtyPlus = document.getElementById('order-qty-plus');
+    const physicalCheck = document.getElementById('order-physical-check');
+    const physicalFields = document.getElementById('physical-sim-fields');
+    const phoneInput = document.getElementById('order-phone');
+    const addressInput = document.getElementById('order-address');
+    const esimGroup = document.getElementById('order-esim-group');
+    const esimCheck = document.getElementById('order-esim-check');
     const nameInput = document.getElementById('order-name');
     const emailInput = document.getElementById('order-email');
     const dateInput = document.getElementById('order-date');
-    const noteInput = document.getElementById('order-note');
-    const esimCheck = document.getElementById('order-esim-check');
     const errEl = document.getElementById('order-error');
     const previewEl = document.getElementById('order-preview');
     const copyBtn = document.getElementById('order-copy-btn');
@@ -435,7 +599,32 @@
       if (!dateInput.value) dateInput.value = today.iso;
     }
 
+    function syncPhysicalUI() {
+      const isPhys = Boolean(physicalCheck && physicalCheck.checked);
+      orderState.physicalSim = isPhys;
+      if (physicalFields) physicalFields.hidden = !isPhys;
+      if (phoneInput) phoneInput.required = isPhys;
+      if (addressInput) addressInput.required = isPhys;
+      if (esimGroup) esimGroup.hidden = isPhys;
+      if (esimCheck) esimCheck.required = !isPhys;
+      const typeEl = document.getElementById('sum-type');
+      if (typeEl) typeEl.textContent = isPhys ? 'SIM vật lý' : 'eSIM';
+    }
+
+    function syncPriceSummary() {
+      const qty = Math.max(1, Math.min(20, parseInt((qtyInput && qtyInput.value) || '1', 10) || 1));
+      orderState.qty = qty;
+      if (qtyInput) qtyInput.value = String(qty);
+      const total = orderState.price * qty;
+      const priceEl = document.getElementById('sum-price');
+      if (priceEl) {
+        priceEl.textContent = qty > 1 ? `${formatVND(total)} (${qty} × ${formatVND(orderState.price)})` : formatVND(total);
+      }
+    }
+
     function updatePreview() {
+      syncPriceSummary();
+      syncPhysicalUI();
       if (!previewEl) return;
       const msg = buildOrderMessage({
         orderCode: orderState.orderCode,
@@ -444,10 +633,13 @@
         planLabel: orderState.planLabel,
         days: orderState.days,
         price: orderState.price,
-        name: (nameInput && nameInput.value.trim()) || '...',
-        email: (emailInput && emailInput.value.trim()) || '...',
+        qty: orderState.qty,
+        physicalSim: orderState.physicalSim,
+        name: (nameInput && nameInput.value) || '',
+        email: (emailInput && emailInput.value) || '',
         startDate: (dateInput && dateInput.value) || today.iso,
-        note: (noteInput && noteInput.value) || '',
+        phone: (phoneInput && phoneInput.value) || '',
+        address: (addressInput && addressInput.value) || '',
         refCode: referral.getCode()
       });
       previewEl.value = msg;
@@ -460,6 +652,8 @@
       orderState.planLabel = payload.planLabel || '';
       orderState.days = Number(payload.days) || 5;
       orderState.price = Number(payload.price) || 0;
+      orderState.qty = 1;
+      orderState.physicalSim = Boolean(payload.physicalSim);
 
       const setTxt = (id, val) => {
         const el = document.getElementById(id);
@@ -468,16 +662,18 @@
       setTxt('sum-dest', orderState.destination);
       setTxt('sum-region', orderState.region);
       setTxt('sum-plan', `${orderState.planLabel} – ${orderState.days} ngày`);
-      setTxt('sum-price', formatVND(orderState.price));
       setTxt('sum-code', orderState.orderCode);
 
+      if (qtyInput) qtyInput.value = '1';
+      if (physicalCheck) physicalCheck.checked = orderState.physicalSim;
       if (errEl) errEl.textContent = '';
       if (dateInput && !dateInput.value) dateInput.value = getTodayVN().iso;
       updatePreview();
 
       backdrop.hidden = false;
       document.body.classList.add('modal-open');
-      if (nameInput) nameInput.focus();
+      if (orderState.physicalSim && phoneInput) phoneInput.focus();
+      else if (dateInput) dateInput.focus();
     }
 
     function closeModal() {
@@ -493,9 +689,23 @@
       if (e.key === 'Escape' && !backdrop.hidden) closeModal();
     });
 
-    [nameInput, emailInput, dateInput, noteInput].forEach((inp) => {
+    if (qtyMinus) {
+      qtyMinus.addEventListener('click', () => {
+        if (qtyInput) qtyInput.value = String(Math.max(1, (parseInt(qtyInput.value, 10) || 1) - 1));
+        updatePreview();
+      });
+    }
+    if (qtyPlus) {
+      qtyPlus.addEventListener('click', () => {
+        if (qtyInput) qtyInput.value = String(Math.min(20, (parseInt(qtyInput.value, 10) || 1) + 1));
+        updatePreview();
+      });
+    }
+
+    [qtyInput, nameInput, emailInput, dateInput, phoneInput, addressInput].forEach((inp) => {
       if (inp) inp.addEventListener('input', updatePreview);
     });
+    if (physicalCheck) physicalCheck.addEventListener('change', updatePreview);
 
     if (copyBtn) {
       copyBtn.addEventListener('click', async () => {
@@ -510,19 +720,22 @@
         e.preventDefault();
         if (errEl) errEl.textContent = '';
 
-        const name = (nameInput.value || '').trim();
-        const email = (emailInput.value || '').trim();
-        const startDate = (dateInput.value || '').trim();
-        const note = (noteInput.value || '').trim();
+        const qty = Math.max(1, Math.min(20, parseInt((qtyInput && qtyInput.value) || '1', 10) || 1));
+        const isPhys = Boolean(physicalCheck && physicalCheck.checked);
+        const name = (nameInput ? nameInput.value : '').trim();
+        const email = (emailInput ? emailInput.value : '').trim();
+        const startDate = (dateInput ? dateInput.value : '').trim();
+        const phone = (phoneInput ? phoneInput.value : '').trim();
+        const address = (addressInput ? addressInput.value : '').trim();
         const todayIso = getTodayVN().iso;
 
-        if (!name || name.length > 60) {
-          errEl.textContent = 'Vui lòng nhập họ tên (tối đa 60 ký tự).';
+        if (name.length > 60) {
+          errEl.textContent = 'Họ tên tối đa 60 ký tự.';
           nameInput.focus();
           return;
         }
-        if (!email || email.length > 100 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
-          errEl.textContent = 'Vui lòng nhập đúng địa chỉ email để nhận mã QR eSIM.';
+        if (email && (email.length > 100 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email))) {
+          errEl.textContent = 'Địa chỉ email chưa đúng định dạng (bạn có thể để trống nếu không cần nhận qua email).';
           emailInput.focus();
           return;
         }
@@ -531,13 +744,19 @@
           dateInput.focus();
           return;
         }
-        if (note.length > 200) {
-          errEl.textContent = 'Ghi chú tối đa 200 ký tự.';
-          noteInput.focus();
-          return;
-        }
-        if (!esimCheck.checked) {
-          errEl.textContent = 'Vui lòng xác nhận điện thoại của bạn có hỗ trợ eSIM.';
+        if (isPhys) {
+          if (!phone || !/^[0-9+\s.-]{8,20}$/.test(phone)) {
+            errEl.textContent = 'Vui lòng nhập số điện thoại hợp lệ để nhận SIM vật lý.';
+            phoneInput.focus();
+            return;
+          }
+          if (!address || address.length < 5 || address.length > 200) {
+            errEl.textContent = 'Vui lòng nhập địa chỉ nhận SIM vật lý đầy đủ (tối đa 200 ký tự).';
+            addressInput.focus();
+            return;
+          }
+        } else if (esimCheck && !esimCheck.checked) {
+          errEl.textContent = 'Vui lòng xác nhận điện thoại của bạn có hỗ trợ eSIM (hoặc tích chọn Nhận SIM vật lý).';
           esimCheck.focus();
           return;
         }
@@ -549,10 +768,13 @@
           planLabel: orderState.planLabel,
           days: orderState.days,
           price: orderState.price,
+          qty,
+          physicalSim: isPhys,
           name,
           email,
           startDate,
-          note,
+          phone,
+          address,
           refCode: referral.getCode()
         });
         if (previewEl) previewEl.value = msg;
@@ -570,19 +792,19 @@
     global.ESIMLinglingOpenOrder = openModal;
   }
 
-  /* ---------- Module: Homepage Finder ---------- */
+  /* ---------- Module: Homepage Instant Finder ---------- */
   function initHomeFinder() {
-    const dataScript = document.getElementById('index-data');
-    const form = document.getElementById('home-finder');
-    if (!dataScript || !form) return;
+    const allDataScript = document.getElementById('all-dest-data');
+    const finderEl = document.getElementById('home-finder');
+    if (!allDataScript || !finderEl) return;
 
-    let destinations = [];
+    let allDests = [];
     try {
-      const parsed = JSON.parse(dataScript.textContent);
-      destinations = parsed.destinations || [];
+      allDests = JSON.parse(allDataScript.textContent) || [];
     } catch (_) {
       return;
     }
+    if (allDests.length === 0) return;
 
     const searchInput = document.getElementById('finder-dest-input');
     const listEl = document.getElementById('finder-dest-list');
@@ -590,25 +812,96 @@
     const daysMinus = document.getElementById('days-minus');
     const daysPlus = document.getElementById('days-plus');
     const over30El = document.getElementById('days-over30');
-    const destChips = form.querySelectorAll('[data-dest-chip]');
-    const dayChips = form.querySelectorAll('[data-day-chip]');
-    const useCards = form.querySelectorAll('[data-use-card]');
-    const errEl = document.getElementById('finder-error');
+    const destChips = finderEl.querySelectorAll('[data-dest-chip]');
+    const dayChips = finderEl.querySelectorAll('[data-day-chip]');
+    const regionTabsEl = document.getElementById('home-region-tabs');
+    const regionNoteEl = document.getElementById('home-region-note');
+    const recSummaryEl = document.getElementById('home-rec-summary');
+    const recContainer = document.getElementById('home-rec-cards');
+    const fullTableLink = document.getElementById('home-full-table-link');
 
-    let selectedSlug = destinations[0] ? destinations[0].slug : 'nhat-ban';
+    let selectedSlug = allDests[0].slug;
+    let selectedRegionId = allDests[0].regions[0].id;
     let selectedDays = 5;
-    let selectedUse = 'vua';
 
-    function setDestination(slug, displayName) {
-      selectedSlug = slug;
-      if (searchInput && displayName) searchInput.value = displayName;
+    function getDest() {
+      return allDests.find((d) => d.slug === selectedSlug) || allDests[0];
+    }
+
+    function getRegion(dest) {
+      return dest.regions.find((r) => r.id === selectedRegionId) || dest.regions[0];
+    }
+
+    function renderRegionTabs(dest) {
+      if (!regionTabsEl) return;
+      while (regionTabsEl.firstChild) regionTabsEl.removeChild(regionTabsEl.firstChild);
+      if (dest.regions.length <= 1) {
+        regionTabsEl.hidden = true;
+      } else {
+        regionTabsEl.hidden = false;
+        dest.regions.forEach((r) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          const active = r.id === selectedRegionId;
+          btn.className = 'tab-btn' + (active ? ' is-active' : '');
+          btn.setAttribute('role', 'tab');
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+          btn.textContent = r.name;
+          btn.addEventListener('click', () => {
+            selectedRegionId = r.id;
+            renderInstantResults();
+          });
+          regionTabsEl.appendChild(btn);
+        });
+      }
+
+      if (regionNoteEl) {
+        if (dest.slug === 'singapore' || dest.slug === 'malaysia') {
+          regionNoteEl.hidden = false;
+          regionNoteEl.textContent = `Mẹo tiết kiệm: Các vùng đa quốc gia (Singapore + Malaysia...) được đưa lên đầu vì dùng tốt ngay tại ${dest.name} với nhiều mốc ngày và giá tiết kiệm hơn gói đơn lẻ.`;
+        } else if (dest.slug === 'trung-quoc') {
+          regionNoteEl.hidden = false;
+          regionNoteEl.textContent = 'Chọn vùng Trung Quốc đại lục TikTok nếu bạn cần dùng được cả TikTok; chọn Trung Quốc + Hồng Kông + Macao nếu đi qua nhiều khu vực.';
+        } else {
+          regionNoteEl.hidden = true;
+        }
+      }
+    }
+
+    function renderInstantResults() {
+      const dest = getDest();
+      if (!dest.regions.some((r) => r.id === selectedRegionId)) {
+        selectedRegionId = dest.regions[0].id;
+      }
+      const region = getRegion(dest);
+
+      renderRegionTabs(dest);
+
+      if (recSummaryEl) {
+        recSummaryEl.textContent = `Gợi ý cho ${region.name} · ${selectedDays} ngày`;
+      }
+      if (fullTableLink) {
+        const suffix = isFileProtocol() ? 'index.html' : '';
+        fullTableLink.href = `./esim-${dest.slug}/${suffix}?days=${encodeURIComponent(selectedDays)}&region=${encodeURIComponent(region.id)}#bang-gia`;
+        fullTableLink.textContent = `Xem bảng giá chi tiết ${dest.name}`;
+      }
+
+      renderRecCards(recContainer, dest, region, selectedDays, 'vua', { mode: 'home' });
+    }
+
+    function setDestination(slug) {
+      const found = allDests.find((d) => d.slug === slug);
+      if (!found) return;
+      selectedSlug = found.slug;
+      selectedRegionId = found.regions[0].id;
+      if (searchInput) searchInput.value = found.name;
       destChips.forEach((chip) => {
-        const active = chip.getAttribute('data-dest-chip') === slug;
+        const active = chip.getAttribute('data-dest-chip') === found.slug;
         chip.classList.toggle('is-active', active);
         chip.setAttribute('aria-pressed', active ? 'true' : 'false');
       });
       if (listEl) listEl.hidden = true;
-      if (errEl) errEl.textContent = '';
+      renderInstantResults();
     }
 
     function setDays(val) {
@@ -622,21 +915,13 @@
         c.classList.toggle('is-active', active);
         c.setAttribute('aria-pressed', active ? 'true' : 'false');
       });
-    }
-
-    function setUse(u) {
-      selectedUse = u;
-      useCards.forEach((card) => {
-        const active = card.getAttribute('data-use-card') === u;
-        card.classList.toggle('is-active', active);
-        card.setAttribute('aria-pressed', active ? 'true' : 'false');
-      });
+      renderInstantResults();
     }
 
     function filterDestinations(query) {
       const q = stripAccents(query);
-      if (!q) return destinations;
-      return destinations.filter((d) => {
+      if (!q) return allDests;
+      return allDests.filter((d) => {
         if (stripAccents(d.name).includes(q) || d.slug.includes(q)) return true;
         const kws = DEST_KEYWORDS[d.slug] || [];
         return kws.some((k) => k.includes(q) || q.includes(k));
@@ -685,7 +970,7 @@
 
         btn.appendChild(left);
         btn.appendChild(priceSpan);
-        btn.addEventListener('click', () => setDestination(d.slug, d.name));
+        btn.addEventListener('click', () => setDestination(d.slug));
         li.appendChild(btn);
         listEl.appendChild(li);
       });
@@ -696,21 +981,20 @@
       searchInput.addEventListener('focus', () => renderAutocomplete(filterDestinations(searchInput.value)));
       searchInput.addEventListener('input', () => {
         const matches = filterDestinations(searchInput.value);
-        if (matches.length === 1) selectedSlug = matches[0].slug;
-        else selectedSlug = '';
         renderAutocomplete(matches);
+        if (matches.length === 1) {
+          selectedSlug = matches[0].slug;
+          selectedRegionId = matches[0].regions[0].id;
+          renderInstantResults();
+        }
       });
       document.addEventListener('click', (e) => {
-        if (listEl && !form.contains(e.target)) listEl.hidden = true;
+        if (listEl && !finderEl.contains(e.target)) listEl.hidden = true;
       });
     }
 
     destChips.forEach((chip) => {
-      chip.addEventListener('click', () => {
-        const slug = chip.getAttribute('data-dest-chip');
-        const found = destinations.find((d) => d.slug === slug);
-        if (found) setDestination(found.slug, found.name);
-      });
+      chip.addEventListener('click', () => setDestination(chip.getAttribute('data-dest-chip')));
     });
 
     dayChips.forEach((chip) => {
@@ -721,32 +1005,7 @@
     if (daysPlus) daysPlus.addEventListener('click', () => setDays(Math.min(60, selectedDays + 1)));
     if (daysInput) daysInput.addEventListener('input', () => setDays(daysInput.value));
 
-    useCards.forEach((card) => {
-      card.addEventListener('click', () => setUse(card.getAttribute('data-use-card')));
-    });
-
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      if (errEl) errEl.textContent = '';
-
-      if (!selectedSlug && searchInput && searchInput.value.trim()) {
-        const matches = filterDestinations(searchInput.value);
-        if (matches.length > 0) selectedSlug = matches[0].slug;
-      }
-      if (!selectedSlug) {
-        if (errEl) errEl.textContent = 'Vui lòng chọn điểm đến từ danh sách gợi ý bên dưới.';
-        if (searchInput) searchInput.focus();
-        return;
-      }
-      if (selectedDays > 30) {
-        handleConsultZalo(`Chào eSIM Lingling, mình cần eSIM đi dài ngày (${selectedDays} ngày). Tư vấn giúp mình nhé!`);
-        return;
-      }
-      const isFile = global.location && global.location.protocol === 'file:';
-      const suffix = isFile ? 'index.html' : '';
-      const target = `./esim-${selectedSlug}/${suffix}?days=${encodeURIComponent(selectedDays)}&use=${encodeURIComponent(selectedUse)}#goi-goi-y`;
-      global.location.href = target;
-    });
+    renderInstantResults();
   }
 
   /* ---------- Module: Destination Page Interactive Recommender & Table ---------- */
@@ -778,7 +1037,6 @@
     const daysPlus = document.getElementById('dest-days-plus');
     const over30El = document.getElementById('dest-days-over30');
     const dayChips = document.querySelectorAll('[data-dest-day-chip]');
-    const useCards = document.querySelectorAll('[data-dest-use-card]');
     const regionTabs = document.querySelectorAll('[data-region-tab]');
     const recContainer = document.getElementById('rec-cards-container');
     const recSummaryEl = document.getElementById('rec-summary');
@@ -792,7 +1050,6 @@
       try {
         const url = new URL(global.location.href);
         url.searchParams.set('days', String(currentDays));
-        url.searchParams.set('use', currentUse);
         if (destData.regions.length > 1) {
           url.searchParams.set('region', currentRegionId);
         }
@@ -802,134 +1059,11 @@
       }
     }
 
-    function renderRecommendations() {
-      if (!recContainer) return;
-      const region = getRegion();
-      const result = recommendPlans(region, currentDays, currentUse);
-      const useText = currentUse === 'it' ? 'Ít' : currentUse === 'nhieu' ? 'Nhiều' : 'Vừa';
-
-      if (recSummaryEl) {
-        recSummaryEl.textContent = `Gợi ý cho ${region.name} · ${currentDays} ngày · Mức dùng ${useText}`;
-      }
-
-      while (recContainer.firstChild) recContainer.removeChild(recContainer.firstChild);
-
-      if (result.overMaxDays) {
-        const box = document.createElement('div');
-        box.className = 'callout callout--warn';
-        const p = document.createElement('p');
-        p.style.margin = '0 0 12px';
-        p.textContent = result.message;
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'btn btn-blue btn-sm';
-        btn.textContent = 'Nhắn Zalo báo giá chuyến đi dài';
-        btn.addEventListener('click', () => {
-          handleConsultZalo(`Chào eSIM Lingling, mình cần eSIM ${region.name} cho chuyến đi ${currentDays} ngày.`);
-        });
-        box.appendChild(p);
-        box.appendChild(btn);
-        recContainer.appendChild(box);
-        return;
-      }
-
-      if (result.message) {
-        const notice = document.createElement('div');
-        notice.className = 'callout callout--warn';
-        notice.style.gridColumn = '1 / -1';
-        notice.textContent = result.message;
-        recContainer.appendChild(notice);
-      }
-
-      result.cards.forEach((card) => {
-        const article = document.createElement('article');
-        article.className = 'rec-card' + (card.tierKey === 'pho-bien' ? ' rec-card--popular' : '');
-
-        const top = document.createElement('div');
-        const badge = document.createElement('span');
-        badge.className = 'rec-badge';
-        badge.textContent = card.tier;
-
-        const title = document.createElement('h3');
-        title.className = 'rec-title';
-        title.textContent = card.plan.label;
-
-        const fam = document.createElement('p');
-        fam.className = 'rec-family';
-        fam.textContent =
-          card.effectiveDays > card.requestedDays
-            ? `${card.plan.family} · Áp dụng mốc ${card.effectiveDays} ngày`
-            : `${card.plan.family} · ${card.effectiveDays} ngày`;
-
-        top.appendChild(badge);
-        top.appendChild(title);
-        top.appendChild(fam);
-
-        const priceBox = document.createElement('div');
-        priceBox.className = 'rec-price-box';
-        const priceEl = document.createElement('div');
-        priceEl.className = 'rec-price';
-        priceEl.textContent = formatVND(card.price);
-        const perDayEl = document.createElement('div');
-        perDayEl.className = 'rec-per-day';
-        perDayEl.textContent = `Khoảng ${formatVND(card.pricePerDay)}/ngày`;
-        priceBox.appendChild(priceEl);
-        priceBox.appendChild(perDayEl);
-
-        const exp = document.createElement('p');
-        exp.className = 'rec-explain';
-        exp.textContent = card.explanation;
-
-        const note = document.createElement('p');
-        note.className = 'rec-note';
-        note.textContent = card.note;
-
-        const footer = document.createElement('div');
-        footer.className = 'rec-footer';
-
-        const orderBtn = document.createElement('button');
-        orderBtn.type = 'button';
-        orderBtn.className = 'btn btn-primary btn-block';
-        orderBtn.textContent = 'Đặt qua Zalo';
-        orderBtn.addEventListener('click', () => {
-          if (global.ESIMLinglingOpenOrder) {
-            global.ESIMLinglingOpenOrder({
-              destination: destData.name,
-              region: region.name,
-              planLabel: card.plan.label,
-              days: card.effectiveDays,
-              price: card.price
-            });
-          }
-        });
-
-        const detailLink = document.createElement('a');
-        detailLink.href = `#plan-${card.plan.id}`;
-        detailLink.className = 'rec-detail-link';
-        detailLink.textContent = 'Xem chi tiết gói trong bảng giá';
-
-        footer.appendChild(orderBtn);
-        footer.appendChild(detailLink);
-
-        article.appendChild(top);
-        article.appendChild(priceBox);
-        article.appendChild(exp);
-        article.appendChild(note);
-        article.appendChild(footer);
-        recContainer.appendChild(article);
-      });
-    }
-
     function updateControlsUI() {
       if (daysInput) daysInput.value = String(currentDays);
       if (over30El) over30El.hidden = currentDays <= 30;
       dayChips.forEach((c) => {
         const active = Number(c.getAttribute('data-dest-day-chip')) === currentDays;
-        c.classList.toggle('is-active', active);
-        c.setAttribute('aria-pressed', active ? 'true' : 'false');
-      });
-      useCards.forEach((c) => {
-        const active = c.getAttribute('data-dest-use-card') === currentUse;
         c.classList.toggle('is-active', active);
         c.setAttribute('aria-pressed', active ? 'true' : 'false');
       });
@@ -945,7 +1079,11 @@
 
     function refresh() {
       updateControlsUI();
-      renderRecommendations();
+      const region = getRegion();
+      if (recSummaryEl) {
+        recSummaryEl.textContent = `Gợi ý cho ${region.name} · ${currentDays} ngày`;
+      }
+      renderRecCards(recContainer, destData, region, currentDays, currentUse, { mode: 'dest' });
       syncUrl();
     }
 
@@ -978,13 +1116,6 @@
       });
     });
 
-    useCards.forEach((c) => {
-      c.addEventListener('click', () => {
-        currentUse = c.getAttribute('data-dest-use-card');
-        refresh();
-      });
-    });
-
     regionTabs.forEach((tab) => {
       tab.addEventListener('click', () => {
         currentRegionId = tab.getAttribute('data-region-tab');
@@ -996,13 +1127,16 @@
     document.addEventListener('click', (e) => {
       const btn = e.target.closest('[data-pick-plan]');
       if (!btn) return;
+      const cardEl = btn.closest('.rec-card');
+      const cardPhys = cardEl ? cardEl.querySelector('[data-card-physical]') : null;
       if (global.ESIMLinglingOpenOrder) {
         global.ESIMLinglingOpenOrder({
-          destination: destData.name,
+          destination: btn.getAttribute('data-dest-name') || destData.name,
           region: btn.getAttribute('data-region-name') || getRegion().name,
           planLabel: btn.getAttribute('data-plan-label') || '',
           days: parseInt(btn.getAttribute('data-days'), 10) || 5,
-          price: parseInt(btn.getAttribute('data-price'), 10) || 0
+          price: parseInt(btn.getAttribute('data-price'), 10) || 0,
+          physicalSim: Boolean(cardPhys && cardPhys.checked)
         });
       }
     });
@@ -1066,7 +1200,7 @@
   }
 
   function initCommonUI() {
-    if (global.location && global.location.protocol === 'file:') {
+    if (isFileProtocol()) {
       document.querySelectorAll('a[href]').forEach((a) => {
         const href = a.getAttribute('href');
         if (!href || href.startsWith('http') || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:')) return;
@@ -1102,7 +1236,6 @@
       });
     });
 
-    // Guide OS tabs (iPhone / Android)
     const osTabs = document.querySelectorAll('[data-os-tab]');
     if (osTabs.length > 0) {
       osTabs.forEach((tab) => {
@@ -1138,7 +1271,6 @@
     }
   }
 
-  // Export pure helpers for unit testing
   global.ESIMLingling = {
     stripAccents,
     formatVND,

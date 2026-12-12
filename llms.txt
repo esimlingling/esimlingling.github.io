@@ -11,7 +11,7 @@
 - Tiền tệ: VND (giá bán lẻ cuối cùng)
 
 ## Cam kết dịch vụ
-- Giao mã QR eSIM trong 15 phút sau khi nhận được tiền (8:00 – 22:00 hằng ngày). Chuyển khoản ngoài giờ được xử lý từ 8:00 sáng hôm sau.
+- Nhận mã QR eSIM qua email trong 5–15 phút (8:00 – 22:00 hằng ngày), hỗ trợ chậm hơn ngoài khung giờ.
 - Không cần tháo lắp SIM vật lý, giữ nguyên số chính Việt Nam để nhận mã OTP ngân hàng.
 - Hoàn tiền 100% trong 3 ngày nếu khách hàng chưa quét mã QR eSIM. eSIM đã quét hoặc đã cài đặt không hoàn tiền, trừ khi lỗi do nhà cung cấp.
 - Chỉ chuyển khoản theo thông tin do eSIM Lingling gửi trực tiếp qua Zalo 0866.913.918.
