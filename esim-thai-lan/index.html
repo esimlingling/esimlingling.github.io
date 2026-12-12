@@ -200,7 +200,11 @@
       </select>
     </label>
   </div>
-  <div class="family-block">
+  <nav class="family-jump-bar" aria-label="Nhảy nhanh tới nhóm gói"><a class="family-jump-link" href="#fam-thai-lan-theo-ngay">Data theo ngày (3)</a>
+<a class="family-jump-link" href="#fam-thai-lan-unlimited">Unlimited (2)</a>
+<a class="family-jump-link" href="#fam-thai-lan-data-tong">Data tổng (6)</a>
+</nav>
+  <div class="family-block" id="fam-thai-lan-theo-ngay">
   <h3>Data theo ngày</h3>
   <p class="family-desc">Mỗi ngày có hạn mức data riêng; hết data trong ngày thì mất kết nối đến khi sang ngày mới. (Gợi ý kết hợp dùng Wi-Fi)</p>
   <p class="table-scroll-hint" aria-hidden="true">← Vuốt ngang bảng để xem thêm mốc ngày &amp; cột Số ngày khác →</p>
@@ -226,7 +230,7 @@
       </tbody>
     </table>
   </div>
-</div><div class="family-block">
+</div><div class="family-block" id="fam-thai-lan-unlimited">
   <h3>Unlimited</h3>
   <p class="family-desc">Kết nối liên tục không lo gián đoạn trong suốt thời hạn gói. Mỗi gói ghi rõ phần tốc độ cao và tốc độ duy trì sau đó.</p>
   <p class="table-scroll-hint" aria-hidden="true">← Vuốt ngang bảng để xem thêm mốc ngày &amp; cột Số ngày khác →</p>
@@ -251,7 +255,7 @@
       </tbody>
     </table>
   </div>
-</div><div class="family-block">
+</div><div class="family-block" id="fam-thai-lan-data-tong">
   <h3>Data tổng</h3>
   <p class="family-desc">Dung lượng dùng chung cho cả chuyến đi, bán theo các mốc ngày có sẵn. Hết dung lượng sẽ áp dụng đúng theo ghi chú của từng gói.</p>
   <p class="table-scroll-hint" aria-hidden="true">← Vuốt ngang bảng để xem thêm mốc ngày &amp; cột Số ngày khác →</p>
@@ -414,8 +418,8 @@
   </div>
 </footer>
 <div class="float-contacts" aria-label="Liên hệ nhanh">
-  <a class="zalo-float" href="https://zalo.me/0866913918" data-zalo-consult="1" rel="noopener noreferrer" target="_blank" aria-label="Nhắn Zalo eSIM Lingling"><svg class="btn-icon-svg" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6" fill="#0068FF"/><text x="12" y="15.3" text-anchor="middle" font-family="system-ui,Arial,sans-serif" font-size="8.6" font-weight="800" fill="#FFFFFF">Zalo</text></svg><span>Zalo</span></a>
-  <a class="wa-float" href="https://wa.me/84866913918" data-wa-consult="1" rel="noopener noreferrer" target="_blank" aria-label="Nhắn WhatsApp eSIM Lingling"><svg class="btn-icon-svg" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6" fill="#15803D"/><path fill="#FFFFFF" d="M12.03 5.2c-3.71 0-6.73 3.02-6.73 6.73 0 1.19.31 2.34.9 3.36l-.95 3.49 3.57-.94c.98.54 2.09.82 3.21.82 3.71 0 6.73-3.02 6.73-6.73S15.74 5.2 12.03 5.2zm3.93 9.52c-.16.46-.96.88-1.32.94-.34.05-.77.07-1.24-.08-.29-.09-.65-.21-1.12-.41-1.97-.85-3.26-2.84-3.36-2.98-.1-.14-.8-1.07-.8-2.04 0-.97.51-1.45.69-1.64.18-.2.39-.25.53-.25h.38c.12 0 .28-.05.45.34.16.39.56 1.37.61 1.47.05.1.08.22.01.35-.07.14-.1.22-.2.33-.1.12-.21.26-.3.35-.1.1-.2.21-.09.41.12.2.52.85 1.11 1.38.76.68 1.41.89 1.6.99.2.1.31.08.43-.05.12-.14.5-.58.63-.77.14-.2.27-.16.45-.1.18.07 1.15.54 1.35.64.2.1.33.15.38.23.05.08.05.48-.11.94z"/></svg><span>WhatsApp</span></a>
+  <a class="zalo-float" href="https://zalo.me/0866913918" data-zalo-consult="1" rel="noopener noreferrer" target="_blank" title="Chat Zalo 0866.913.918" aria-label="Chat Zalo 0866.913.918"><svg class="btn-icon-svg" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6" fill="#0068FF"/><text x="12" y="15.3" text-anchor="middle" font-family="system-ui,Arial,sans-serif" font-size="8.6" font-weight="800" fill="#FFFFFF">Zalo</text></svg></a>
+  <a class="wa-float" href="https://wa.me/84866913918" data-wa-consult="1" rel="noopener noreferrer" target="_blank" title="Chat WhatsApp 0866.913.918" aria-label="Chat WhatsApp 0866.913.918"><svg class="btn-icon-svg" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6" fill="#15803D"/><path fill="#FFFFFF" d="M12.03 5.2c-3.71 0-6.73 3.02-6.73 6.73 0 1.19.31 2.34.9 3.36l-.95 3.49 3.57-.94c.98.54 2.09.82 3.21.82 3.71 0 6.73-3.02 6.73-6.73S15.74 5.2 12.03 5.2zm3.93 9.52c-.16.46-.96.88-1.32.94-.34.05-.77.07-1.24-.08-.29-.09-.65-.21-1.12-.41-1.97-.85-3.26-2.84-3.36-2.98-.1-.14-.8-1.07-.8-2.04 0-.97.51-1.45.69-1.64.18-.2.39-.25.53-.25h.38c.12 0 .28-.05.45.34.16.39.56 1.37.61 1.47.05.1.08.22.01.35-.07.14-.1.22-.2.33-.1.12-.21.26-.3.35-.1.1-.2.21-.09.41.12.2.52.85 1.11 1.38.76.68 1.41.89 1.6.99.2.1.31.08.43-.05.12-.14.5-.58.63-.77.14-.2.27-.16.45-.1.18.07 1.15.54 1.35.64.2.1.33.15.38.23.05.08.05.48-.11.94z"/></svg></a>
 </div>
 <div class="toast" id="ll-toast" role="status" aria-live="polite" hidden></div>
 <div class="modal-backdrop" id="order-modal" role="dialog" aria-modal="true" aria-labelledby="order-modal-title" hidden>

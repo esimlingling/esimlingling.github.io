@@ -252,8 +252,8 @@ function Render-Footer($rel) {
   </div>
 </footer>
 <div class="float-contacts" aria-label="Liên hệ nhanh">
-  <a class="zalo-float" href="$($config.zalo_url)" data-zalo-consult="1" rel="noopener noreferrer" target="_blank" aria-label="Nhắn Zalo eSIM Lingling">$zaloIconSvg<span>Zalo</span></a>
-  <a class="wa-float" href="$($config.whatsapp_url)" data-wa-consult="1" rel="noopener noreferrer" target="_blank" aria-label="Nhắn WhatsApp eSIM Lingling">$waIconSvg<span>WhatsApp</span></a>
+  <a class="zalo-float" href="$($config.zalo_url)" data-zalo-consult="1" rel="noopener noreferrer" target="_blank" title="Chat Zalo $($config.zalo_display)" aria-label="Chat Zalo $($config.zalo_display)">$zaloIconSvg</a>
+  <a class="wa-float" href="$($config.whatsapp_url)" data-wa-consult="1" rel="noopener noreferrer" target="_blank" title="Chat WhatsApp $($config.zalo_display)" aria-label="Chat WhatsApp $($config.zalo_display)">$waIconSvg</a>
 </div>
 <div class="toast" id="ll-toast" role="status" aria-live="polite" hidden></div>
 "@
@@ -862,10 +862,14 @@ foreach ($dMeta in $visibleDests) {
         }
 
         $familiesHtml = ""
+        $jumpLinksHtml = ""
+        $famSlugMap = @{ "Theo ngày" = "theo-ngay"; "Unlimited" = "unlimited"; "Data tổng" = "data-tong" }
         foreach ($famName in @("Theo ngày", "Unlimited", "Data tổng")) {
             $famPlans = @($reg.plans | Where-Object { $_.family -eq $famName })
             if ($famPlans.Count -eq 0) { continue }
             $famTitle = if ($famName -eq "Theo ngày") { "Data theo ngày" } else { $famName }
+            $famAnchor = "fam-$($reg.id)-$($famSlugMap[$famName])"
+            $jumpLinksHtml += "<a class=`"family-jump-link`" href=`"#$famAnchor`">$famTitle ($($famPlans.Count))</a>`n"
             $rowsHtml = ""
             foreach ($p in $famPlans) {
                 $displayNote = if ($p.note) { Format-PlanNote $p } else { "" }
@@ -890,7 +894,7 @@ foreach ($dMeta in $visibleDests) {
             }
 
             $familiesHtml += @"
-<div class="family-block">
+<div class="family-block" id="$famAnchor">
   <h3>$famTitle</h3>
   <p class="family-desc">$($familyDescs[$famName])</p>
   <p class="table-scroll-hint" aria-hidden="true">← Vuốt ngang bảng để xem thêm mốc ngày &amp; cột Số ngày khác →</p>
@@ -917,6 +921,8 @@ foreach ($dMeta in $visibleDests) {
 "@
         }
 
+        $jumpBarHtml = if ($jumpLinksHtml) { "<nav class=`"family-jump-bar`" aria-label=`"Nhảy nhanh tới nhóm gói`">$jumpLinksHtml</nav>" } else { "" }
+
         $tablesHtml += @"
 <div data-region-panel="$($reg.id)"$hiddenAttr>
   <div class="table-toolbar">
@@ -928,6 +934,7 @@ foreach ($dMeta in $visibleDests) {
       </select>
     </label>
   </div>
+  $jumpBarHtml
   $familiesHtml
 </div>
 "@

@@ -816,6 +816,9 @@ button {
   gap: 6px;
   margin-top: 6px;
   padding-bottom: 2px;
+  padding-right: 24px;
+  -webkit-mask-image: linear-gradient(to right, #000 86%, transparent 100%);
+  mask-image: linear-gradient(to right, #000 86%, transparent 100%);
 }
 
 .chip-row::-webkit-scrollbar {
@@ -828,6 +831,9 @@ button {
     overflow-x: visible;
     gap: 8px;
     margin-top: 10px;
+    padding-right: 0;
+    -webkit-mask-image: none;
+    mask-image: none;
   }
 }
 
@@ -1615,13 +1621,41 @@ button {
 }
 
 /* Price Tables */
+.family-jump-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+
+.family-jump-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 6px 12px;
+  background: var(--surface);
+  border: 1.5px solid var(--blue);
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--blue);
+  text-decoration: none;
+}
+
+.family-jump-link:hover {
+  background: var(--blue);
+  color: #FFFFFF;
+  text-decoration: none;
+}
+
 .family-block {
-  margin-top: 24px;
+  margin-top: 18px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  padding: 18px;
+  padding: 16px;
   box-shadow: var(--shadow-sm);
+  scroll-margin-top: 76px;
 }
 
 .family-block h3 {
@@ -2036,9 +2070,27 @@ button {
 }
 
 .modal-submit-row {
+  position: sticky;
+  bottom: -20px;
+  z-index: 5;
   display: flex;
   flex-direction: column;
   gap: 8px;
+  background: var(--surface);
+  padding: 10px 0 14px;
+  margin-top: 8px;
+  border-top: 1px solid var(--border);
+  box-shadow: 0 -6px 14px rgba(11, 31, 58, 0.08);
+}
+
+@media (min-width: 768px) {
+  .modal-submit-row {
+    position: static;
+    padding: 0;
+    margin-top: 0;
+    border-top: 0;
+    box-shadow: none;
+  }
 }
 
 .preview-head {
@@ -2072,13 +2124,14 @@ button {
   margin-top: 4px;
 }
 
-/* Floating Contact Bar on Mobile (Zalo + WhatsApp) */
+/* Floating Compact Square Icons on Mobile (Zalo + WhatsApp) */
 .float-contacts {
   position: fixed;
-  right: 12px;
+  right: 10px;
   bottom: 12px;
   z-index: 90;
   display: flex;
+  flex-direction: column;
   align-items: center;
   gap: 8px;
 }
@@ -2087,19 +2140,24 @@ button {
 .wa-float {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  min-height: 46px;
-  padding: 10px 14px;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
   color: #FFFFFF;
   border: 2px solid #FFFFFF;
-  border-radius: 999px;
-  font-weight: 700;
-  font-size: 0.9375rem;
+  border-radius: 14px;
   box-shadow: var(--shadow-lg);
 }
 
+.zalo-float .btn-icon-svg,
+.wa-float .btn-icon-svg {
+  width: 28px;
+  height: 28px;
+}
+
 .zalo-float {
-  background: var(--blue);
+  background: #0068FF;
 }
 
 .zalo-float:hover {

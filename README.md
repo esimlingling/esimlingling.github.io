@@ -48,6 +48,26 @@ Bạn không cần cài thêm phần mềm gì để xem thử:
 3. Bấm **Publish repository** (nhớ bỏ tích *Keep this code private* để chọn Public vì GitHub Pages miễn phí cần kho công khai).
 4. Những lần sau khi cập nhật giá xong, chỉ cần mở GitHub Desktop → gõ mô tả ngắn (ví dụ: `Cap nhat gia ngay 15/12/2026`) → bấm **Commit to main** → bấm **Push origin**.
 
+### Cách C: Đẩy lên GitHub nhanh bằng Windows PowerShell (1 lệnh duy nhất)
+
+1. Nhấn phím **Windows**, gõ `PowerShell` → mở **Windows PowerShell**.
+2. Chuyển vào thư mục website:
+   ```powershell
+   cd "E:\2026 eSim\esimlingling.github.io"
+   ```
+3. **Lần đầu tiên đẩy từ PowerShell** (nếu trước đó đã tải file thủ công lên GitHub web, cần `-FirstPush` để đồng bộ sạch lịch sử):
+   - Nếu bạn đã đổi tên tài khoản thành `esimlingling`:
+     ```powershell
+     powershell -ExecutionPolicy Bypass -File .\tools\push_github.ps1 -RepoUrl "https://github.com/esimlingling/esimlingling.github.io.git" -FirstPush
+     ```
+   - *(Nếu vẫn đang dùng tên tài khoản `esimlingling-lab`, thay `esimlingling/esimlingling.github.io.git` bằng `esimlingling-lab/esimlingling.github.io.git`.)*
+4. Khi cửa sổ **Sign in to GitHub** bật lên, bấm **Sign in with your browser** → xác nhận đăng nhập tài khoản GitHub trên Edge → PowerShell sẽ tự đẩy toàn bộ file lên.
+5. **Từ lần thứ 2 trở đi**, mỗi khi cập nhật giá hay sửa giao diện xong chỉ cần chạy đúng 1 lệnh:
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File .\tools\push_github.ps1 -Message "Cap nhat giao dien dien thoai"
+   ```
+   Script sẽ tự động chạy `build.ps1` → `verify.ps1` (chặn đẩy nếu có lỗi hoặc lọt file nhạy cảm) → commit → đẩy lên GitHub Pages.
+
 ---
 
 ## 3. Cách bật/tắt điểm đến (ví dụ Châu Âu, Đông Nam Á) và cập nhật ngày giá
