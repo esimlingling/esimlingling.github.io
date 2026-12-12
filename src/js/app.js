@@ -618,6 +618,12 @@
       if (esimCheck) esimCheck.required = !isPhys;
       const typeEl = document.getElementById('sum-type');
       if (typeEl) typeEl.textContent = isPhys ? 'SIM vật lý' : 'eSIM';
+      const delivStep = document.getElementById('order-step-delivery');
+      if (delivStep) {
+        delivStep.textContent = isPhys
+          ? 'Shop xác nhận địa chỉ, phí giao hàng và gửi SIM vật lý tận nơi qua Zalo 0866.913.918.'
+          : 'Nhận mã QR eSIM qua email trong 5–15 phút (8:00 – 22:00 hằng ngày), hỗ trợ chậm hơn ngoài khung giờ.';
+      }
     }
 
     function syncPriceSummary() {

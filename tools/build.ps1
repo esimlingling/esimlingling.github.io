@@ -150,9 +150,20 @@ foreach ($h in $config.hidden_destinations) {
     if (Test-Path $staleDir) { Remove-Item $staleDir -Recurse -Force }
 }
 
-# Inline brand icons (Zalo & WhatsApp)
-$zaloIconSvg = '<svg class="btn-icon-svg" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="6" fill="#0068FF" stroke="currentColor" stroke-opacity="0.25"/><text x="12" y="15.5" text-anchor="middle" font-family="system-ui,Arial,sans-serif" font-size="8.5" font-weight="800" fill="#FFFFFF">Zalo</text></svg>'
-$waIconSvg = '<svg class="btn-icon-svg" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.79 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.8-4.18-4.95-4.38-.14-.2-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.78-.36h.56c.18 0 .42-.07.66.5.24.58.82 2.01.89 2.16.07.15.12.32.02.52-.1.2-.14.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.36 1.46.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.15.49.22.56.34.07.12.07.7-.17 1.38z"/></svg>'
+# Inline square brand icons (Zalo & WhatsApp)
+$zaloIconSvg = '<svg class="btn-icon-svg" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6" fill="#0068FF"/><text x="12" y="15.3" text-anchor="middle" font-family="system-ui,Arial,sans-serif" font-size="8.6" font-weight="800" fill="#FFFFFF">Zalo</text></svg>'
+$waIconSvg = '<svg class="btn-icon-svg" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6" fill="#15803D"/><path fill="#FFFFFF" d="M12.03 5.2c-3.71 0-6.73 3.02-6.73 6.73 0 1.19.31 2.34.9 3.36l-.95 3.49 3.57-.94c.98.54 2.09.82 3.21.82 3.71 0 6.73-3.02 6.73-6.73S15.74 5.2 12.03 5.2zm3.93 9.52c-.16.46-.96.88-1.32.94-.34.05-.77.07-1.24-.08-.29-.09-.65-.21-1.12-.41-1.97-.85-3.26-2.84-3.36-2.98-.1-.14-.8-1.07-.8-2.04 0-.97.51-1.45.69-1.64.18-.2.39-.25.53-.25h.38c.12 0 .28-.05.45.34.16.39.56 1.37.61 1.47.05.1.08.22.01.35-.07.14-.1.22-.2.33-.1.12-.21.26-.3.35-.1.1-.2.21-.09.41.12.2.52.85 1.11 1.38.76.68 1.41.89 1.6.99.2.1.31.08.43-.05.12-.14.5-.58.63-.77.14-.2.27-.16.45-.1.18.07 1.15.54 1.35.64.2.1.33.15.38.23.05.08.05.48-.11.94z"/></svg>'
+
+function Render-ContactPill($extraClass) {
+    $cls = if ($extraClass) { "contact-pill $extraClass" } else { "contact-pill" }
+    return @"
+<div class="$cls" aria-label="Liên hệ Zalo hoặc WhatsApp $($config.zalo_display)">
+  <a class="contact-sq contact-sq--zalo" href="$($config.zalo_url)" data-zalo-consult="1" rel="noopener noreferrer" target="_blank" title="Chat Zalo $($config.zalo_display)" aria-label="Chat Zalo $($config.zalo_display)">$zaloIconSvg</a>
+  <a class="contact-sq contact-sq--wa" href="$($config.whatsapp_url)" data-wa-consult="1" rel="noopener noreferrer" target="_blank" title="Chat WhatsApp $($config.zalo_display)" aria-label="Chat WhatsApp $($config.zalo_display)">$waIconSvg</a>
+  <a class="contact-phone-num" href="$($config.zalo_url)" data-zalo-consult="1" rel="noopener noreferrer" target="_blank">$($config.zalo_display)</a>
+</div>
+"@
+}
 
 # Shared HTML Components
 function Render-Header($rel, $activeNav) {
@@ -172,8 +183,7 @@ function Render-Header($rel, $activeNav) {
       <a class="nav-link"$aFaq href="${rel}hoi-dap/">Hỏi đáp</a>
     </nav>
     <div class="header-actions">
-      <a class="btn btn-blue btn-sm header-contact-btn" href="$($config.zalo_url)" data-zalo-consult="1" rel="noopener noreferrer" target="_blank" aria-label="Zalo $($config.zalo_display)">$zaloIconSvg<span>Zalo<span class="hide-xs"> $($config.zalo_display)</span></span></a>
-      <a class="btn btn-whatsapp btn-sm header-contact-btn" href="$($config.whatsapp_url)" data-wa-consult="1" rel="noopener noreferrer" target="_blank" aria-label="WhatsApp $($config.zalo_display)">$waIconSvg<span class="hide-xs">WhatsApp</span></a>
+      $(Render-ContactPill "")
       <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="nav-mobile" aria-label="Mở menu">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
       </button>
@@ -221,9 +231,8 @@ function Render-Footer($rel) {
         <p>Zalo &amp; WhatsApp tư vấn: <strong><a href="$($config.zalo_url)" data-zalo-consult="1" style="color:#7DD3FC" rel="noopener noreferrer" target="_blank">$($config.zalo_display)</a></strong></p>
         <p>Giờ hỗ trợ: <strong>8:00 – 22:00 hằng ngày</strong></p>
         <p>Cập nhật giá ngày: <strong>$($config.price_updated_display)</strong></p>
-        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
-          <a class="btn btn-blue btn-sm" href="$($config.zalo_url)" data-zalo-consult="1" rel="noopener noreferrer" target="_blank">$zaloIconSvg<span>Zalo $($config.zalo_display)</span></a>
-          <a class="btn btn-whatsapp btn-sm" href="$($config.whatsapp_url)" data-wa-consult="1" rel="noopener noreferrer" target="_blank">$waIconSvg<span>WhatsApp</span></a>
+        <div style="margin-top:10px;">
+          $(Render-ContactPill "contact-pill--footer")
         </div>
       </div>
     </div>
@@ -326,7 +335,7 @@ function Render-OrderModal($rel) {
       <ol class="order-steps-mini">
         <li>Dán và gửi tin nhắn cho eSIM Lingling trên Zalo <strong>$($config.zalo_display)</strong>.</li>
         <li>Zalo tự gửi thông tin thanh toán, bạn chuyển khoản đúng số tiền và gửi ảnh bill.</li>
-        <li>Nhận mã QR eSIM qua email trong 5–15 phút (8:00 – 22:00 hằng ngày), hỗ trợ chậm hơn ngoài khung giờ.</li>
+        <li id="order-step-delivery">Nhận mã QR eSIM qua email trong 5–15 phút (8:00 – 22:00 hằng ngày), hỗ trợ chậm hơn ngoài khung giờ.</li>
       </ol>
     </form>
   </div>
@@ -542,7 +551,7 @@ $homeBody = @"
   <div class="container">
     <div class="hero-badge"><span class="hero-badge-dot" aria-hidden="true"></span><span>eSIM Lingling · 100+ điểm đến · Nhận mã QR trong 5–15 phút</span></div>
     <h1>Hạ cánh là có mạng – Quét mã là vi vu.</h1>
-    <p class="hero-sub">eSIM du lịch 100+ điểm đến. Nhận mã QR qua email trong 5–15 phút (8:00 – 22:00 hằng ngày), giữ nguyên SIM chính để nhận OTP.</p>
+    <p class="hero-sub">eSIM du lịch 100+ điểm đến. Nhận mã QR qua email trong 5–15 phút (8:00 – 22:00 hằng ngày),<br>giữ nguyên SIM chính để nhận OTP.</p>
 
     <div class="finder-card" id="home-finder">
       <div class="finder-split">
@@ -578,17 +587,16 @@ $homeBody = @"
             </div>
           </div>
 
-          <div style="display:flex;flex-wrap:wrap;gap:8px;padding-top:4px;">
-            <a class="btn btn-outline btn-sm" href="$($config.zalo_url)" data-zalo-consult="1" rel="noopener noreferrer" target="_blank">$zaloIconSvg<span>Tư vấn Zalo</span></a>
-            <a class="btn btn-whatsapp-outline btn-sm" href="$($config.whatsapp_url)" data-wa-consult="1" rel="noopener noreferrer" target="_blank">$waIconSvg<span>WhatsApp</span></a>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding-top:4px;">
+            $(Render-ContactPill "")
+            <a class="nav-link" style="padding:0 6px;font-size:0.875rem;" href="./kiem-tra-esim/">Kiểm tra máy hỗ trợ eSIM →</a>
           </div>
-          <a class="nav-link" style="padding-left:0;" href="./kiem-tra-esim/">Kiểm tra máy hỗ trợ eSIM →</a>
         </div>
 
         <div class="home-instant-results" id="home-instant-results">
           <div class="home-instant-head">
             <div>
-              <h2>Gói gợi ý cho bạn <span class="section-sub-inline">hoặc <a id="home-full-table-link" href="./esim-$($homeDefaultDest.slug)/?days=5#bang-gia">xem bảng giá chi tiết $(Html-Escape $homeDefaultDest.name)</a></span></h2>
+              <h2>Gói gợi ý cho bạn <span class="section-sub-inline">hoặc <a id="home-full-table-link" class="nowrap-link" href="./esim-$($homeDefaultDest.slug)/?days=5#bang-gia">xem bảng giá chi tiết $(Html-Escape $homeDefaultDest.name)</a></span></h2>
               <p id="home-rec-summary">Gợi ý cho $(Html-Escape $homeDefaultRegion.name) · 5 ngày</p>
             </div>
           </div>
@@ -929,18 +937,20 @@ foreach ($dMeta in $visibleDests) {
       <div class="finder-grid finder-grid--dest">
         <div>
           <label class="field-label" for="dest-days">Số ngày đi (1 – 30 ngày)</label>
-          <div class="stepper">
-            <button type="button" class="stepper-btn" id="dest-days-minus" aria-label="Giảm 1 ngày">−</button>
-            <input class="text-input stepper-input" id="dest-days" type="number" inputmode="numeric" min="1" max="60" value="5" aria-label="Số ngày đi">
-            <button type="button" class="stepper-btn" id="dest-days-plus" aria-label="Tăng 1 ngày">+</button>
-          </div>
-          <div class="chip-row" role="group" aria-label="Chọn nhanh số ngày">
-            <button type="button" class="chip" data-dest-day-chip="3" aria-pressed="false">3 ngày</button>
-            <button type="button" class="chip is-active" data-dest-day-chip="5" aria-pressed="true">5 ngày</button>
-            <button type="button" class="chip" data-dest-day-chip="7" aria-pressed="false">7 ngày</button>
-            <button type="button" class="chip" data-dest-day-chip="10" aria-pressed="false">10 ngày</button>
-            <button type="button" class="chip" data-dest-day-chip="15" aria-pressed="false">15 ngày</button>
-            <button type="button" class="chip" data-dest-day-chip="30" aria-pressed="false">30 ngày</button>
+          <div class="dest-days-inline">
+            <div class="stepper">
+              <button type="button" class="stepper-btn" id="dest-days-minus" aria-label="Giảm 1 ngày">−</button>
+              <input class="text-input stepper-input" id="dest-days" type="number" inputmode="numeric" min="1" max="60" value="5" aria-label="Số ngày đi">
+              <button type="button" class="stepper-btn" id="dest-days-plus" aria-label="Tăng 1 ngày">+</button>
+            </div>
+            <div class="chip-row" role="group" aria-label="Chọn nhanh số ngày">
+              <button type="button" class="chip" data-dest-day-chip="3" aria-pressed="false">3 ngày</button>
+              <button type="button" class="chip is-active" data-dest-day-chip="5" aria-pressed="true">5 ngày</button>
+              <button type="button" class="chip" data-dest-day-chip="7" aria-pressed="false">7 ngày</button>
+              <button type="button" class="chip" data-dest-day-chip="10" aria-pressed="false">10 ngày</button>
+              <button type="button" class="chip" data-dest-day-chip="15" aria-pressed="false">15 ngày</button>
+              <button type="button" class="chip" data-dest-day-chip="30" aria-pressed="false">30 ngày</button>
+            </div>
           </div>
           <div class="field-warning" id="dest-days-over30" hidden>
             Chuyến đi dài? Nhắn Zalo <strong>$($config.zalo_display)</strong> để được báo giá riêng.
