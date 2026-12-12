@@ -130,7 +130,13 @@ button {
   width: 100%;
   max-width: var(--max-w);
   margin: 0 auto;
-  padding: 0 16px;
+  padding: 0 12px;
+}
+
+@media (min-width: 480px) {
+  .container {
+    padding: 0 16px;
+  }
 }
 
 @media (min-width: 768px) {
@@ -172,7 +178,7 @@ button {
 }
 
 .brand-link img {
-  height: 26px;
+  height: 24px;
   width: auto;
 }
 
@@ -192,12 +198,13 @@ button {
 .contact-pill {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  min-height: 44px;
-  padding: 4px 10px 4px 6px;
+  gap: 4px;
+  min-height: 38px;
+  padding: 3px 7px 3px 4px;
   background: var(--bg);
   border: 1.5px solid #CBD5E1;
   border-radius: var(--radius-md);
+  max-width: 100%;
 }
 
 .contact-pill--footer {
@@ -213,11 +220,33 @@ button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
   flex-shrink: 0;
   transition: transform 0.12s ease, opacity 0.12s ease;
+}
+
+.contact-sq .btn-icon-svg {
+  width: 18px;
+  height: 18px;
+}
+
+@media (min-width: 480px) {
+  .contact-pill {
+    gap: 6px;
+    min-height: 44px;
+    padding: 4px 10px 4px 6px;
+  }
+  .contact-sq {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+  }
+  .contact-sq .btn-icon-svg {
+    width: 20px;
+    height: 20px;
+  }
 }
 
 .contact-sq:hover {
@@ -238,16 +267,18 @@ button {
 
 .contact-phone-num {
   font-weight: 800;
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   color: var(--text);
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
   white-space: nowrap;
-  padding-left: 2px;
+  padding-left: 1px;
 }
 
 @media (min-width: 640px) {
   .contact-phone-num {
     font-size: 0.9375rem;
+    letter-spacing: -0.01em;
+    padding-left: 2px;
   }
 }
 
@@ -293,15 +324,17 @@ button {
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
+  min-width: 0;
 }
 
 .menu-toggle {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 44px;
-  min-height: 44px;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
@@ -584,6 +617,8 @@ button {
 
 /* Finder Card */
 .finder-card {
+  width: 100%;
+  max-width: 100%;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
@@ -599,21 +634,35 @@ button {
 
 .finder-split {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
+
+.finder-split > * {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .finder-controls {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .finder-inputs-row {
   display: grid;
-  grid-template-columns: 1.35fr 1fr;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
   gap: 8px;
   align-items: end;
+  width: 100%;
+}
+
+.finder-inputs-row > * {
+  min-width: 0;
 }
 
 @media (min-width: 960px) {
@@ -621,7 +670,7 @@ button {
     gap: 16px;
   }
   .finder-inputs-row {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 16px;
   }
 }
@@ -642,8 +691,12 @@ button {
 
 .finder-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 12px;
+}
+
+.finder-grid > * {
+  min-width: 0;
 }
 
 @media (min-width: 960px) {
@@ -817,6 +870,9 @@ button {
   margin-top: 6px;
   padding-bottom: 2px;
   padding-right: 24px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   -webkit-mask-image: linear-gradient(to right, #000 86%, transparent 100%);
   mask-image: linear-gradient(to right, #000 86%, transparent 100%);
 }
@@ -1071,13 +1127,16 @@ button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
+  min-width: 46px;
   height: 40px;
+  padding: 0 6px;
   border-radius: 10px;
   background: var(--cyan-soft);
   color: var(--blue);
   flex-shrink: 0;
-  font-weight: 700;
+  font-size: 0.75rem;
+  font-weight: 800;
+  white-space: nowrap;
 }
 
 .trust-title {
@@ -1284,13 +1343,15 @@ button {
 /* Recommendation Cards — Ultra-compact on mobile (all 3 above the fold), full cards on desktop */
 .rec-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 8px;
+  width: 100%;
+  min-width: 0;
 }
 
 @media (min-width: 840px) {
   .rec-grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 16px;
     align-items: stretch;
   }
@@ -1306,6 +1367,8 @@ button {
   border: 1.5px solid var(--border);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-sm);
+  min-width: 0;
+  max-width: 100%;
 }
 
 .rec-card-head {
@@ -1564,6 +1627,8 @@ button {
 .home-instant-results {
   padding-top: 10px;
   border-top: 1px solid var(--border);
+  min-width: 0;
+  max-width: 100%;
 }
 
 .home-instant-head {

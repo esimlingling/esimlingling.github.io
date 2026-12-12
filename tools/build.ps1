@@ -388,7 +388,7 @@ function Render-Layout($opts) {
   <link rel="icon" type="image/png" href="${rel}assets/img/favicon-32.png" sizes="32x32">
   <link rel="icon" type="image/png" href="${rel}assets/img/favicon-48.png" sizes="48x48">
   <link rel="apple-touch-icon" href="${rel}assets/img/apple-touch-icon.png">
-  <link rel="stylesheet" href="${rel}src/css/style.css">
+  <link rel="stylesheet" href="${rel}src/css/style.css?v=20261212b">
   $jsonLdBlocks
 </head>
 <body>
@@ -399,7 +399,7 @@ $($opts.body)
 $(Render-Footer $rel)
 $modalHtml
 $extraData
-<script src="${rel}src/js/app.js" defer></script>
+<script src="${rel}src/js/app.js?v=20261212b" defer></script>
 </body>
 </html>
 "@
