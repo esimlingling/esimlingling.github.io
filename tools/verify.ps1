@@ -160,7 +160,8 @@ $pairs = @(
     @{ name="Popular Badge (Navy on Cyan #00B8D9)"; fg="#0B1F3A"; bg="#00B8D9" },
     @{ name="Custom Day Header (Navy on #CFFAFE)"; fg="#0B1F3A"; bg="#CFFAFE" },
     @{ name="Custom Day Picker (Navy on #E0F7FA)"; fg="#0B1F3A"; bg="#E0F7FA" },
-    @{ name="WhatsApp Button (White on #15803D)"; fg="#FFFFFF"; bg="#15803D" }
+    @{ name="WhatsApp Button (White on #15803D)"; fg="#FFFFFF"; bg="#15803D" },
+    @{ name="Full Table CTA (#003D99 on #EFF6FF)"; fg="#003D99"; bg="#EFF6FF" }
 )
 foreach ($p in $pairs) {
     $ratio = Get-Contrast $p.fg $p.bg

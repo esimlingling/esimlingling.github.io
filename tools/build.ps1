@@ -533,19 +533,21 @@ foreach ($c in $homeDefaultCards) {
     $expTxt = if ($item.plan.family -eq "Unlimited") { "Thoải mái lướt web, bản đồ, mạng xã hội và gọi video cả chuyến không lo hết data." } else { "Đủ cho bản đồ, nhắn tin, lướt mạng xã hội và gọi video hằng ngày." }
     $homePreRecHtml += @"
 <article class="rec-card$popCls">
-  <div>
-    <div class="rec-badge-row"><span class="rec-badge">$(Html-Escape $c.tier)</span></div>
-    <h3 class="rec-title">$(Html-Escape $item.plan.label)</h3>
-    <p class="rec-family">$(Html-Escape $dayLabel)</p>
-  </div>
-  <div class="rec-price-box">
-    <div class="rec-price">$(Format-VND $item.price)</div>
-    <div class="rec-per-day">Khoảng $(Format-VND $item.pricePerDay)/ngày</div>
+  <div class="rec-card-head">
+    <div class="rec-card-meta">
+      <div class="rec-badge-row"><span class="rec-badge">$(Html-Escape $c.tier)</span></div>
+      <h3 class="rec-title">$(Html-Escape $item.plan.label)</h3>
+      <p class="rec-family">$(Html-Escape $dayLabel)</p>
+    </div>
+    <div class="rec-price-box">
+      <div class="rec-price">$(Format-VND $item.price)</div>
+      <div class="rec-per-day">Khoảng $(Format-VND $item.pricePerDay)/ngày</div>
+    </div>
   </div>
   <p class="rec-explain">$(Html-Escape $expTxt)</p>
   <p class="rec-note">$(Html-Escape $noteTxt)</p>
   <div class="rec-footer">
-    <label class="physical-sim-opt"><input type="checkbox" data-card-physical="1"><span>Nhận SIM vật lý<span class="physical-sim-sub">(giao tận nơi)</span></span></label>
+    <label class="physical-sim-opt"><input type="checkbox" data-card-physical="1"><span>SIM vật lý<span class="physical-sim-sub"> (giao tận nơi)</span></span></label>
     <button type="button" class="$ctaCls" data-pick-plan="1" data-dest-name="$(Html-Escape $homeDefaultDest.name)" data-region-name="$(Html-Escape $homeDefaultRegion.name)" data-plan-label="$(Html-Escape $item.plan.label)" data-days="$($item.effectiveDays)" data-price="$($item.price)">Đặt qua Zalo</button>
     <a class="rec-detail-link" href="./esim-$($homeDefaultDest.slug)/?days=5#bang-gia">Xem bảng giá chi tiết $(Html-Escape $homeDefaultDest.name)</a>
   </div>
@@ -563,38 +565,42 @@ $homeBody = @"
     <div class="finder-card" id="home-finder">
       <div class="finder-split">
         <div class="finder-controls">
-          <div>
-            <label class="field-label" for="finder-dest-input">1. Bạn đi đâu?</label>
-            <div class="input-wrap">
-              <input class="text-input" id="finder-dest-input" type="text" value="$(Html-Escape $homeDefaultDest.name)" autocomplete="off" placeholder="Nhập tên nước (ví dụ: nhat, korea, japan...)" aria-label="Tìm điểm đến">
-              <ul class="autocomplete-list" id="finder-dest-list" hidden role="listbox" aria-label="Gợi ý điểm đến"></ul>
+          <div class="finder-inputs-row">
+            <div>
+              <label class="field-label" for="finder-dest-input">1. Bạn đi đâu?</label>
+              <div class="input-wrap">
+                <input class="text-input" id="finder-dest-input" type="text" value="$(Html-Escape $homeDefaultDest.name)" autocomplete="off" placeholder="Nhập tên nước (nhat, korea...)" aria-label="Tìm điểm đến">
+                <ul class="autocomplete-list" id="finder-dest-list" hidden role="listbox" aria-label="Gợi ý điểm đến"></ul>
+              </div>
             </div>
-            <div class="chip-row" role="group" aria-label="Điểm đến nhanh">
-              $homeChipsHtml
-            </div>
-          </div>
-
-          <div>
-            <label class="field-label" for="finder-days">2. Đi mấy ngày?</label>
-            <div class="stepper">
-              <button type="button" class="stepper-btn" id="days-minus" aria-label="Giảm 1 ngày">−</button>
-              <input class="text-input stepper-input" id="finder-days" type="number" inputmode="numeric" min="1" max="60" value="5" aria-label="Số ngày đi">
-              <button type="button" class="stepper-btn" id="days-plus" aria-label="Tăng 1 ngày">+</button>
-            </div>
-            <div class="chip-row" role="group" aria-label="Số ngày phổ biến">
-              <button type="button" class="chip" data-day-chip="3" aria-pressed="false">3 ngày</button>
-              <button type="button" class="chip is-active" data-day-chip="5" aria-pressed="true">5 ngày</button>
-              <button type="button" class="chip" data-day-chip="7" aria-pressed="false">7 ngày</button>
-              <button type="button" class="chip" data-day-chip="10" aria-pressed="false">10 ngày</button>
-              <button type="button" class="chip" data-day-chip="15" aria-pressed="false">15 ngày</button>
-              <button type="button" class="chip" data-day-chip="30" aria-pressed="false">30 ngày</button>
-            </div>
-            <div class="field-warning" id="days-over30" hidden>
-              Chuyến đi dài? Nhắn Zalo <strong>$($config.zalo_display)</strong> để được báo giá riêng.
+            <div>
+              <label class="field-label" for="finder-days">2. Mấy ngày?</label>
+              <div class="stepper">
+                <button type="button" class="stepper-btn" id="days-minus" aria-label="Giảm 1 ngày">−</button>
+                <input class="text-input stepper-input" id="finder-days" type="number" inputmode="numeric" min="1" max="60" value="5" aria-label="Số ngày đi">
+                <button type="button" class="stepper-btn" id="days-plus" aria-label="Tăng 1 ngày">+</button>
+              </div>
             </div>
           </div>
 
-          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding-top:4px;">
+          <div class="chip-row" role="group" aria-label="Điểm đến nhanh">
+            $homeChipsHtml
+          </div>
+
+          <div class="chip-row" role="group" aria-label="Số ngày phổ biến">
+            <button type="button" class="chip" data-day-chip="3" aria-pressed="false">3 ngày</button>
+            <button type="button" class="chip is-active" data-day-chip="5" aria-pressed="true">5 ngày</button>
+            <button type="button" class="chip" data-day-chip="7" aria-pressed="false">7 ngày</button>
+            <button type="button" class="chip" data-day-chip="10" aria-pressed="false">10 ngày</button>
+            <button type="button" class="chip" data-day-chip="15" aria-pressed="false">15 ngày</button>
+            <button type="button" class="chip" data-day-chip="30" aria-pressed="false">30 ngày</button>
+          </div>
+
+          <div class="field-warning" id="days-over30" hidden>
+            Chuyến đi dài? Nhắn Zalo <strong>$($config.zalo_display)</strong> để được báo giá riêng.
+          </div>
+
+          <div class="finder-desktop-extra">
             $(Render-ContactPill "")
             <a class="nav-link" style="padding:0 6px;font-size:0.875rem;" href="./kiem-tra-esim/">Kiểm tra máy hỗ trợ eSIM →</a>
           </div>
@@ -603,14 +609,18 @@ $homeBody = @"
         <div class="home-instant-results" id="home-instant-results">
           <div class="home-instant-head">
             <div>
-              <h2>Gói gợi ý cho bạn <span class="section-sub-inline">hoặc <a id="home-full-table-link" class="nowrap-link" href="./esim-$($homeDefaultDest.slug)/?days=5#bang-gia">xem bảng giá chi tiết $(Html-Escape $homeDefaultDest.name)</a></span></h2>
+              <h2>Gói gợi ý cho bạn</h2>
               <p id="home-rec-summary">Gợi ý cho $(Html-Escape $homeDefaultRegion.name) · 5 ngày</p>
             </div>
+            <a id="home-full-table-link" class="nowrap-link hide-xs" style="font-size:0.875rem;font-weight:700;" href="./esim-$($homeDefaultDest.slug)/?days=5#bang-gia">xem bảng giá chi tiết $(Html-Escape $homeDefaultDest.name)</a>
           </div>
           <div class="tabs-bar" id="home-region-tabs" role="tablist" aria-label="Chọn vùng áp dụng" hidden></div>
           <div class="callout" id="home-region-note" hidden></div>
           <div class="rec-grid" id="home-rec-cards">
             $homePreRecHtml
+          </div>
+          <div class="full-table-cta-wrap">
+            <a id="home-full-table-cta" class="btn-full-table-cta" href="./esim-$($homeDefaultDest.slug)/?days=5#bang-gia">Xem bảng giá chi tiết $(Html-Escape $homeDefaultDest.name) (1–30 ngày) →</a>
           </div>
         </div>
       </div>
@@ -818,19 +828,21 @@ foreach ($dMeta in $visibleDests) {
         $expTxt = if ($item.plan.family -eq "Unlimited") { "Thoải mái lướt web, bản đồ, mạng xã hội và gọi video cả chuyến không lo hết data." } else { "Đủ cho bản đồ, nhắn tin, lướt mạng xã hội và gọi video hằng ngày." }
         $preRecHtml += @"
 <article class="rec-card$popCls">
-  <div>
-    <div class="rec-badge-row"><span class="rec-badge">$(Html-Escape $c.tier)</span>$tkBadgeHtml</div>
-    <h3 class="rec-title">$(Html-Escape $item.plan.label)</h3>
-    <p class="rec-family">$(Html-Escape $dayLabel)</p>
-  </div>
-  <div class="rec-price-box">
-    <div class="rec-price">$(Format-VND $item.price)</div>
-    <div class="rec-per-day">Khoảng $(Format-VND $item.pricePerDay)/ngày</div>
+  <div class="rec-card-head">
+    <div class="rec-card-meta">
+      <div class="rec-badge-row"><span class="rec-badge">$(Html-Escape $c.tier)</span>$tkBadgeHtml</div>
+      <h3 class="rec-title">$(Html-Escape $item.plan.label)</h3>
+      <p class="rec-family">$(Html-Escape $dayLabel)</p>
+    </div>
+    <div class="rec-price-box">
+      <div class="rec-price">$(Format-VND $item.price)</div>
+      <div class="rec-per-day">Khoảng $(Format-VND $item.pricePerDay)/ngày</div>
+    </div>
   </div>
   <p class="rec-explain">$(Html-Escape $expTxt)</p>
   <p class="rec-note">$(Html-Escape $noteTxt)</p>
   <div class="rec-footer">
-    <label class="physical-sim-opt"><input type="checkbox" data-card-physical="1"><span>Nhận SIM vật lý<span class="physical-sim-sub">(giao tận nơi)</span></span></label>
+    <label class="physical-sim-opt"><input type="checkbox" data-card-physical="1"><span>SIM vật lý<span class="physical-sim-sub"> (giao tận nơi)</span></span></label>
     <button type="button" class="$ctaCls" data-pick-plan="1" data-dest-name="$(Html-Escape $dest.name)" data-region-name="$(Html-Escape $defaultRegion.name)" data-plan-label="$(Html-Escape $item.plan.label)" data-days="$($item.effectiveDays)" data-price="$($item.price)">Đặt qua Zalo</button>
     <a class="rec-detail-link" href="#plan-$($item.plan.id)">Xem chi tiết gói trong bảng giá</a>
   </div>
@@ -1006,6 +1018,9 @@ foreach ($dMeta in $visibleDests) {
     </div>
     <div class="rec-grid" id="rec-cards-container">
       $preRecHtml
+    </div>
+    <div class="full-table-cta-wrap">
+      <a class="btn-full-table-cta" href="#bang-gia">Xem bảng giá chi tiết $(Html-Escape $dest.name) (1–30 ngày) ↓</a>
     </div>
   </div>
 </section>

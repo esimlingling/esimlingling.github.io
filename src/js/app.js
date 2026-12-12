@@ -477,7 +477,11 @@
       const article = document.createElement('article');
       article.className = 'rec-card' + (isPopular ? ' rec-card--popular' : '');
 
+      const cardHead = document.createElement('div');
+      cardHead.className = 'rec-card-head';
+
       const top = document.createElement('div');
+      top.className = 'rec-card-meta';
       const badgeRow = document.createElement('div');
       badgeRow.className = 'rec-badge-row';
 
@@ -519,6 +523,9 @@
       priceBox.appendChild(priceEl);
       priceBox.appendChild(perDayEl);
 
+      cardHead.appendChild(top);
+      cardHead.appendChild(priceBox);
+
       const exp = document.createElement('p');
       exp.className = 'rec-explain';
       exp.textContent = card.explanation;
@@ -537,7 +544,7 @@
       physCheck.type = 'checkbox';
       physCheck.setAttribute('data-card-physical', '1');
       const physSpan = document.createElement('span');
-      physSpan.textContent = 'Nhận SIM vật lý';
+      physSpan.textContent = 'SIM vật lý';
       const physSub = document.createElement('span');
       physSub.className = 'physical-sim-sub';
       physSub.textContent = '(giao tận nơi)';
@@ -578,8 +585,7 @@
       footer.appendChild(orderBtn);
       footer.appendChild(detailLink);
 
-      article.appendChild(top);
-      article.appendChild(priceBox);
+      article.appendChild(cardHead);
       article.appendChild(exp);
       article.appendChild(note);
       article.appendChild(footer);
@@ -880,6 +886,7 @@
     const recSummaryEl = document.getElementById('home-rec-summary');
     const recContainer = document.getElementById('home-rec-cards');
     const fullTableLink = document.getElementById('home-full-table-link');
+    const fullTableCta = document.getElementById('home-full-table-cta');
 
     let selectedSlug = allDests[0].slug;
     let selectedRegionId = allDests[0].regions[0].id;
@@ -941,10 +948,15 @@
       if (recSummaryEl) {
         recSummaryEl.textContent = `Gợi ý cho ${region.name} · ${selectedDays} ngày`;
       }
+      const suffix = isFileProtocol() ? 'index.html' : '';
+      const tableUrl = `./esim-${dest.slug}/${suffix}?days=${encodeURIComponent(selectedDays)}&region=${encodeURIComponent(region.id)}#bang-gia`;
       if (fullTableLink) {
-        const suffix = isFileProtocol() ? 'index.html' : '';
-        fullTableLink.href = `./esim-${dest.slug}/${suffix}?days=${encodeURIComponent(selectedDays)}&region=${encodeURIComponent(region.id)}#bang-gia`;
-        fullTableLink.textContent = `Xem bảng giá chi tiết ${dest.name}`;
+        fullTableLink.href = tableUrl;
+        fullTableLink.textContent = `xem bảng giá chi tiết ${dest.name}`;
+      }
+      if (fullTableCta) {
+        fullTableCta.href = tableUrl;
+        fullTableCta.textContent = `Xem bảng giá chi tiết ${dest.name} (1–30 ngày) →`;
       }
 
       renderRecCards(recContainer, dest, region, selectedDays, 'vua', { mode: 'home' });

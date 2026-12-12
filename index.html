@@ -76,44 +76,48 @@
     <div class="finder-card" id="home-finder">
       <div class="finder-split">
         <div class="finder-controls">
-          <div>
-            <label class="field-label" for="finder-dest-input">1. Bạn đi đâu?</label>
-            <div class="input-wrap">
-              <input class="text-input" id="finder-dest-input" type="text" value="Nhật Bản" autocomplete="off" placeholder="Nhập tên nước (ví dụ: nhat, korea, japan...)" aria-label="Tìm điểm đến">
-              <ul class="autocomplete-list" id="finder-dest-list" hidden role="listbox" aria-label="Gợi ý điểm đến"></ul>
+          <div class="finder-inputs-row">
+            <div>
+              <label class="field-label" for="finder-dest-input">1. Bạn đi đâu?</label>
+              <div class="input-wrap">
+                <input class="text-input" id="finder-dest-input" type="text" value="Nhật Bản" autocomplete="off" placeholder="Nhập tên nước (nhat, korea...)" aria-label="Tìm điểm đến">
+                <ul class="autocomplete-list" id="finder-dest-list" hidden role="listbox" aria-label="Gợi ý điểm đến"></ul>
+              </div>
             </div>
-            <div class="chip-row" role="group" aria-label="Điểm đến nhanh">
-              <button type="button" class="chip is-active" data-dest-chip="nhat-ban" aria-pressed="true"><img class="flag-icon" src="./assets/img/flags/nhat-ban.svg" alt="Nhật Bản" width="24" height="18"><span>Nhật Bản</span></button>
+            <div>
+              <label class="field-label" for="finder-days">2. Mấy ngày?</label>
+              <div class="stepper">
+                <button type="button" class="stepper-btn" id="days-minus" aria-label="Giảm 1 ngày">−</button>
+                <input class="text-input stepper-input" id="finder-days" type="number" inputmode="numeric" min="1" max="60" value="5" aria-label="Số ngày đi">
+                <button type="button" class="stepper-btn" id="days-plus" aria-label="Tăng 1 ngày">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="chip-row" role="group" aria-label="Điểm đến nhanh">
+            <button type="button" class="chip is-active" data-dest-chip="nhat-ban" aria-pressed="true"><img class="flag-icon" src="./assets/img/flags/nhat-ban.svg" alt="Nhật Bản" width="24" height="18"><span>Nhật Bản</span></button>
 <button type="button" class="chip" data-dest-chip="han-quoc" aria-pressed="false"><img class="flag-icon" src="./assets/img/flags/han-quoc.svg" alt="Hàn Quốc" width="24" height="18"><span>Hàn Quốc</span></button>
 <button type="button" class="chip" data-dest-chip="thai-lan" aria-pressed="false"><img class="flag-icon" src="./assets/img/flags/thai-lan.svg" alt="Thái Lan" width="24" height="18"><span>Thái Lan</span></button>
 <button type="button" class="chip" data-dest-chip="trung-quoc" aria-pressed="false"><img class="flag-icon" src="./assets/img/flags/trung-quoc.svg" alt="Trung Quốc" width="24" height="18"><span>Trung Quốc</span></button>
 <button type="button" class="chip" data-dest-chip="singapore" aria-pressed="false"><img class="flag-icon" src="./assets/img/flags/singapore.svg" alt="Singapore" width="24" height="18"><span>Singapore</span></button>
 <button type="button" class="chip" data-dest-chip="dai-loan" aria-pressed="false"><img class="flag-icon" src="./assets/img/flags/dai-loan.svg" alt="Đài Loan" width="24" height="18"><span>Đài Loan</span></button>
 
-            </div>
           </div>
 
-          <div>
-            <label class="field-label" for="finder-days">2. Đi mấy ngày?</label>
-            <div class="stepper">
-              <button type="button" class="stepper-btn" id="days-minus" aria-label="Giảm 1 ngày">−</button>
-              <input class="text-input stepper-input" id="finder-days" type="number" inputmode="numeric" min="1" max="60" value="5" aria-label="Số ngày đi">
-              <button type="button" class="stepper-btn" id="days-plus" aria-label="Tăng 1 ngày">+</button>
-            </div>
-            <div class="chip-row" role="group" aria-label="Số ngày phổ biến">
-              <button type="button" class="chip" data-day-chip="3" aria-pressed="false">3 ngày</button>
-              <button type="button" class="chip is-active" data-day-chip="5" aria-pressed="true">5 ngày</button>
-              <button type="button" class="chip" data-day-chip="7" aria-pressed="false">7 ngày</button>
-              <button type="button" class="chip" data-day-chip="10" aria-pressed="false">10 ngày</button>
-              <button type="button" class="chip" data-day-chip="15" aria-pressed="false">15 ngày</button>
-              <button type="button" class="chip" data-day-chip="30" aria-pressed="false">30 ngày</button>
-            </div>
-            <div class="field-warning" id="days-over30" hidden>
-              Chuyến đi dài? Nhắn Zalo <strong>0866.913.918</strong> để được báo giá riêng.
-            </div>
+          <div class="chip-row" role="group" aria-label="Số ngày phổ biến">
+            <button type="button" class="chip" data-day-chip="3" aria-pressed="false">3 ngày</button>
+            <button type="button" class="chip is-active" data-day-chip="5" aria-pressed="true">5 ngày</button>
+            <button type="button" class="chip" data-day-chip="7" aria-pressed="false">7 ngày</button>
+            <button type="button" class="chip" data-day-chip="10" aria-pressed="false">10 ngày</button>
+            <button type="button" class="chip" data-day-chip="15" aria-pressed="false">15 ngày</button>
+            <button type="button" class="chip" data-day-chip="30" aria-pressed="false">30 ngày</button>
           </div>
 
-          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding-top:4px;">
+          <div class="field-warning" id="days-over30" hidden>
+            Chuyến đi dài? Nhắn Zalo <strong>0866.913.918</strong> để được báo giá riêng.
+          </div>
+
+          <div class="finder-desktop-extra">
             <div class="contact-pill" aria-label="Liên hệ Zalo hoặc WhatsApp 0866.913.918">
   <a class="contact-sq contact-sq--zalo" href="https://zalo.me/0866913918" data-zalo-consult="1" rel="noopener noreferrer" target="_blank" title="Chat Zalo 0866.913.918" aria-label="Chat Zalo 0866.913.918"><svg class="btn-icon-svg" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6" fill="#0068FF"/><text x="12" y="15.3" text-anchor="middle" font-family="system-ui,Arial,sans-serif" font-size="8.6" font-weight="800" fill="#FFFFFF">Zalo</text></svg></a>
   <a class="contact-sq contact-sq--wa" href="https://wa.me/84866913918" data-wa-consult="1" rel="noopener noreferrer" target="_blank" title="Chat WhatsApp 0866.913.918" aria-label="Chat WhatsApp 0866.913.918"><svg class="btn-icon-svg" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6" fill="#15803D"/><path fill="#FFFFFF" d="M12.03 5.2c-3.71 0-6.73 3.02-6.73 6.73 0 1.19.31 2.34.9 3.36l-.95 3.49 3.57-.94c.98.54 2.09.82 3.21.82 3.71 0 6.73-3.02 6.73-6.73S15.74 5.2 12.03 5.2zm3.93 9.52c-.16.46-.96.88-1.32.94-.34.05-.77.07-1.24-.08-.29-.09-.65-.21-1.12-.41-1.97-.85-3.26-2.84-3.36-2.98-.1-.14-.8-1.07-.8-2.04 0-.97.51-1.45.69-1.64.18-.2.39-.25.53-.25h.38c.12 0 .28-.05.45.34.16.39.56 1.37.61 1.47.05.1.08.22.01.35-.07.14-.1.22-.2.33-.1.12-.21.26-.3.35-.1.1-.2.21-.09.41.12.2.52.85 1.11 1.38.76.68 1.41.89 1.6.99.2.1.31.08.43-.05.12-.14.5-.58.63-.77.14-.2.27-.16.45-.1.18.07 1.15.54 1.35.64.2.1.33.15.38.23.05.08.05.48-.11.94z"/></svg></a>
@@ -126,65 +130,75 @@
         <div class="home-instant-results" id="home-instant-results">
           <div class="home-instant-head">
             <div>
-              <h2>Gói gợi ý cho bạn <span class="section-sub-inline">hoặc <a id="home-full-table-link" class="nowrap-link" href="./esim-nhat-ban/?days=5#bang-gia">xem bảng giá chi tiết Nhật Bản</a></span></h2>
+              <h2>Gói gợi ý cho bạn</h2>
               <p id="home-rec-summary">Gợi ý cho Nhật Bản · 5 ngày</p>
             </div>
+            <a id="home-full-table-link" class="nowrap-link hide-xs" style="font-size:0.875rem;font-weight:700;" href="./esim-nhat-ban/?days=5#bang-gia">xem bảng giá chi tiết Nhật Bản</a>
           </div>
           <div class="tabs-bar" id="home-region-tabs" role="tablist" aria-label="Chọn vùng áp dụng" hidden></div>
           <div class="callout" id="home-region-note" hidden></div>
           <div class="rec-grid" id="home-rec-cards">
             <article class="rec-card">
-  <div>
-    <div class="rec-badge-row"><span class="rec-badge">Tiết kiệm</span></div>
-    <h3 class="rec-title">5GB</h3>
-    <p class="rec-family">Data tổng · 5 ngày</p>
-  </div>
-  <div class="rec-price-box">
-    <div class="rec-price">100.000đ</div>
-    <div class="rec-per-day">Khoảng 20.000đ/ngày</div>
+  <div class="rec-card-head">
+    <div class="rec-card-meta">
+      <div class="rec-badge-row"><span class="rec-badge">Tiết kiệm</span></div>
+      <h3 class="rec-title">5GB</h3>
+      <p class="rec-family">Data tổng · 5 ngày</p>
+    </div>
+    <div class="rec-price-box">
+      <div class="rec-price">100.000đ</div>
+      <div class="rec-per-day">Khoảng 20.000đ/ngày</div>
+    </div>
   </div>
   <p class="rec-explain">Đủ cho bản đồ, nhắn tin, lướt mạng xã hội và gọi video hằng ngày.</p>
   <p class="rec-note">Hết data: còn rất chậm (khoảng 128kbps)</p>
   <div class="rec-footer">
-    <label class="physical-sim-opt"><input type="checkbox" data-card-physical="1"><span>Nhận SIM vật lý<span class="physical-sim-sub">(giao tận nơi)</span></span></label>
+    <label class="physical-sim-opt"><input type="checkbox" data-card-physical="1"><span>SIM vật lý<span class="physical-sim-sub"> (giao tận nơi)</span></span></label>
     <button type="button" class="btn btn-cta-secondary btn-block" data-pick-plan="1" data-dest-name="Nhật Bản" data-region-name="Nhật Bản" data-plan-label="5GB" data-days="5" data-price="100000">Đặt qua Zalo</button>
     <a class="rec-detail-link" href="./esim-nhat-ban/?days=5#bang-gia">Xem bảng giá chi tiết Nhật Bản</a>
   </div>
 </article><article class="rec-card rec-card--popular">
-  <div>
-    <div class="rec-badge-row"><span class="rec-badge">Phổ biến</span></div>
-    <h3 class="rec-title">2GB/ngày</h3>
-    <p class="rec-family">Theo ngày · 5 ngày</p>
-  </div>
-  <div class="rec-price-box">
-    <div class="rec-price">175.000đ</div>
-    <div class="rec-per-day">Khoảng 35.000đ/ngày</div>
+  <div class="rec-card-head">
+    <div class="rec-card-meta">
+      <div class="rec-badge-row"><span class="rec-badge">Phổ biến</span></div>
+      <h3 class="rec-title">2GB/ngày</h3>
+      <p class="rec-family">Theo ngày · 5 ngày</p>
+    </div>
+    <div class="rec-price-box">
+      <div class="rec-price">175.000đ</div>
+      <div class="rec-per-day">Khoảng 35.000đ/ngày</div>
+    </div>
   </div>
   <p class="rec-explain">Đủ cho bản đồ, nhắn tin, lướt mạng xã hội và gọi video hằng ngày.</p>
   <p class="rec-note">Hết data trong ngày thì mất kết nối đến khi sang ngày mới. (Gợi ý kết hợp dùng Wi-Fi)</p>
   <div class="rec-footer">
-    <label class="physical-sim-opt"><input type="checkbox" data-card-physical="1"><span>Nhận SIM vật lý<span class="physical-sim-sub">(giao tận nơi)</span></span></label>
+    <label class="physical-sim-opt"><input type="checkbox" data-card-physical="1"><span>SIM vật lý<span class="physical-sim-sub"> (giao tận nơi)</span></span></label>
     <button type="button" class="btn btn-primary btn-block" data-pick-plan="1" data-dest-name="Nhật Bản" data-region-name="Nhật Bản" data-plan-label="2GB/ngày" data-days="5" data-price="175000">Đặt qua Zalo</button>
     <a class="rec-detail-link" href="./esim-nhat-ban/?days=5#bang-gia">Xem bảng giá chi tiết Nhật Bản</a>
   </div>
 </article><article class="rec-card">
-  <div>
-    <div class="rec-badge-row"><span class="rec-badge">Thoải mái</span></div>
-    <h3 class="rec-title">Không giới hạn dung lượng, tốc độ tối đa 10Mbps</h3>
-    <p class="rec-family">Unlimited · 5 ngày</p>
-  </div>
-  <div class="rec-price-box">
-    <div class="rec-price">305.000đ</div>
-    <div class="rec-per-day">Khoảng 61.000đ/ngày</div>
+  <div class="rec-card-head">
+    <div class="rec-card-meta">
+      <div class="rec-badge-row"><span class="rec-badge">Thoải mái</span></div>
+      <h3 class="rec-title">Không giới hạn dung lượng, tốc độ tối đa 10Mbps</h3>
+      <p class="rec-family">Unlimited · 5 ngày</p>
+    </div>
+    <div class="rec-price-box">
+      <div class="rec-price">305.000đ</div>
+      <div class="rec-per-day">Khoảng 61.000đ/ngày</div>
+    </div>
   </div>
   <p class="rec-explain">Thoải mái lướt web, bản đồ, mạng xã hội và gọi video cả chuyến không lo hết data.</p>
   <p class="rec-note">Không bị ngắt kết nối trong suốt thời hạn gói.</p>
   <div class="rec-footer">
-    <label class="physical-sim-opt"><input type="checkbox" data-card-physical="1"><span>Nhận SIM vật lý<span class="physical-sim-sub">(giao tận nơi)</span></span></label>
+    <label class="physical-sim-opt"><input type="checkbox" data-card-physical="1"><span>SIM vật lý<span class="physical-sim-sub"> (giao tận nơi)</span></span></label>
     <button type="button" class="btn btn-cta-secondary btn-block" data-pick-plan="1" data-dest-name="Nhật Bản" data-region-name="Nhật Bản" data-plan-label="Không giới hạn dung lượng, tốc độ tối đa 10Mbps" data-days="5" data-price="305000">Đặt qua Zalo</button>
     <a class="rec-detail-link" href="./esim-nhat-ban/?days=5#bang-gia">Xem bảng giá chi tiết Nhật Bản</a>
   </div>
 </article>
+          </div>
+          <div class="full-table-cta-wrap">
+            <a id="home-full-table-cta" class="btn-full-table-cta" href="./esim-nhat-ban/?days=5#bang-gia">Xem bảng giá chi tiết Nhật Bản (1–30 ngày) →</a>
           </div>
         </div>
       </div>
