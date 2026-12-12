@@ -150,6 +150,10 @@ foreach ($h in $config.hidden_destinations) {
     if (Test-Path $staleDir) { Remove-Item $staleDir -Recurse -Force }
 }
 
+# Inline brand icons (Zalo & WhatsApp)
+$zaloIconSvg = '<svg class="btn-icon-svg" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="6" fill="#0068FF" stroke="currentColor" stroke-opacity="0.25"/><text x="12" y="15.5" text-anchor="middle" font-family="system-ui,Arial,sans-serif" font-size="8.5" font-weight="800" fill="#FFFFFF">Zalo</text></svg>'
+$waIconSvg = '<svg class="btn-icon-svg" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.79 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.8-4.18-4.95-4.38-.14-.2-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.78-.36h.56c.18 0 .42-.07.66.5.24.58.82 2.01.89 2.16.07.15.12.32.02.52-.1.2-.14.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.36 1.46.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.15.49.22.56.34.07.12.07.7-.17 1.38z"/></svg>'
+
 # Shared HTML Components
 function Render-Header($rel, $activeNav) {
     $aDest = if ($activeNav -eq "dest") { ' aria-current="page"' } else { '' }
@@ -168,7 +172,8 @@ function Render-Header($rel, $activeNav) {
       <a class="nav-link"$aFaq href="${rel}hoi-dap/">Hỏi đáp</a>
     </nav>
     <div class="header-actions">
-      <a class="btn btn-blue btn-sm" href="$($config.zalo_url)" data-zalo-consult="1" rel="noopener noreferrer" target="_blank">Zalo $($config.zalo_display)</a>
+      <a class="btn btn-blue btn-sm header-contact-btn" href="$($config.zalo_url)" data-zalo-consult="1" rel="noopener noreferrer" target="_blank" aria-label="Zalo $($config.zalo_display)">$zaloIconSvg<span>Zalo<span class="hide-xs"> $($config.zalo_display)</span></span></a>
+      <a class="btn btn-whatsapp btn-sm header-contact-btn" href="$($config.whatsapp_url)" data-wa-consult="1" rel="noopener noreferrer" target="_blank" aria-label="WhatsApp $($config.zalo_display)">$waIconSvg<span class="hide-xs">WhatsApp</span></a>
       <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="nav-mobile" aria-label="Mở menu">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
       </button>
@@ -213,10 +218,13 @@ function Render-Footer($rel) {
       </div>
       <div>
         <h3>Liên hệ đặt eSIM</h3>
-        <p>Zalo tư vấn &amp; đặt hàng: <strong><a href="$($config.zalo_url)" data-zalo-consult="1" style="color:#7DD3FC" rel="noopener noreferrer" target="_blank">$($config.zalo_display)</a></strong></p>
+        <p>Zalo &amp; WhatsApp tư vấn: <strong><a href="$($config.zalo_url)" data-zalo-consult="1" style="color:#7DD3FC" rel="noopener noreferrer" target="_blank">$($config.zalo_display)</a></strong></p>
         <p>Giờ hỗ trợ: <strong>8:00 – 22:00 hằng ngày</strong></p>
         <p>Cập nhật giá ngày: <strong>$($config.price_updated_display)</strong></p>
-        <p><a class="btn btn-outline btn-sm" href="$($config.zalo_url)" data-zalo-consult="1" rel="noopener noreferrer" target="_blank">Nhắn Zalo tư vấn ngay</a></p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
+          <a class="btn btn-blue btn-sm" href="$($config.zalo_url)" data-zalo-consult="1" rel="noopener noreferrer" target="_blank">$zaloIconSvg<span>Zalo $($config.zalo_display)</span></a>
+          <a class="btn btn-whatsapp btn-sm" href="$($config.whatsapp_url)" data-wa-consult="1" rel="noopener noreferrer" target="_blank">$waIconSvg<span>WhatsApp</span></a>
+        </div>
       </div>
     </div>
     <div class="footer-scam-alert" role="note">
@@ -224,13 +232,14 @@ function Render-Footer($rel) {
     </div>
     <div class="footer-bottom">
       <span>© 2026 eSIM Lingling – SIM Du Lịch Quốc Tế.</span>
-      <span>Zalo: $($config.zalo_display) · Hỗ trợ 8:00 – 22:00 hằng ngày</span>
+      <span>Zalo / WhatsApp: $($config.zalo_display) · Hỗ trợ 8:00 – 22:00 hằng ngày</span>
     </div>
   </div>
 </footer>
-<a class="zalo-float" href="$($config.zalo_url)" data-zalo-consult="1" rel="noopener noreferrer" target="_blank" aria-label="Nhắn Zalo eSIM Lingling">
-  <span>Chat Zalo</span>
-</a>
+<div class="float-contacts" aria-label="Liên hệ nhanh">
+  <a class="zalo-float" href="$($config.zalo_url)" data-zalo-consult="1" rel="noopener noreferrer" target="_blank" aria-label="Nhắn Zalo eSIM Lingling">$zaloIconSvg<span>Zalo</span></a>
+  <a class="wa-float" href="$($config.whatsapp_url)" data-wa-consult="1" rel="noopener noreferrer" target="_blank" aria-label="Nhắn WhatsApp eSIM Lingling">$waIconSvg<span>WhatsApp</span></a>
+</div>
 <div class="toast" id="ll-toast" role="status" aria-live="polite" hidden></div>
 "@
 }
@@ -280,7 +289,7 @@ function Render-OrderModal($rel) {
       </div>
 
       <div class="form-group">
-        <label for="order-date">Ngày bắt đầu dùng <span aria-hidden="true">*</span></label>
+        <label for="order-date">Ngày bắt đầu dùng <span style="font-weight:400;color:var(--muted);">(trong vòng 90 ngày tới)</span> <span aria-hidden="true">*</span></label>
         <input class="text-input" id="order-date" name="startDate" type="date" required>
       </div>
 
@@ -301,14 +310,18 @@ function Render-OrderModal($rel) {
         </label>
       </div>
 
-      <p class="form-error" id="order-error" role="alert"></p>
-      <button type="submit" class="btn btn-primary btn-block">Gửi qua Zalo ($($config.zalo_display))</button>
       <div class="preview-box">
         <div class="preview-head">
           <strong style="font-size:0.875rem;">Nội dung tin nhắn gửi Zalo</strong>
           <button type="button" class="btn btn-outline btn-sm" id="order-copy-btn">Sao chép</button>
         </div>
         <textarea class="preview-textarea" id="order-preview" readonly aria-label="Nội dung tin nhắn đặt hàng"></textarea>
+      </div>
+
+      <p class="form-error" id="order-error" role="alert"></p>
+      <div class="modal-submit-row">
+        <button type="submit" class="btn btn-primary btn-block">$zaloIconSvg<span>Gửi qua Zalo ($($config.zalo_display))</span></button>
+        <button type="button" class="btn btn-whatsapp-outline btn-block" id="order-whatsapp-btn">$waIconSvg<span>Hoặc gửi qua WhatsApp</span></button>
       </div>
       <ol class="order-steps-mini">
         <li>Dán và gửi tin nhắn cho eSIM Lingling trên Zalo <strong>$($config.zalo_display)</strong>.</li>
@@ -532,54 +545,58 @@ $homeBody = @"
     <p class="hero-sub">eSIM du lịch 100+ điểm đến. Nhận mã QR qua email trong 5–15 phút (8:00 – 22:00 hằng ngày), giữ nguyên SIM chính để nhận OTP.</p>
 
     <div class="finder-card" id="home-finder">
-      <div class="finder-grid finder-grid--home">
-        <div>
-          <label class="field-label" for="finder-dest-input">1. Bạn đi đâu?</label>
-          <div class="input-wrap">
-            <input class="text-input" id="finder-dest-input" type="text" value="$(Html-Escape $homeDefaultDest.name)" autocomplete="off" placeholder="Nhập tên nước (ví dụ: nhat, korea, japan...)" aria-label="Tìm điểm đến">
-            <ul class="autocomplete-list" id="finder-dest-list" hidden role="listbox" aria-label="Gợi ý điểm đến"></ul>
-          </div>
-          <div class="chip-row" role="group" aria-label="Điểm đến nhanh">
-            $homeChipsHtml
-          </div>
-        </div>
-
-        <div>
-          <label class="field-label" for="finder-days">2. Đi mấy ngày?</label>
-          <div class="stepper">
-            <button type="button" class="stepper-btn" id="days-minus" aria-label="Giảm 1 ngày">−</button>
-            <input class="text-input stepper-input" id="finder-days" type="number" inputmode="numeric" min="1" max="60" value="5" aria-label="Số ngày đi">
-            <button type="button" class="stepper-btn" id="days-plus" aria-label="Tăng 1 ngày">+</button>
-          </div>
-          <div class="chip-row" role="group" aria-label="Số ngày phổ biến">
-            <button type="button" class="chip" data-day-chip="3" aria-pressed="false">3 ngày</button>
-            <button type="button" class="chip is-active" data-day-chip="5" aria-pressed="true">5 ngày</button>
-            <button type="button" class="chip" data-day-chip="7" aria-pressed="false">7 ngày</button>
-            <button type="button" class="chip" data-day-chip="10" aria-pressed="false">10 ngày</button>
-            <button type="button" class="chip" data-day-chip="15" aria-pressed="false">15 ngày</button>
-            <button type="button" class="chip" data-day-chip="30" aria-pressed="false">30 ngày</button>
-          </div>
-          <div class="field-warning" id="days-over30" hidden>
-            Chuyến đi dài? Nhắn Zalo <strong>$($config.zalo_display)</strong> để được báo giá riêng.
-          </div>
-        </div>
-      </div>
-
-      <div class="home-instant-results" id="home-instant-results">
-        <div class="home-instant-head">
+      <div class="finder-split">
+        <div class="finder-controls">
           <div>
-            <h2>Gói gợi ý cho bạn <span class="section-sub-inline">hoặc <a id="home-full-table-link" href="./esim-$($homeDefaultDest.slug)/?days=5#bang-gia">xem bảng giá chi tiết $(Html-Escape $homeDefaultDest.name)</a></span></h2>
-            <p id="home-rec-summary">Gợi ý cho $(Html-Escape $homeDefaultRegion.name) · 5 ngày</p>
+            <label class="field-label" for="finder-dest-input">1. Bạn đi đâu?</label>
+            <div class="input-wrap">
+              <input class="text-input" id="finder-dest-input" type="text" value="$(Html-Escape $homeDefaultDest.name)" autocomplete="off" placeholder="Nhập tên nước (ví dụ: nhat, korea, japan...)" aria-label="Tìm điểm đến">
+              <ul class="autocomplete-list" id="finder-dest-list" hidden role="listbox" aria-label="Gợi ý điểm đến"></ul>
+            </div>
+            <div class="chip-row" role="group" aria-label="Điểm đến nhanh">
+              $homeChipsHtml
+            </div>
           </div>
-          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-            <a class="btn btn-outline btn-sm" href="$($config.zalo_url)" data-zalo-consult="1" rel="noopener noreferrer" target="_blank">Hỏi tư vấn qua Zalo</a>
-            <a class="nav-link" href="./kiem-tra-esim/">Kiểm tra máy hỗ trợ eSIM</a>
+
+          <div>
+            <label class="field-label" for="finder-days">2. Đi mấy ngày?</label>
+            <div class="stepper">
+              <button type="button" class="stepper-btn" id="days-minus" aria-label="Giảm 1 ngày">−</button>
+              <input class="text-input stepper-input" id="finder-days" type="number" inputmode="numeric" min="1" max="60" value="5" aria-label="Số ngày đi">
+              <button type="button" class="stepper-btn" id="days-plus" aria-label="Tăng 1 ngày">+</button>
+            </div>
+            <div class="chip-row" role="group" aria-label="Số ngày phổ biến">
+              <button type="button" class="chip" data-day-chip="3" aria-pressed="false">3 ngày</button>
+              <button type="button" class="chip is-active" data-day-chip="5" aria-pressed="true">5 ngày</button>
+              <button type="button" class="chip" data-day-chip="7" aria-pressed="false">7 ngày</button>
+              <button type="button" class="chip" data-day-chip="10" aria-pressed="false">10 ngày</button>
+              <button type="button" class="chip" data-day-chip="15" aria-pressed="false">15 ngày</button>
+              <button type="button" class="chip" data-day-chip="30" aria-pressed="false">30 ngày</button>
+            </div>
+            <div class="field-warning" id="days-over30" hidden>
+              Chuyến đi dài? Nhắn Zalo <strong>$($config.zalo_display)</strong> để được báo giá riêng.
+            </div>
           </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:8px;padding-top:4px;">
+            <a class="btn btn-outline btn-sm" href="$($config.zalo_url)" data-zalo-consult="1" rel="noopener noreferrer" target="_blank">$zaloIconSvg<span>Tư vấn Zalo</span></a>
+            <a class="btn btn-whatsapp-outline btn-sm" href="$($config.whatsapp_url)" data-wa-consult="1" rel="noopener noreferrer" target="_blank">$waIconSvg<span>WhatsApp</span></a>
+          </div>
+          <a class="nav-link" style="padding-left:0;" href="./kiem-tra-esim/">Kiểm tra máy hỗ trợ eSIM →</a>
         </div>
-        <div class="tabs-bar" id="home-region-tabs" role="tablist" aria-label="Chọn vùng áp dụng" hidden></div>
-        <div class="callout" id="home-region-note" hidden></div>
-        <div class="rec-grid" id="home-rec-cards">
-          $homePreRecHtml
+
+        <div class="home-instant-results" id="home-instant-results">
+          <div class="home-instant-head">
+            <div>
+              <h2>Gói gợi ý cho bạn <span class="section-sub-inline">hoặc <a id="home-full-table-link" href="./esim-$($homeDefaultDest.slug)/?days=5#bang-gia">xem bảng giá chi tiết $(Html-Escape $homeDefaultDest.name)</a></span></h2>
+              <p id="home-rec-summary">Gợi ý cho $(Html-Escape $homeDefaultRegion.name) · 5 ngày</p>
+            </div>
+          </div>
+          <div class="tabs-bar" id="home-region-tabs" role="tablist" aria-label="Chọn vùng áp dụng" hidden></div>
+          <div class="callout" id="home-region-note" hidden></div>
+          <div class="rec-grid" id="home-rec-cards">
+            $homePreRecHtml
+          </div>
         </div>
       </div>
     </div>

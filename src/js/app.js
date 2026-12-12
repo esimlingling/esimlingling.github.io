@@ -7,6 +7,8 @@
 
   const ZALO_PHONE = '0866913918';
   const ZALO_URL = 'https://zalo.me/' + ZALO_PHONE;
+  const WHATSAPP_URL = 'https://wa.me/84866913918';
+  const MAX_START_DATE_DAYS = 90;
   const REF_KEY = 'll_ref';
   const REF_TTL_MS = 30 * 24 * 60 * 60 * 1000;
   const ORDER_ALPHABET = '23456789ABCDEFGHJKMNPQRSTUVWXYZ';
@@ -45,14 +47,18 @@
     return Boolean(global.location && global.location.protocol === 'file:');
   }
 
-  function getTodayVN() {
+  function getDateOffsetVN(daysAhead) {
     const now = new Date();
-    const vnMs = now.getTime() + 7 * 60 * 60 * 1000;
+    const vnMs = now.getTime() + 7 * 60 * 60 * 1000 + (Number(daysAhead) || 0) * 24 * 60 * 60 * 1000;
     const d = new Date(vnMs);
     const yyyy = d.getUTCFullYear();
     const mm = String(d.getUTCMonth() + 1).padStart(2, '0');
     const dd = String(d.getUTCDate()).padStart(2, '0');
     return { yyyy, mm, dd, iso: `${yyyy}-${mm}-${dd}`, mmdd: `${mm}${dd}` };
+  }
+
+  function getTodayVN() {
+    return getDateOffsetVN(0);
   }
 
   function formatDateVN(iso) {
@@ -592,10 +598,13 @@
     const errEl = document.getElementById('order-error');
     const previewEl = document.getElementById('order-preview');
     const copyBtn = document.getElementById('order-copy-btn');
+    const whatsappBtn = document.getElementById('order-whatsapp-btn');
 
     const today = getTodayVN();
+    const maxDate = getDateOffsetVN(MAX_START_DATE_DAYS);
     if (dateInput) {
       dateInput.min = today.iso;
+      dateInput.max = maxDate.iso;
       if (!dateInput.value) dateInput.value = today.iso;
     }
 
@@ -667,7 +676,15 @@
       if (qtyInput) qtyInput.value = '1';
       if (physicalCheck) physicalCheck.checked = orderState.physicalSim;
       if (errEl) errEl.textContent = '';
-      if (dateInput && !dateInput.value) dateInput.value = getTodayVN().iso;
+      if (dateInput) {
+        const curToday = getTodayVN();
+        const curMax = getDateOffsetVN(MAX_START_DATE_DAYS);
+        dateInput.min = curToday.iso;
+        dateInput.max = curMax.iso;
+        if (!dateInput.value || dateInput.value < curToday.iso || dateInput.value > curMax.iso) {
+          dateInput.value = curToday.iso;
+        }
+      }
       updatePreview();
 
       backdrop.hidden = false;
@@ -715,77 +732,93 @@
       });
     }
 
+    function validateAndBuildOrder() {
+      if (errEl) errEl.textContent = '';
+
+      const qty = Math.max(1, Math.min(20, parseInt((qtyInput && qtyInput.value) || '1', 10) || 1));
+      const isPhys = Boolean(physicalCheck && physicalCheck.checked);
+      const name = (nameInput ? nameInput.value : '').trim();
+      const email = (emailInput ? emailInput.value : '').trim();
+      const startDate = (dateInput ? dateInput.value : '').trim();
+      const phone = (phoneInput ? phoneInput.value : '').trim();
+      const address = (addressInput ? addressInput.value : '').trim();
+      const todayIso = getTodayVN().iso;
+      const maxIso = getDateOffsetVN(MAX_START_DATE_DAYS).iso;
+
+      if (name.length > 60) {
+        errEl.textContent = 'Họ tên tối đa 60 ký tự.';
+        nameInput.focus();
+        return null;
+      }
+      if (email && (email.length > 100 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email))) {
+        errEl.textContent = 'Địa chỉ email chưa đúng định dạng (bạn có thể để trống nếu không cần nhận qua email).';
+        emailInput.focus();
+        return null;
+      }
+      if (!startDate || startDate < todayIso || startDate > maxIso) {
+        errEl.textContent = 'Ngày bắt đầu dùng chỉ hợp lệ trong vòng 90 ngày kể từ hôm nay.';
+        dateInput.focus();
+        return null;
+      }
+      if (isPhys) {
+        if (!phone || !/^[0-9+\s.-]{8,20}$/.test(phone)) {
+          errEl.textContent = 'Vui lòng nhập số điện thoại hợp lệ để nhận SIM vật lý.';
+          phoneInput.focus();
+          return null;
+        }
+        if (!address || address.length < 5 || address.length > 200) {
+          errEl.textContent = 'Vui lòng nhập địa chỉ nhận SIM vật lý đầy đủ (tối đa 200 ký tự).';
+          addressInput.focus();
+          return null;
+        }
+      } else if (esimCheck && !esimCheck.checked) {
+        errEl.textContent = 'Vui lòng xác nhận điện thoại của bạn có hỗ trợ eSIM (hoặc tích chọn Nhận SIM vật lý).';
+        esimCheck.focus();
+        return null;
+      }
+
+      const msg = buildOrderMessage({
+        orderCode: orderState.orderCode,
+        destination: orderState.destination,
+        region: orderState.region,
+        planLabel: orderState.planLabel,
+        days: orderState.days,
+        price: orderState.price,
+        qty,
+        physicalSim: isPhys,
+        name,
+        email,
+        startDate,
+        phone,
+        address,
+        refCode: referral.getCode()
+      });
+      if (previewEl) previewEl.value = msg;
+      return msg;
+    }
+
     if (form) {
       form.addEventListener('submit', async (e) => {
         e.preventDefault();
-        if (errEl) errEl.textContent = '';
-
-        const qty = Math.max(1, Math.min(20, parseInt((qtyInput && qtyInput.value) || '1', 10) || 1));
-        const isPhys = Boolean(physicalCheck && physicalCheck.checked);
-        const name = (nameInput ? nameInput.value : '').trim();
-        const email = (emailInput ? emailInput.value : '').trim();
-        const startDate = (dateInput ? dateInput.value : '').trim();
-        const phone = (phoneInput ? phoneInput.value : '').trim();
-        const address = (addressInput ? addressInput.value : '').trim();
-        const todayIso = getTodayVN().iso;
-
-        if (name.length > 60) {
-          errEl.textContent = 'Họ tên tối đa 60 ký tự.';
-          nameInput.focus();
-          return;
-        }
-        if (email && (email.length > 100 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email))) {
-          errEl.textContent = 'Địa chỉ email chưa đúng định dạng (bạn có thể để trống nếu không cần nhận qua email).';
-          emailInput.focus();
-          return;
-        }
-        if (!startDate || startDate < todayIso) {
-          errEl.textContent = 'Ngày bắt đầu dùng không được trước hôm nay.';
-          dateInput.focus();
-          return;
-        }
-        if (isPhys) {
-          if (!phone || !/^[0-9+\s.-]{8,20}$/.test(phone)) {
-            errEl.textContent = 'Vui lòng nhập số điện thoại hợp lệ để nhận SIM vật lý.';
-            phoneInput.focus();
-            return;
-          }
-          if (!address || address.length < 5 || address.length > 200) {
-            errEl.textContent = 'Vui lòng nhập địa chỉ nhận SIM vật lý đầy đủ (tối đa 200 ký tự).';
-            addressInput.focus();
-            return;
-          }
-        } else if (esimCheck && !esimCheck.checked) {
-          errEl.textContent = 'Vui lòng xác nhận điện thoại của bạn có hỗ trợ eSIM (hoặc tích chọn Nhận SIM vật lý).';
-          esimCheck.focus();
-          return;
-        }
-
-        const msg = buildOrderMessage({
-          orderCode: orderState.orderCode,
-          destination: orderState.destination,
-          region: orderState.region,
-          planLabel: orderState.planLabel,
-          days: orderState.days,
-          price: orderState.price,
-          qty,
-          physicalSim: isPhys,
-          name,
-          email,
-          startDate,
-          phone,
-          address,
-          refCode: referral.getCode()
-        });
-        if (previewEl) previewEl.value = msg;
-
+        const msg = validateAndBuildOrder();
+        if (!msg) return;
         const copied = await copyText(msg);
         showToast(
           copied
             ? 'Đã sao chép! Dán vào Zalo rồi bấm Gửi'
-            : 'Mở Zalo và sao chép tin nhắn ở khung bên dưới rồi bấm Gửi'
+            : 'Mở Zalo và sao chép tin nhắn ở khung bên trên rồi bấm Gửi'
         );
         global.open(ZALO_URL, '_blank', 'noopener,noreferrer');
+      });
+    }
+
+    if (whatsappBtn) {
+      whatsappBtn.addEventListener('click', async () => {
+        const msg = validateAndBuildOrder();
+        if (!msg) return;
+        await copyText(msg);
+        showToast('Đang mở WhatsApp kèm nội dung đơn hàng...');
+        global.open(`${WHATSAPP_URL}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
       });
     }
 
@@ -1199,6 +1232,15 @@
     global.open(ZALO_URL, '_blank', 'noopener,noreferrer');
   }
 
+  async function handleConsultWhatsApp(customText) {
+    const ref = referral.getCode();
+    let msg = customText || 'Chào eSIM Lingling 👋 Mình cần tư vấn chọn gói eSIM du lịch phù hợp.';
+    if (ref) msg += `\n• Mã giới thiệu: ${ref}`;
+    await copyText(msg);
+    showToast('Đang mở WhatsApp eSIM Lingling...');
+    global.open(`${WHATSAPP_URL}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+  }
+
   function initCommonUI() {
     if (isFileProtocol()) {
       document.querySelectorAll('a[href]').forEach((a) => {
@@ -1233,6 +1275,13 @@
               ? 'Chào eSIM Lingling 👋 Mình muốn đăng ký mã giới thiệu cộng tác viên / đại lý.'
               : el.getAttribute('data-zalo-msg') || '';
         handleConsultZalo(text);
+      });
+    });
+
+    document.querySelectorAll('[data-wa-consult]').forEach((el) => {
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        handleConsultWhatsApp(el.getAttribute('data-wa-msg') || '');
       });
     });
 

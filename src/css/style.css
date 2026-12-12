@@ -32,7 +32,7 @@
   --shadow-md: 0 8px 24px rgba(11, 31, 58, 0.08);
   --shadow-lg: 0 18px 40px rgba(11, 31, 58, 0.16);
   --font: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  --max-w: 1120px;
+  --max-w: 1200px;
 }
 
 *,
@@ -165,8 +165,14 @@ button {
 }
 
 .brand-link img {
-  height: 36px;
+  height: 30px;
   width: auto;
+}
+
+@media (min-width: 480px) {
+  .brand-link img {
+    height: 36px;
+  }
 }
 
 @media (min-width: 768px) {
@@ -314,7 +320,7 @@ button {
   background: var(--blue-soft);
 }
 
-/* Solid Blue Button (non-orange secondary actions like header Zalo) */
+/* Solid Blue Button (Zalo) */
 .btn-blue {
   background: var(--blue);
   color: #FFFFFF;
@@ -322,6 +328,57 @@ button {
 
 .btn-blue:hover {
   background: var(--blue-dark);
+  color: #FFFFFF;
+}
+
+/* Solid WhatsApp Green Button (#15803D + White -> 5.14:1 WCAG AA) */
+.btn-whatsapp {
+  background: #15803D;
+  color: #FFFFFF;
+}
+
+.btn-whatsapp:hover {
+  background: #166534;
+  color: #FFFFFF;
+}
+
+.btn-whatsapp-outline {
+  background: var(--surface);
+  color: #15803D;
+  border-color: #15803D;
+}
+
+.btn-whatsapp-outline:hover {
+  background: #ECFDF5;
+  color: #14532D;
+}
+
+.btn-icon-svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  display: inline-block;
+}
+
+.hide-xs {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .hide-xs {
+    display: inline;
+  }
+}
+
+.header-contact-btn {
+  padding: 8px 10px;
+  min-width: 44px;
+}
+
+@media (min-width: 640px) {
+  .header-contact-btn {
+    padding: 8px 14px;
+  }
 }
 
 .btn-sm {
@@ -398,15 +455,28 @@ button {
   }
 }
 
+.finder-split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.finder-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
 .finder-grid {
   display: grid;
   grid-template-columns: 1fr;
   gap: 16px;
 }
 
-@media (min-width: 768px) {
-  .finder-grid--home {
-    grid-template-columns: 1.35fr 1fr;
+@media (min-width: 960px) {
+  .finder-split {
+    grid-template-columns: 340px minmax(0, 1fr);
+    gap: 24px;
     align-items: start;
   }
   .finder-grid--dest {
@@ -450,9 +520,28 @@ button {
 }
 
 .home-instant-results {
-  margin-top: 20px;
   padding-top: 20px;
   border-top: 1px solid var(--border);
+}
+
+@media (min-width: 960px) {
+  .home-instant-results {
+    padding-top: 0;
+    border-top: 0;
+    padding-left: 24px;
+    border-left: 1px solid var(--border);
+  }
+  .home-instant-results .rec-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .home-instant-results .rec-card {
+    padding: 16px;
+    gap: 10px;
+  }
+  .home-instant-results .rec-price {
+    font-size: 1.375rem;
+  }
 }
 
 .home-instant-head {
@@ -1506,11 +1595,18 @@ button {
 }
 
 .preview-box {
-  margin-top: 14px;
+  margin-top: 8px;
+  margin-bottom: 14px;
   padding: 12px;
   background: var(--bg);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
+}
+
+.modal-submit-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 .preview-head {
@@ -1544,23 +1640,34 @@ button {
   margin-top: 4px;
 }
 
-/* Floating Zalo Button on Mobile */
-.zalo-float {
+/* Floating Contact Bar on Mobile (Zalo + WhatsApp) */
+.float-contacts {
   position: fixed;
-  right: 16px;
-  bottom: 16px;
+  right: 12px;
+  bottom: 12px;
   z-index: 90;
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: 8px;
-  min-height: 48px;
-  padding: 10px 16px;
-  background: var(--blue);
+}
+
+.zalo-float,
+.wa-float {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 46px;
+  padding: 10px 14px;
   color: #FFFFFF;
   border: 2px solid #FFFFFF;
   border-radius: 999px;
   font-weight: 700;
+  font-size: 0.9375rem;
   box-shadow: var(--shadow-lg);
+}
+
+.zalo-float {
+  background: var(--blue);
 }
 
 .zalo-float:hover {
@@ -1569,12 +1676,22 @@ button {
   text-decoration: none;
 }
 
-body.modal-open .zalo-float {
+.wa-float {
+  background: #15803D;
+}
+
+.wa-float:hover {
+  background: #166534;
+  color: #FFFFFF;
+  text-decoration: none;
+}
+
+body.modal-open .float-contacts {
   display: none;
 }
 
 @media (min-width: 768px) {
-  .zalo-float {
+  .float-contacts {
     display: none;
   }
 }
